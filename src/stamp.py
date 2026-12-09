@@ -21,20 +21,21 @@ def status_block(headline, fetched_at, scenarios):
     theory = [float(s["india_theoretical_pct"]) for s in scenarios]
     observed = [float(s["india_observed_pct"]) for s in scenarios]
     return (
-        f"**Latest result ({headline['employment_year']} employment, {headline['workers_millions']:.0f} million workers):** "
-        f"AI could in theory speed up about **{headline['india_theoretical_pct']:.0f}%** of the tasks Indian workers do, "
-        f"and about **{headline['india_observed_pct']:.0f}%** shows up in observed Claude usage. "
-        f"The United States comes out at {headline['us_theoretical_pct']:.0f}% and {headline['us_observed_pct']:.0f}%.\n\n"
-        f"These depend on assumptions. Changing one at a time moves the India figures to between "
-        f"{min(theory):.0f}% and {max(theory):.0f}% (theoretical) and between {min(observed):.0f}% and "
-        f"{max(observed):.0f}% (observed). See [Sensitivity](#sensitivity).\n\n"
+        f"**Exploratory result ({headline['employment_year']} labour force survey, {headline['workers_millions']:.0f} million workers):** "
+        f"The India employment-weighted theoretical exposure score is about **{headline['india_theoretical_pct']:.0f}%**, "
+        f"and the Claude-derived proxy is about **{headline['india_observed_pct']:.0f}%**. "
+        "These transfer US occupation scores to Indian employment weights; they do not measure Indian AI adoption, "
+        "the share of all work performed by AI, or productivity gains.\n\n"
+        f"Selected one-at-a-time scenarios range from {min(theory):.0f}% to {max(theory):.0f}% (theoretical) "
+        f"and {min(observed):.0f}% to {max(observed):.0f}% (Claude-derived). "
+        "These are not confidence intervals or bounds on combined uncertainty. See [Sensitivity](#sensitivity).\n\n"
         f"Sources last checked on {fetched_at}. Checksums of every source file are in "
         "[`output/status.json`](output/status.json)."
     )
 
 
 def sensitivity_block(scenarios):
-    lines = ["| One assumption changed | Theoretical | Observed |", "|---|---|---|"]
+    lines = ["| One assumption changed | Theoretical exposure | Claude-derived proxy |", "|---|---|---|"]
     for s in scenarios:
         lines.append(f"| {s['scenario']} | {float(s['india_theoretical_pct']):.1f}% | {float(s['india_observed_pct']):.1f}% |")
     return "\n".join(lines)

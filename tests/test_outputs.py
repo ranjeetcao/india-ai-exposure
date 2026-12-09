@@ -98,6 +98,27 @@ def test_charts_draw_from_the_committed_tables(tmp_path, draw, filename):
     assert os.path.exists(os.path.join(OUTPUT, filename))  # and the committed copy is there
 
 
+@pytest.mark.parametrize("draw", [chart.draw_bars, chart.draw_radar])
+def test_each_chart_says_what_it_measures_and_what_it_does_not(tmp_path, monkeypatch, draw):
+    """The image is shared without the README, so the unit and the main warnings must be on it."""
+    figures = []
+    monkeypatch.setattr(chart.plt, "close", figures.append)   # keep the figure so its text can be read
+    draw(copy_tables(tmp_path))
+    figure = figures[0]
+    try:
+        words = " ".join(" ".join(text.get_text().split()) for text in figure.findobj(chart.matplotlib.text.Text))
+    finally:
+        monkeypatch.undo()
+        chart.plt.close(figure)
+    assert "Share of tasks in the matching US occupations" in words              # what a percentage is
+    assert "tasks AI could speed up" in words and "tasks seen in Claude use" in words   # the two measures
+    assert "do not measure AI use in India" in words
+    assert "not a lower bound on AI use in India" in words
+    assert "Shop and market sales is the least certain row" in words and "likely overstated" in words
+    assert "All workers in the survey" in words
+    assert "not an Anthropic chart" in words
+
+
 def test_radar_has_one_spoke_per_job_group():
     assert len(chart.RADAR_ORDER) == len(set(chart.RADAR_ORDER))
     assert set(chart.RADAR_ORDER) == set(build.JOB_GROUPS)

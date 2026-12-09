@@ -14,8 +14,10 @@ TEXT, SECONDARY, GRID = "#191919", "#666666", "#e6e6e6"
 OBSERVED, THEORY, WORKERS = "#257de0", "#a8c9f2", "#c9c9c9"
 THEORY_EDGE, OBSERVED_EDGE = "#6ea6ea", "#1b5fb0"   # outlines of the radar's two areas
 BAR_HEIGHT = 0.62
-THEORY_LABEL = "What AI could speed up (theoretical capability)"
-OBSERVED_LABEL = "What AI is already being used for (observed exposure)"
+THEORY_LABEL = "Theoretical exposure: tasks AI could speed up"
+OBSERVED_LABEL = "Claude-derived proxy: tasks seen in Claude use"
+TASKS_TITLE = "Share of tasks in the matching US occupations"   # what every percentage on both charts is
+ALL_WORKERS = "All workers in the survey"
 
 # Spokes of the radar chart, clockwise from the top, in ISCO-08 occupational order:
 # managers and professionals first, then clerical, service, farm, trade and elementary work.
@@ -54,6 +56,9 @@ def use_fonts():
             except Exception:
                 pass
     plt.rcParams["font.family"] = ["Inter", "DejaVu Sans"]
+    if not any(font.name == "Inter" for font in fm.fontManager.ttflist):
+        print("chart.py: Inter is not installed, so the charts are drawn in DejaVu Sans and will not match "
+              "the published images. Install Inter (https://rsms.me/inter/) before committing them.", file=sys.stderr)
 
 
 def load(out_dir):
@@ -70,13 +75,13 @@ def millions_label(millions):
 
 def source_note(year):
     return (
-        f"Sources: workers from ILOSTAT (India labour force survey, ISCO-08 two-digit job groups, {year}). "
-        "Theoretical capability from Eloundou et al. (2023): the share of tasks a language model, with tools, could "
-        "make at least twice as fast. Observed exposure from Anthropic's Economic Index (labor market impacts data, "
-        "based on Claude usage). US occupations are mapped to Indian job groups with an approximate hand-built "
-        "mapping. Indian farmers are treated as half US farm managers and half US farmworkers. Shop and market sales "
-        "is the least certain row: it is scored from US cashiers and retail salespeople. Claude usage only, so real "
-        "AI use is higher. An independent estimate, not an official Anthropic chart."
+        "Exploratory: scores for US occupations applied to India's workforce. They do not measure AI use in India. "
+        f"Workers from ILOSTAT (India's labour force survey, {year}). Theoretical exposure from Eloundou et al. (2023): "
+        "the share of tasks a language model, with tools, could make at least twice as fast. Claude-derived proxy from "
+        "Anthropic's observed exposure: Claude usage only, not a lower bound on AI use in India. US occupations are "
+        "matched to Indian job groups by an approximate, unvalidated hand-built mapping. Farmers are scored as half US "
+        "farm managers, half US farmworkers. Shop and market sales is the least certain row: scored from US "
+        "cashiers and retail salespeople, it is likely overstated. An independent analysis, not an Anthropic chart."
     )
 
 
@@ -115,16 +120,16 @@ def draw_bars(out_dir):
         if could - used > 9:  # room for the label inside the light bar
             tasks_ax.text(used + 1.0, row, label, va="center", ha="left", fontsize=9.5, color=TEXT, fontweight=weight)
         else:
-            tasks_ax.text(could + 6.5, row, f"({label} used)", va="center", ha="left", fontsize=9.5, color=TEXT)
+            tasks_ax.text(could + 6.5, row, f"({label} proxy)", va="center", ha="left", fontsize=9.5, color=TEXT)
     tasks_ax.set_xlim(0, 100)
     tasks_ax.set_xticks([0, 25, 50, 75, 100])
     tasks_ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=9.5, color=SECONDARY)
     tasks_ax.xaxis.grid(True, color=GRID, lw=0.8, zorder=0)
     tasks_ax.set_axisbelow(True)
-    tasks_ax.set_title("Share of the job's tasks", fontsize=10.5, color=SECONDARY, loc="left", pad=8)
+    tasks_ax.set_title(TASKS_TITLE, fontsize=10.5, color=SECONDARY, loc="left", pad=8)
 
     workers_ax.set_yticks(rows)
-    workers_ax.set_yticklabels(list(groups.job_group) + ["All Indian workers"], fontsize=10.5, color=TEXT)
+    workers_ax.set_yticklabels(list(groups.job_group) + [ALL_WORKERS], fontsize=10.5, color=TEXT)
     workers_ax.get_yticklabels()[-1].set_fontweight("bold")
     workers_ax.set_ylim(total_row + 0.6, -0.6)
     for ax in (workers_ax, tasks_ax):
@@ -134,10 +139,10 @@ def draw_bars(out_dir):
         ax.axhline(len(groups) - 0.15, color="#bdbdbd", lw=0.8, xmin=0, xmax=1)
     plt.setp(tasks_ax.get_yticklabels(), visible=False)
 
-    fig.text(0.03, 0.955, "India: what AI could do versus what it is used for, by type of job",
+    fig.text(0.03, 0.955, "India: theoretical and Claude-derived exposure scores",
              fontsize=17, fontweight="bold", color=TEXT, ha="left")
-    fig.text(0.03, 0.918, f"Job groups sorted by number of workers, {year}. An estimate: US task definitions and global "
-             "Claude usage, mapped onto India's workforce.", fontsize=10, color=SECONDARY, ha="left")
+    fig.text(0.03, 0.918, f"Job groups sorted by number of workers, {year}. US occupation scores applied to India's "
+             "workforce; AI use in India is not measured.", fontsize=10, color=SECONDARY, ha="left")
     handles, labels = tasks_ax.get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper left", bbox_to_anchor=(0.025, 0.895), ncol=2, frameon=False, fontsize=10,
                handlelength=1.2, handleheight=0.9, columnspacing=2.0, labelcolor=TEXT)
@@ -196,14 +201,14 @@ def draw_radar(out_dir):
                 ha="center" if abs(across) < 0.2 else ("left" if across > 0 else "right"),
                 va="bottom" if up > 0.9 else ("top" if up < -0.9 else "center"))
 
-    fig.text(0.03, 0.962, "India: what AI could do versus what it is used for, by type of job",
+    fig.text(0.03, 0.962, "India: theoretical and Claude-derived exposure scores",
              fontsize=17, fontweight="bold", color=TEXT, ha="left")
     fig.text(0.03, 0.918,
-             f"Share of each job group's tasks, {year}, with millions of workers in brackets. Every spoke is one job "
-             "group, whatever its size.\n"
-             f"Across all {headline['workers_millions']:.0f} million workers: {headline['india_theoretical_pct']:.0f}% "
-             f"could be sped up and {headline['india_observed_pct']:.0f}% shows up in Claude usage. An estimate, "
-             "mapped from US task definitions.", fontsize=10, color=SECONDARY, ha="left", va="center", linespacing=1.5)
+             f"{TASKS_TITLE}, with millions of workers ({year}) in brackets. Every spoke is one job group, "
+             "whatever its size.\n"
+             f"{ALL_WORKERS}: theoretical exposure {headline['india_theoretical_pct']:.0f}%, "
+             f"Claude-derived proxy {headline['india_observed_pct']:.0f}%. AI use in India is not measured.",
+             fontsize=10, color=SECONDARY, ha="left", va="center", linespacing=1.5)
     fig.legend([plt.Rectangle((0, 0), 1, 1, color=THEORY), plt.Rectangle((0, 0), 1, 1, color=OBSERVED)],
                [THEORY_LABEL, OBSERVED_LABEL], loc="upper left", bbox_to_anchor=(0.025, 0.89), ncol=2, frameon=False,
                fontsize=10, handlelength=1.2, handleheight=0.9, columnspacing=2.0, labelcolor=TEXT)
