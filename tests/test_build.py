@@ -38,7 +38,7 @@ def test_missing_openings_take_the_group_median_then_the_overall_median(us):
 
 
 def test_military_occupations_have_no_isco_group(us):
-    assert us.set_index("soc6").isco2["55-1011"] is None
+    assert pd.isna(us.set_index("soc6").isco2["55-1011"])  # None or NaN, depending on the pandas version
 
 
 def test_group_scores_are_weighted_by_openings(us):
