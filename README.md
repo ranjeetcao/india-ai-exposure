@@ -1,16 +1,16 @@
-# India AI exposure: what AI could do versus what it is used for
+# India AI exposure: an exploratory transfer of US occupation scores
 
 An India version of the "theoretical capability versus observed exposure" chart from Anthropic's
 [Labor market impacts of AI](https://www.anthropic.com/research/labor-market-impacts) research.
-It takes the published US occupation-level scores, maps them onto India's workforce, and shows
-how far actual AI use is from what AI could do, job group by job group.
+It maps published US occupation-level scores onto Indian employment weights to construct
+exploratory exposure indicators by job group. It does not measure actual AI use in India.
 
-![India: what AI could do versus what it is used for, by type of job](output/india_ai_exposure_chart.png)
+![India employment-weighted theoretical and Claude-derived exposure scores](output/india_ai_exposure_chart.png)
 
 <!-- STATUS:START -->
-**Latest result (2025 employment, 477 million workers):** AI could in theory speed up about **32%** of the tasks Indian workers do, and about **5%** shows up in observed Claude usage. The United States comes out at 49% and 13%.
+**Exploratory result (2025 employment data, 477 million workers in the selected series):** The India employment-weighted theoretical exposure score is about **32%**, and the Claude-derived exposure proxy is about **5%**. These transfer US occupation scores to Indian employment weights; they do not measure Indian AI adoption, the share of all work performed by AI, or productivity gains.
 
-These depend on assumptions. Changing one at a time moves the India figures to between 25% and 39% (theoretical) and between 4% and 6% (observed). See [Sensitivity](#sensitivity).
+Selected one-at-a-time scenarios range from 25% to 39% (theoretical) and 4% to 6% (Claude-derived). These are not confidence intervals or bounds on combined uncertainty. See [Sensitivity](#sensitivity).
 
 Sources last checked on 2026-12-09. Checksums of every source file are in [`output/status.json`](output/status.json).
 <!-- STATUS:END -->
@@ -25,13 +25,20 @@ OpenAI or the ILO.
   the human rating and the GPT-4 rating of their widest measure (gamma). Gamma is used because
   Anthropic's appendix counts a task as feasible whenever Eloundou's beta score is above zero,
   which is what gamma measures.
-- **Observed exposure** is the share of a job's tasks that already shows up in real Claude usage,
-  from Anthropic's Economic Index.
+- **Claude-derived exposure proxy** transfers Anthropic's occupational observed exposure scores.
+  The source measure filters for feasible tasks and work-related Claude use, adjusts automation
+  versus augmentation, and weights tasks by time spent. Reweighting these US occupation scores
+  does not reconstruct Indian task patterns or measure Indian adoption.
+
+Both indicators aggregate occupation task scores, first using US projected openings within
+ISCO groups, then Indian worker counts across groups. They are not estimates of
+the fraction of all Indian task hours exposed. Theoretical ratings date from 2023 and do not
+constitute a fresh assessment of current model capabilities.
 
 ## What stands out
 
-- About 41% of Indian workers are farmers and farm labourers, where observed use is close to zero.
-  That one group pulls the all-India figure far below the US figure.
+- About 41% of workers in the selected series are farmers and farm labourers, whose transferred Claude-derived exposure is close to zero.
+  This large group strongly influences the aggregate scores.
 - Clerks, business and finance professionals and IT workers are the most exposed groups on both
   measures, but together they are about 5% of the workforce.
 - Shop and market sales is the least reliable row. It shows about 20% observed exposure across
@@ -42,7 +49,7 @@ OpenAI or the ILO.
 
 ### The same figures as a radar chart
 
-![India: theoretical capability and observed exposure by job group, as a radar chart](output/india_ai_exposure_radar.png)
+![India exposure scores by job group, as a radar chart](output/india_ai_exposure_radar.png)
 
 This is the layout Anthropic uses for its own chart. Every spoke is one job group whatever its
 size, so the shape is set by small professional groups. The worker counts in brackets, and the
@@ -55,10 +62,11 @@ and the detail for all ISCO-08 two-digit groups is in
 ## Sensitivity
 
 The published estimate rests on choices that could reasonably be made differently. Each row below
-changes one of them and keeps the rest. The figures are for all Indian workers.
+changes one of them and keeps the rest. The figures use the workers covered by the selected ILOSTAT series. These selected scenarios
+are not confidence intervals, do not test combined changes, and omit mapping uncertainty.
 
 <!-- SENSITIVITY:START -->
-| One assumption changed | Theoretical | Observed |
+| One assumption changed | Theoretical score | Claude-derived proxy |
 |---|---|---|
 | Published estimate | 32.0% | 4.9% |
 | Farmers scored as US farm managers only | 39.1% | 4.8% |
@@ -113,8 +121,8 @@ does not have.
 
 - **The tasks are American.** The scores describe what a US worker in each occupation does. An
   Indian shopkeeper or clerk may do different tasks under the same job title.
-- **The usage is global Claude usage**, not Indian usage and not all AI tools. Real AI use is
-  higher than the observed bar, and India's own pattern will differ.
+- **The usage is global Claude usage**, not Indian usage and not all AI tools. Other AI tools are
+  excluded, and the proxy is not an established lower bound on Indian adoption.
 - **The occupation mapping is hand-built** and approximate. It was written by an AI model from
   the published structure of both classifications, and it has not been validated against the
   official BLS ISCO-08 to SOC crosswalk. A few groups rest on very few US occupations: street
@@ -125,6 +133,23 @@ does not have.
 - **Shop and market sales has no such adjustment**, because there is no obvious US occupation to
   blend it with. It is reported as scored, and flagged above.
 - Exposure is not job loss. It measures tasks, not jobs.
+
+## Validation needed before making national claims
+
+The 476.6 million total is the total reported by the selected ILOSTAT series, not an
+independently verified count of all Indian workers. The loader selects the latest year and
+checks duplicate occupation rows and agreement with that total. It does not yet establish
+the survey reference period, population coverage, employment definition, or treatment of
+unclassified workers. Verify those metadata before describing the denominator as national coverage.
+
+The hand-built mapping still needs comparison with the official SOC–ISCO crosswalk, including
+review of high-employment groups and quantification of mapping sensitivity. Projected openings
+measure hiring flows, not employment stocks; occupation employment weights would be preferable
+where available. The equal-weight scenario illustrates sensitivity to this choice.
+
+US figures remain in the machine-readable outputs for reproducibility, but use a different
+aggregation route and are excluded from the headline. A defensible country comparison needs
+a common aggregation method and aligned population coverage.
 
 ## Run it yourself
 
