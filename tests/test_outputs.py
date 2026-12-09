@@ -78,11 +78,34 @@ def test_readme_shows_the_current_numbers(headline, sensitivity, readme):
     assert block(readme, "SENSITIVITY") == stamp.sensitivity_block(scenarios)
 
 
-def test_chart_draws_from_the_committed_tables(tmp_path):
+def copy_tables(tmp_path):
     for name in ["india_ai_exposure_by_job_group.csv", "headline.json"]:
         with open(os.path.join(OUTPUT, name), "rb") as source, open(tmp_path / name, "wb") as copy:
             copy.write(source.read())
-    path = chart.draw(str(tmp_path))
+    return str(tmp_path)
+
+
+@pytest.mark.parametrize("draw, filename", [
+    (chart.draw_bars, "india_ai_exposure_chart.png"),
+    (chart.draw_radar, "india_ai_exposure_radar.png"),
+])
+def test_charts_draw_from_the_committed_tables(tmp_path, draw, filename):
+    path = draw(copy_tables(tmp_path))
+    assert os.path.basename(path) == filename
     with open(path, "rb") as f:
         assert f.read(8) == b"\x89PNG\r\n\x1a\n"
     assert os.path.getsize(path) > 50_000
+    assert os.path.exists(os.path.join(OUTPUT, filename))  # and the committed copy is there
+
+
+def test_radar_has_one_spoke_per_job_group():
+    assert len(chart.RADAR_ORDER) == len(set(chart.RADAR_ORDER))
+    assert set(chart.RADAR_ORDER) == set(build.JOB_GROUPS)
+
+
+def test_radar_refuses_a_table_with_different_job_groups(tmp_path):
+    out_dir = copy_tables(tmp_path)
+    table = tmp_path / "india_ai_exposure_by_job_group.csv"
+    table.write_text(table.read_text().replace("Teachers", "Tutors"))
+    with pytest.raises(ValueError, match="Teachers.*Tutors"):
+        chart.draw_radar(out_dir)

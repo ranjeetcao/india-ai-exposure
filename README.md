@@ -40,6 +40,14 @@ OpenAI or the ILO.
   small shops and market stalls, so it is likely overstated. The [sensitivity table](#sensitivity)
   shows how far the all-India figure moves with it.
 
+### The same figures as a radar chart
+
+![India: theoretical capability and observed exposure by job group, as a radar chart](output/india_ai_exposure_radar.png)
+
+This is the layout Anthropic uses for its own chart. Every spoke is one job group whatever its
+size, so the shape is set by small professional groups. The worker counts in brackets, and the
+bar chart at the top, show how few workers those are.
+
 The full table is in [`output/india_ai_exposure_by_job_group.csv`](output/india_ai_exposure_by_job_group.csv),
 and the detail for all ISCO-08 two-digit groups is in
 [`output/india_ai_exposure_by_isco2.csv`](output/india_ai_exposure_by_isco2.csv).
@@ -126,7 +134,7 @@ python3 -m venv .venv
 PYTHON=.venv/bin/python ./run.sh
 ```
 
-`run.sh` downloads the source files into `data/`, rebuilds the tables, redraws the chart and
+`run.sh` downloads the source files into `data/`, rebuilds the tables, redraws both charts and
 updates the numbers on this page. Nothing needs an account or an API key.
 
 To run the tests, which need no network access:
@@ -142,7 +150,7 @@ Nothing refreshes on a timer. A refresh happens only when someone decides to run
 
 ```bash
 ./check.sh   # reports which source files have changed since the last refresh; changes nothing
-./run.sh     # downloads the sources and rebuilds the tables, the chart and the numbers above
+./run.sh     # downloads the sources and rebuilds the tables, the charts and the numbers above
 ```
 
 `check.sh` compares a fresh download of each source with the checksums in

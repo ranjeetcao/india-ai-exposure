@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Refresh everything: download sources, rebuild the tables, redraw the chart, stamp the README.
+# Refresh everything: download sources, rebuild the tables, redraw the charts, stamp the README.
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PYTHON:-python3}"
