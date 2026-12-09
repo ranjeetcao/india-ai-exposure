@@ -51,8 +51,8 @@ SCENARIOS = [
     ("Farmers scored as US farmworkers only", {"farm_manager_share": 0.0}),
     ("Shop and market sales scored as US cashiers only", {"score_as": {SALES_WORKERS: CASHIERS}}),
     ("Shop and market sales scored as US retail salespersons only", {"score_as": {SALES_WORKERS: RETAIL_SALESPERSONS}}),
-    ("Theoretical capability from human ratings only", {"theory_ratings": (HUMAN_RATING,)}),
-    ("Theoretical capability from GPT-4 ratings only", {"theory_ratings": (GPT4_RATING,)}),
+    ("Theoretical exposure from human ratings only", {"theory_ratings": (HUMAN_RATING,)}),
+    ("Theoretical exposure from GPT-4 ratings only", {"theory_ratings": (GPT4_RATING,)}),
     ("US occupations weighted equally inside each job group", {"use_openings": False}),
 ]
 

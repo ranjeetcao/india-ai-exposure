@@ -21,9 +21,9 @@ def status_block(headline, fetched_at, scenarios):
     theory = [float(s["india_theoretical_pct"]) for s in scenarios]
     observed = [float(s["india_observed_pct"]) for s in scenarios]
     return (
-        f"**Exploratory result ({headline['employment_year']} employment data, {headline['workers_millions']:.0f} million workers in the selected series):** "
+        f"**Exploratory result ({headline['employment_year']} labour force survey, {headline['workers_millions']:.0f} million workers):** "
         f"The India employment-weighted theoretical exposure score is about **{headline['india_theoretical_pct']:.0f}%**, "
-        f"and the Claude-derived exposure proxy is about **{headline['india_observed_pct']:.0f}%**. "
+        f"and the Claude-derived proxy is about **{headline['india_observed_pct']:.0f}%**. "
         "These transfer US occupation scores to Indian employment weights; they do not measure Indian AI adoption, "
         "the share of all work performed by AI, or productivity gains.\n\n"
         f"Selected one-at-a-time scenarios range from {min(theory):.0f}% to {max(theory):.0f}% (theoretical) "
@@ -35,7 +35,7 @@ def status_block(headline, fetched_at, scenarios):
 
 
 def sensitivity_block(scenarios):
-    lines = ["| One assumption changed | Theoretical score | Claude-derived proxy |", "|---|---|---|"]
+    lines = ["| One assumption changed | Theoretical exposure | Claude-derived proxy |", "|---|---|---|"]
     for s in scenarios:
         lines.append(f"| {s['scenario']} | {float(s['india_theoretical_pct']):.1f}% | {float(s['india_observed_pct']):.1f}% |")
     return "\n".join(lines)

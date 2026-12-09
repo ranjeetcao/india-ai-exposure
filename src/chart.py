@@ -14,8 +14,10 @@ TEXT, SECONDARY, GRID = "#191919", "#666666", "#e6e6e6"
 OBSERVED, THEORY, WORKERS = "#257de0", "#a8c9f2", "#c9c9c9"
 THEORY_EDGE, OBSERVED_EDGE = "#6ea6ea", "#1b5fb0"   # outlines of the radar's two areas
 BAR_HEIGHT = 0.62
-THEORY_LABEL = "Theoretical exposure score"
-OBSERVED_LABEL = "Claude-derived exposure proxy"
+THEORY_LABEL = "Theoretical exposure: tasks AI could speed up"
+OBSERVED_LABEL = "Claude-derived proxy: tasks seen in Claude use"
+TASKS_TITLE = "Share of tasks in the matching US occupations"   # what every percentage on both charts is
+ALL_WORKERS = "All workers in the survey"
 
 # Spokes of the radar chart, clockwise from the top, in ISCO-08 occupational order:
 # managers and professionals first, then clerical, service, farm, trade and elementary work.
@@ -54,6 +56,9 @@ def use_fonts():
             except Exception:
                 pass
     plt.rcParams["font.family"] = ["Inter", "DejaVu Sans"]
+    if not any(font.name == "Inter" for font in fm.fontManager.ttflist):
+        print("chart.py: Inter is not installed, so the charts are drawn in DejaVu Sans and will not match "
+              "the published images. Install Inter (https://rsms.me/inter/) before committing them.", file=sys.stderr)
 
 
 def load(out_dir):
@@ -70,11 +75,13 @@ def millions_label(millions):
 
 def source_note(year):
     return (
-        f"Exploratory transfer: ILOSTAT employment weights ({year}); US task ratings from Eloundou et al. (2023); "
-        "Claude-derived occupational exposure from Anthropic. Scores do not measure Indian AI adoption or task hours. "
-        "Survey coverage needs verification. Approximate, unvalidated SOC–ISCO mapping; projected US openings weight "
-        "occupations. Farmers blend US managers and farmworkers equally; sales scores transfer US retail tasks. "
-        "Other AI tools are excluded; this proxy is not a lower bound on Indian adoption. Independent analysis."
+        "Exploratory: scores for US occupations applied to India's workforce. They do not measure AI use in India. "
+        f"Workers from ILOSTAT (India's labour force survey, {year}). Theoretical exposure from Eloundou et al. (2023): "
+        "the share of tasks a language model, with tools, could make at least twice as fast. Claude-derived proxy from "
+        "Anthropic's observed exposure: Claude usage only, not a lower bound on AI use in India. US occupations are "
+        "matched to Indian job groups by an approximate, unvalidated hand-built mapping. Farmers are scored as half US "
+        "farm managers, half US farmworkers. Shop and market sales is the least certain row: scored from US "
+        "cashiers and retail salespeople, it is likely overstated. An independent analysis, not an Anthropic chart."
     )
 
 
@@ -119,10 +126,10 @@ def draw_bars(out_dir):
     tasks_ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=9.5, color=SECONDARY)
     tasks_ax.xaxis.grid(True, color=GRID, lw=0.8, zorder=0)
     tasks_ax.set_axisbelow(True)
-    tasks_ax.set_title("Transferred exposure score", fontsize=10.5, color=SECONDARY, loc="left", pad=8)
+    tasks_ax.set_title(TASKS_TITLE, fontsize=10.5, color=SECONDARY, loc="left", pad=8)
 
     workers_ax.set_yticks(rows)
-    workers_ax.set_yticklabels(list(groups.job_group) + ["Selected workforce"], fontsize=10.5, color=TEXT)
+    workers_ax.set_yticklabels(list(groups.job_group) + [ALL_WORKERS], fontsize=10.5, color=TEXT)
     workers_ax.get_yticklabels()[-1].set_fontweight("bold")
     workers_ax.set_ylim(total_row + 0.6, -0.6)
     for ax in (workers_ax, tasks_ax):
@@ -134,8 +141,8 @@ def draw_bars(out_dir):
 
     fig.text(0.03, 0.955, "India: theoretical and Claude-derived exposure scores",
              fontsize=17, fontweight="bold", color=TEXT, ha="left")
-    fig.text(0.03, 0.918, f"Job groups by employment in the selected {year} series. US task scores and global "
-             "Claude usage, mapped onto India's workforce.", fontsize=10, color=SECONDARY, ha="left")
+    fig.text(0.03, 0.918, f"Job groups sorted by number of workers, {year}. US occupation scores applied to India's "
+             "workforce; AI use in India is not measured.", fontsize=10, color=SECONDARY, ha="left")
     handles, labels = tasks_ax.get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper left", bbox_to_anchor=(0.025, 0.895), ncol=2, frameon=False, fontsize=10,
                handlelength=1.2, handleheight=0.9, columnspacing=2.0, labelcolor=TEXT)
@@ -197,9 +204,10 @@ def draw_radar(out_dir):
     fig.text(0.03, 0.962, "India: theoretical and Claude-derived exposure scores",
              fontsize=17, fontweight="bold", color=TEXT, ha="left")
     fig.text(0.03, 0.918,
-             f"Transferred occupation scores; {year} employment weights. Worker counts in brackets; each spoke is one group.\n"
-             f"Selected workforce: theoretical score {headline['india_theoretical_pct']:.0f}%; "
-             f"Claude-derived proxy {headline['india_observed_pct']:.0f}%. Indian adoption is not measured.",
+             f"{TASKS_TITLE}, with millions of workers ({year}) in brackets. Every spoke is one job group, "
+             "whatever its size.\n"
+             f"{ALL_WORKERS}: theoretical exposure {headline['india_theoretical_pct']:.0f}%, "
+             f"Claude-derived proxy {headline['india_observed_pct']:.0f}%. AI use in India is not measured.",
              fontsize=10, color=SECONDARY, ha="left", va="center", linespacing=1.5)
     fig.legend([plt.Rectangle((0, 0), 1, 1, color=THEORY), plt.Rectangle((0, 0), 1, 1, color=OBSERVED)],
                [THEORY_LABEL, OBSERVED_LABEL], loc="upper left", bbox_to_anchor=(0.025, 0.89), ncol=2, frameon=False,

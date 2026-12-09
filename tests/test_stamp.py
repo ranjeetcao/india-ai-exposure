@@ -21,7 +21,7 @@ def status(date="2026-12-16", ilo="aaa", observed=4.9):
 
 def test_status_block_states_the_headline_and_the_range():
     block = stamp.status_block(HEADLINE, "2026-12-09", SCENARIOS)
-    assert "2025 employment data, 477 million workers in the selected series" in block
+    assert "2025 labour force survey, 477 million workers" in block
     assert "about **32%**" in block and "about **5%**" in block
     assert "Indian AI adoption" in block
     assert "United States" not in block
