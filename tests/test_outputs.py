@@ -1,0 +1,88 @@
+"""The committed results must agree with each other and with the README."""
+import json
+import os
+import re
+
+import pandas as pd
+import pytest
+
+import build
+import chart
+import stamp
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTPUT = os.path.join(ROOT, "output")
+
+
+@pytest.fixture(scope="module")
+def headline():
+    with open(os.path.join(OUTPUT, "headline.json")) as f:
+        return json.load(f)
+
+
+@pytest.fixture(scope="module")
+def sensitivity():
+    return pd.read_csv(os.path.join(OUTPUT, "sensitivity.csv"))
+
+
+@pytest.fixture(scope="module")
+def readme():
+    with open(os.path.join(ROOT, "README.md")) as f:
+        return f.read()
+
+
+def block(text, name):
+    return re.search(f"<!-- {name}:START -->\n(.*?)\n<!-- {name}:END -->", text, flags=re.S).group(1)
+
+
+def test_job_groups_cover_the_whole_workforce(headline):
+    groups = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_job_group.csv"))
+    assert list(groups.job_group) == list(groups.sort_values("workers_millions", ascending=False).job_group)
+    assert set(groups.job_group) == set(build.JOB_GROUPS)
+    assert groups.workers_millions.sum() == pytest.approx(headline["workers_millions"], rel=0.02)
+    assert groups.share_of_workers_pct.sum() == pytest.approx(100, abs=0.5)
+    assert (groups.observed_exposure_pct <= groups.theoretical_capability_pct).all()
+
+
+def test_isco_detail_matches_the_job_groups(headline):
+    isco = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_isco2.csv"), dtype={"isco2": str})
+    codes = [code for group in build.JOB_GROUPS.values() for code in group]
+    assert sorted(isco.isco2) == sorted(codes)
+    workers = isco.workers_thousands
+    assert workers.sum() / 1000 == pytest.approx(headline["workers_millions"], rel=0.02)
+    # The headline is the worker-weighted mean of the ISCO rows.
+    assert (isco.theoretical_capability_pct * workers).sum() / workers.sum() == pytest.approx(
+        headline["india_theoretical_pct"], abs=0.1)
+    assert (isco.observed_exposure_pct * workers).sum() / workers.sum() == pytest.approx(
+        headline["india_observed_pct"], abs=0.1)
+
+
+def test_sensitivity_starts_from_the_headline(headline, sensitivity):
+    assert list(sensitivity.scenario) == [name for name, _ in build.SCENARIOS]
+    assert sensitivity.india_theoretical_pct[0] == headline["india_theoretical_pct"]
+    assert sensitivity.india_observed_pct[0] == headline["india_observed_pct"]
+
+
+def test_status_file_matches_the_headline(headline):
+    with open(os.path.join(OUTPUT, "status.json")) as f:
+        status = json.load(f)
+    assert status["headline"] == headline
+    assert all(len(source["sha256"]) == 64 for source in status["sources"].values())
+
+
+def test_readme_shows_the_current_numbers(headline, sensitivity, readme):
+    with open(os.path.join(OUTPUT, "status.json")) as f:
+        last_checked = json.load(f)["last_checked"]
+    scenarios = sensitivity.astype(str).to_dict("records")
+    assert block(readme, "STATUS") == stamp.status_block(headline, last_checked, scenarios)
+    assert block(readme, "SENSITIVITY") == stamp.sensitivity_block(scenarios)
+
+
+def test_chart_draws_from_the_committed_tables(tmp_path):
+    for name in ["india_ai_exposure_by_job_group.csv", "headline.json"]:
+        with open(os.path.join(OUTPUT, name), "rb") as source, open(tmp_path / name, "wb") as copy:
+            copy.write(source.read())
+    path = chart.draw(str(tmp_path))
+    with open(path, "rb") as f:
+        assert f.read(8) == b"\x89PNG\r\n\x1a\n"
+    assert os.path.getsize(path) > 50_000

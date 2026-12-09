@@ -1,0 +1,100 @@
+"""Write the results into README.md and summarise what changed since the last refresh.
+
+Updates the STATUS and SENSITIVITY blocks in the README, rewrites <output_dir>/status.json,
+and writes <data_dir>/refresh_summary.txt, which is worded to be used as a commit message.
+
+Usage: python -I src/stamp.py <data_dir> <output_dir> <readme_path>
+"""
+import csv, json, os, re, sys
+
+HEADLINE_LABELS = {
+    "employment_year": "Employment year",
+    "workers_millions": "Workers (millions)",
+    "india_theoretical_pct": "India theoretical %",
+    "india_observed_pct": "India observed %",
+    "us_theoretical_pct": "US theoretical %",
+    "us_observed_pct": "US observed %",
+}
+
+
+def status_block(headline, fetched_at, scenarios):
+    theory = [float(s["india_theoretical_pct"]) for s in scenarios]
+    observed = [float(s["india_observed_pct"]) for s in scenarios]
+    return (
+        f"**Latest result ({headline['employment_year']} employment, {headline['workers_millions']:.0f} million workers):** "
+        f"AI could in theory speed up about **{headline['india_theoretical_pct']:.0f}%** of the tasks Indian workers do, "
+        f"and about **{headline['india_observed_pct']:.0f}%** shows up in observed Claude usage. "
+        f"The United States comes out at {headline['us_theoretical_pct']:.0f}% and {headline['us_observed_pct']:.0f}%.\n\n"
+        f"These depend on assumptions. Changing one at a time moves the India figures to between "
+        f"{min(theory):.0f}% and {max(theory):.0f}% (theoretical) and between {min(observed):.0f}% and "
+        f"{max(observed):.0f}% (observed). See [Sensitivity](#sensitivity).\n\n"
+        f"Sources last checked on {fetched_at}. Checksums of every source file are in "
+        "[`output/status.json`](output/status.json)."
+    )
+
+
+def sensitivity_block(scenarios):
+    lines = ["| One assumption changed | Theoretical | Observed |", "|---|---|---|"]
+    for s in scenarios:
+        lines.append(f"| {s['scenario']} | {float(s['india_theoretical_pct']):.1f}% | {float(s['india_observed_pct']):.1f}% |")
+    return "\n".join(lines)
+
+
+def replace_block(text, name, body):
+    """Replace what sits between the <!-- NAME:START --> and <!-- NAME:END --> markers."""
+    start, end = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
+    new, count = re.subn(f"{re.escape(start)}.*?{re.escape(end)}", lambda _: f"{start}\n{body}\n{end}", text, flags=re.S)
+    if count != 1:
+        raise ValueError(f"README must contain exactly one {name} block")
+    return new
+
+
+def refresh_summary(previous, current):
+    """Say which sources and headline numbers changed. The first line works as a commit subject."""
+    date = current["last_checked"]
+    if previous is None:
+        return f"Refresh {date}: first run\n"
+    changed = [name for name, source in current["sources"].items()
+               if source["sha256"] != previous.get("sources", {}).get(name, {}).get("sha256")]
+    subject = f"Refresh {date}: " + (f"{', '.join(changed)} changed" if changed else "no source changes")
+    moved = [f"{label}: {previous.get('headline', {}).get(key)} -> {current['headline'][key]}"
+             for key, label in HEADLINE_LABELS.items()
+             if previous.get("headline", {}).get(key) != current["headline"][key]]
+    body = "\n".join(moved) if moved else "Headline numbers unchanged."
+    return f"{subject}\n\n{body}\n"
+
+
+def main(data_dir, out_dir, readme_path):
+    with open(f"{data_dir}/manifest.json") as f:
+        manifest = json.load(f)
+    with open(f"{out_dir}/headline.json") as f:
+        headline = json.load(f)
+    with open(f"{out_dir}/sensitivity.csv", newline="") as f:
+        scenarios = list(csv.DictReader(f))
+
+    status_path = f"{out_dir}/status.json"
+    previous = None
+    if os.path.exists(status_path):
+        with open(status_path) as f:
+            previous = json.load(f)
+    status = {"last_checked": manifest["fetched_at"], "headline": headline,
+              "sources": {name: {"url": source["url"], "sha256": source["sha256"]}
+                          for name, source in manifest["files"].items()}}
+    with open(status_path, "w") as f:
+        json.dump(status, f, indent=2)
+
+    with open(readme_path) as f:
+        text = f.read()
+    text = replace_block(text, "STATUS", status_block(headline, manifest["fetched_at"], scenarios))
+    text = replace_block(text, "SENSITIVITY", sensitivity_block(scenarios))
+    with open(readme_path, "w") as f:
+        f.write(text)
+
+    summary = refresh_summary(previous, status)
+    with open(f"{data_dir}/refresh_summary.txt", "w") as f:
+        f.write(summary)
+    print(summary, end="")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], sys.argv[3])

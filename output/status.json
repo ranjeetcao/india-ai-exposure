@@ -1,0 +1,37 @@
+{
+  "last_checked": "2026-12-09",
+  "headline": {
+    "employment_year": 2025,
+    "workers_millions": 476.6,
+    "india_theoretical_pct": 32.0,
+    "india_observed_pct": 4.9,
+    "us_theoretical_pct": 48.9,
+    "us_observed_pct": 13.0
+  },
+  "sources": {
+    "job_exposure.csv": {
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/labor_market_impacts/job_exposure.csv",
+      "sha256": "4f0a3adf5feeb2ec5f5d02ab18cc5e851a2a4b8470bde84c0c9335017be12d68"
+    },
+    "wage_data.csv": {
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/wage_data.csv",
+      "sha256": "4453fc56402c94306e4749ad62b6f7c313f63d884ca99bab767a52e7d627b15f"
+    },
+    "SOC_Structure.csv": {
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/SOC_Structure.csv",
+      "sha256": "05eb5e689fb471b7a66962b57bba6666dee2c3e6a6854f0f84faf423af68dd17"
+    },
+    "bls_employment_may_2023.csv": {
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/bls_employment_may_2023.csv",
+      "sha256": "4bbfd186cf0b87f6f57f7af86a9258ac457374440f32500b0a3515e64e35d51e"
+    },
+    "occ_level.csv": {
+      "url": "https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occ_level.csv",
+      "sha256": "40c74f53de40aec91c0017d80690cbba915f83a8bb414bcf2f884692f1749acb"
+    },
+    "ilo_ind_oc2.csv": {
+      "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OC2_NB_A&ref_area=IND&format=.csv",
+      "sha256": "0601b2771e59d18af16c61d06fff7854761ab9f2957670242a9693997f9a19c1"
+    }
+  }
+}

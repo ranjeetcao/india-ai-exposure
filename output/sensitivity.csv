@@ -1,0 +1,9 @@
+scenario,india_theoretical_pct,india_observed_pct
+Published estimate,32.0,4.9
+Farmers scored as US farm managers only,39.1,4.8
+Farmers scored as US farmworkers only,24.9,5.0
+Shop and market sales scored as US cashiers only,30.9,3.8
+Shop and market sales scored as US retail salespersons only,32.2,6.1
+Theoretical capability from human ratings only,28.1,4.9
+Theoretical capability from GPT-4 ratings only,35.9,4.9
+US occupations weighted equally inside each job group,29.1,3.6

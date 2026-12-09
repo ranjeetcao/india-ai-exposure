@@ -1,0 +1,79 @@
+"""A miniature copy of every source file, small enough to check the arithmetic by hand."""
+import pytest
+
+JOB_EXPOSURE = """occ_code,title,observed_exposure
+11-9013,"Farmers, Ranchers, and Other Agricultural Managers",0.0
+45-2092,Farmworkers and Laborers,0.02
+41-2011,Cashiers,0.1
+41-2031,Retail Salespersons,0.3
+15-1252,Software Developers,0.5
+15-1251,Computer Programmers,0.7
+55-1011,Air Crew Officers,0.9
+"""
+
+# 15-1299 has two O*NET variants and no observed score. 15-1252 has no openings figure.
+OCC_LEVEL = """O*NET-SOC Code,Title,dv_rating_gamma,human_rating_gamma
+11-9013.00,Farm managers,0.4,0.6
+45-2092.00,Farmworkers,0.2,0.2
+41-2011.00,Cashiers,0.4,0.4
+41-2031.00,Retail Salespersons,0.4,0.6
+15-1252.00,Software Developers,0.8,1.0
+15-1251.00,Computer Programmers,0.9,0.9
+15-1299.08,Computer Systems Engineers,0.5,0.5
+15-1299.09,IT Project Managers,0.7,0.7
+55-1011.00,Air Crew Officers,1.0,1.0
+"""
+
+WAGE_DATA = """SOCcode,JobName,JobForecast
+11-9013.00,Farm managers,100
+45-2092.00,Farmworkers,300
+41-2011.00,Cashiers,600
+41-2031.00,Retail Salespersons,400
+15-1251.00,Computer Programmers,200
+15-1299.08,Computer Systems Engineers,100
+15-1299.09,IT Project Managers,200
+"""
+
+SOC_STRUCTURE = """Major Group,Minor Group,SOC or O*NET-SOC 2019 Title
+11-0000,,Management Occupations
+,11-1000,Top Executives
+15-0000,,Computer and Mathematical Occupations
+41-0000,,Sales and Related Occupations
+45-0000,,"Farming, Fishing, and Forestry Occupations"
+"""
+
+BLS_EMPLOYMENT = """SOC or O*NET-SOC 2019 Title,bls_distribution
+Management Occupations,100
+Computer and Mathematical Occupations,100
+Sales and Related Occupations,200
+"Farming, Fishing, and Forestry Occupations",100
+"""
+
+# 2025 is the latest year. The 2024 and SEX_M rows must be ignored.
+ILO = """ref_area,source,indicator,sex,classif1,time,obs_value
+IND,BA:1,EMP,SEX_T,OC2_ISCO08_TOTAL,2025,2000
+IND,BA:1,EMP,SEX_T,OC2_ISCO08_61,2025,1000
+IND,BA:1,EMP,SEX_T,OC2_ISCO08_92,2025,500
+IND,BA:1,EMP,SEX_T,OC2_ISCO08_52,2025,300
+IND,BA:1,EMP,SEX_T,OC2_ISCO08_25,2025,200
+IND,BA:1,EMP,SEX_M,OC2_ISCO08_TOTAL,2025,1200
+IND,BA:1,EMP,SEX_M,OC2_ISCO08_61,2025,700
+IND,BA:1,EMP,SEX_T,OC2_ISCO08_TOTAL,2024,1900
+IND,BA:1,EMP,SEX_T,OC2_ISCO08_61,2024,1900
+"""
+
+FILES = {
+    "job_exposure.csv": JOB_EXPOSURE,
+    "occ_level.csv": OCC_LEVEL,
+    "wage_data.csv": WAGE_DATA,
+    "SOC_Structure.csv": SOC_STRUCTURE,
+    "bls_employment_may_2023.csv": BLS_EMPLOYMENT,
+    "ilo_ind_oc2.csv": ILO,
+}
+
+
+@pytest.fixture
+def data_dir(tmp_path):
+    for name, text in FILES.items():
+        (tmp_path / name).write_text(text)
+    return str(tmp_path)
