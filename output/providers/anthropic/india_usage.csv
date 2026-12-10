@@ -1,0 +1,1292 @@
+date_start,date_end,geo_id,geo_level,category_name,hierarchy_level,metric_id,value,node_name,node_external_id
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,Study details of artistic productions.,4.A.1.a.1.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.28,Read documents or materials to inform work processes.,4.A.1.a.1.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,8.6,Gather information from physical or electronic sources.,4.A.1.a.1.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Consult legal materials or public records.,4.A.1.a.1.I05
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,Gather data about operational or development activities.,4.A.1.a.1.I06
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,Obtain information about goods or services.,4.A.1.a.1.I07
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.18,Collect information about patients or clients.,4.A.1.a.1.I12
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.16,Collect data about consumer needs or opinions.,4.A.1.a.1.I14
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,Research biological or ecological phenomena.,4.A.1.a.1.I16
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,Research historical or social issues.,4.A.1.a.1.I18
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,Research healthcare issues.,4.A.1.a.1.I19
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.08,Research technology designs or applications.,4.A.1.a.1.I20
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.02,Investigate organizational or operational problems.,4.A.1.a.1.I22
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,Interview people to obtain information.,4.A.1.a.1.I23
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Monitor operation of computer or information technologies.,4.A.1.a.2.I10
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.05,Test performance of computer or information systems.,4.A.1.b.2.I08
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.02,"Measure physical characteristics of materials, products, or equipment.",4.A.1.b.3.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.07,Estimate project development or operational costs.,4.A.1.b.3.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.33,Calculate financial data.,4.A.1.b.3.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.02,"Assess living, work, or social needs or status of individuals or communities.",4.A.2.a.1.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.06,"Evaluate programs, practices, or processes.",4.A.2.a.1.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.18,"Assess student capabilities, needs, or performance.",4.A.2.a.1.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.15,Evaluate personnel capabilities or performance.,4.A.2.a.1.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,Evaluate patient or client condition or treatment options.,4.A.2.a.1.I06
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.23,"Evaluate the characteristics, usefulness, or performance of products or technologies.",4.A.2.a.1.I07
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.07,Evaluate scholarly work.,4.A.2.a.1.I08
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Evaluate project feasibility.,4.A.2.a.1.I10
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.28,Evaluate the quality or accuracy of data.,4.A.2.a.2.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.56,"Compile records, documentation, or other data.",4.A.2.a.2.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.31,Examine materials or documentation for accuracy or compliance.,4.A.2.a.3.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.02,"Examine financial activities, operations, or systems.",4.A.2.a.3.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.77,Analyze market or industry conditions.,4.A.2.a.4.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.11,Analyze business or financial risks.,4.A.2.a.4.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.38,Analyze scientific or applied data using mathematical principles.,4.A.2.a.4.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.55,"Evaluate designs, specifications, or other technical data.",4.A.2.a.4.I05
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.18,Analyze health or medical data.,4.A.2.a.4.I06
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.82,Analyze data to improve operations.,4.A.2.a.4.I07
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.08,"Research laws, precedents, or other legal data.",4.A.2.a.4.I08
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Assess characteristics or impacts of regulations or policies.,4.A.2.a.4.I09
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.33,Analyze business or financial data.,4.A.2.a.4.I11
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.25,Analyze performance of systems or equipment.,4.A.2.a.4.I12
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,Determine values or prices of goods or services.,4.A.2.b.1.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.87,Diagnose system or equipment problems.,4.A.2.b.1.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.09,Determine operational methods or procedures.,4.A.2.b.1.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,3.78,Edit written materials or documents.,4.A.2.b.1.I07
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.02,Determine resource needs of projects or operations.,4.A.2.b.1.I08
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.07,Implement procedures or processes.,4.A.2.b.1.I09
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.02,Alter audio or video recordings.,4.A.2.b.1.I11
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.1,Develop patient or client care or treatment plans.,4.A.2.b.2.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,4.08,Design computer or information systems or applications.,4.A.2.b.2.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.86,Develop business or marketing plans.,4.A.2.b.2.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.07,Develop recipes or menus.,4.A.2.b.2.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,"Develop safety standards, policies, or procedures.",4.A.2.b.2.I05
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.08,Design databases.,4.A.2.b.2.I06
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.63,Develop technical specifications for products or operations.,4.A.2.b.2.I07
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.22,Develop financial or business plans.,4.A.2.b.2.I09
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.05,Design structures or facilities.,4.A.2.b.2.I11
+2026-04-01,2026-05-01,IND,country,onet,2,pct,2.55,Develop marketing or promotional materials.,4.A.2.b.2.I12
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,Design industrial systems or equipment.,4.A.2.b.2.I14
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.3,"Develop educational programs, plans, or procedures.",4.A.2.b.2.I15
+2026-04-01,2026-05-01,IND,country,onet,2,pct,2.94,Create visual designs or displays.,4.A.2.b.2.I18
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,"Develop models of systems, processes, or products.",4.A.2.b.2.I21
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.83,"Develop news, entertainment, or artistic content.",4.A.2.b.2.I22
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.13,Develop research plans or methodologies.,4.A.2.b.2.I23
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.02,Design electrical or electronic systems or equipment.,4.A.2.b.2.I24
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.32,Create artistic designs or performances.,4.A.2.b.2.I25
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.1,Develop scientific or mathematical theories or models.,4.A.2.b.2.I26
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.07,Develop organizational or program goals or objectives.,4.A.2.b.2.I27
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Maintain current knowledge in area of expertise.,4.A.2.b.3.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.11,"Develop organizational policies, systems, or processes.",4.A.2.b.4.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Schedule appointments.,4.A.2.b.5.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.05,Plan events or programs.,4.A.2.b.6.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.24,Plan work activities.,4.A.2.b.6.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,4.81,Program computer systems or production equipment.,4.A.3.b.1.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Implement security measures for computer or information systems.,4.A.3.b.1.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.05,"Set up computer systems, networks, or other information systems.",4.A.3.b.1.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,4.69,Resolve computer problems.,4.A.3.b.1.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.12,Operate computer systems or computerized equipment.,4.A.3.b.1.I05
+2026-04-01,2026-05-01,IND,country,onet,2,pct,3.2,Process digital or online data.,4.A.3.b.1.I06
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.11,"Prepare financial documents, reports, or budgets.",4.A.3.b.6.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.63,Present research or technical information.,4.A.3.b.6.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Prepare health or medical documents.,4.A.3.b.6.I06
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.1,Prepare proposals or grant applications.,4.A.3.b.6.I07
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.24,Maintain operational records.,4.A.3.b.6.I08
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.34,"Document technical designs, procedures, or activities.",4.A.3.b.6.I09
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,Maintain sales or financial records.,4.A.3.b.6.I10
+2026-04-01,2026-05-01,IND,country,onet,2,pct,5.24,Prepare informational or instructional materials.,4.A.3.b.6.I12
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.08,"Prepare documentation for contracts, applications, or permits.",4.A.3.b.6.I13
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.33,Prepare legal or regulatory documents.,4.A.3.b.6.I14
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.22,Prepare reports of operational or procedural activities.,4.A.3.b.6.I15
+2026-04-01,2026-05-01,IND,country,onet,2,pct,3.56,Write material for artistic or commercial purposes.,4.A.3.b.6.I16
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.44,Explain technical details of products or services.,4.A.4.a.1.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.49,"Explain regulations, policies, or procedures.",4.A.4.a.1.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.45,"Interpret language, cultural, or religious information for others.",4.A.4.a.1.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.24,Explain financial information.,4.A.4.a.1.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.25,Explain medical information to patients or family members.,4.A.4.a.1.I05
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,Communicate with others about operational plans or activities.,4.A.4.a.2.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,Communicate with others about specifications or project details.,4.A.4.a.2.I09
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.22,Confer with clients to determine needs or order specifications.,4.A.4.a.2.I13
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.85,Provide information or assistance to the public.,4.A.4.a.3.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.88,"Provide information to guests, clients, or customers.",4.A.4.a.3.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,Assist others to access additional services or resources.,4.A.4.a.5.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.01,Assist individuals with paperwork.,4.A.4.a.5.I08
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.07,"Provide general assistance to others, such as customers, patrons, or motorists.",4.A.4.a.5.I10
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.63,Respond to customer problems or inquiries.,4.A.4.a.8.I03
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.03,Teach life skills.,4.A.4.b.3.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,4.73,Teach academic or vocational subjects.,4.A.4.b.3.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.04,Train others on operational or work procedures.,4.A.4.b.3.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.32,Train others to use equipment or products.,4.A.4.b.3.I05
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.08,Coach others.,4.A.4.b.5.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.09,Provide support or encouragement to others.,4.A.4.b.5.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.75,Advise patients or clients on medical issues.,4.A.4.b.6.I01
+2026-04-01,2026-05-01,IND,country,onet,2,pct,3.92,Advise others on products or services.,4.A.4.b.6.I02
+2026-04-01,2026-05-01,IND,country,onet,2,pct,6.71,Advise others on the design or use of technologies.,4.A.4.b.6.I04
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.87,Advise others on business or operational matters.,4.A.4.b.6.I05
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.48,Advise others on healthcare or wellness issues.,4.A.4.b.6.I06
+2026-04-01,2026-05-01,IND,country,onet,2,pct,2.52,Advise others on educational or vocational matters.,4.A.4.b.6.I07
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.49,Advise others on legal or regulatory matters.,4.A.4.b.6.I08
+2026-04-01,2026-05-01,IND,country,onet,2,pct,2.35,Counsel others about personal matters.,4.A.4.b.6.I10
+2026-04-01,2026-05-01,IND,country,onet,2,pct,1.32,Advise others on financial matters.,4.A.4.b.6.I11
+2026-04-01,2026-05-01,IND,country,onet,2,pct,0.76,Perform administrative or clerical activities.,4.A.4.c.1.I01
+2026-04-01,2026-05-01,IND,country,onet,3,pct,9.49,Getting Information,4.A.1.a.1
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.06,"Monitoring Processes, Materials, or Surroundings",4.A.1.a.2
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.05,"Identifying Objects, Actions, and Events",4.A.1.b.1
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.06,"Inspecting Equipment, Structures, or Materials",4.A.1.b.2
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.42,"Estimating the Quantifiable Characteristics of Products, Events, or Information",4.A.1.b.3
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.81,"Judging the Qualities of Objects, Services, or People",4.A.2.a.1
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.86,Processing Information,4.A.2.a.2
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.33,Evaluating Information to Determine Compliance with Standards,4.A.2.a.3
+2026-04-01,2026-05-01,IND,country,onet,3,pct,5.5,Analyzing Data or Information,4.A.2.a.4
+2026-04-01,2026-05-01,IND,country,onet,3,pct,4.9,Making Decisions and Solving Problems,4.A.2.b.1
+2026-04-01,2026-05-01,IND,country,onet,3,pct,14.41,Thinking Creatively,4.A.2.b.2
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.03,Updating and Using Relevant Knowledge,4.A.2.b.3
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.18,Developing Objectives and Strategies,4.A.2.b.4
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.04,Scheduling Work and Activities,4.A.2.b.5
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.29,"Organizing, Planning, and Prioritizing Work",4.A.2.b.6
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.01,Handling and Moving Objects,4.A.3.a.2
+2026-04-01,2026-05-01,IND,country,onet,3,pct,12.91,Working with Computers,4.A.3.b.1
+2026-04-01,2026-05-01,IND,country,onet,3,pct,11.9,Documenting/Recording Information,4.A.3.b.6
+2026-04-01,2026-05-01,IND,country,onet,3,pct,2.87,Interpreting the Meaning of Information for Others,4.A.4.a.1
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.31,"Communicating with Supervisors, Peers, or Subordinates",4.A.4.a.2
+2026-04-01,2026-05-01,IND,country,onet,3,pct,1.73,Communicating with People Outside the Organization,4.A.4.a.3
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.13,Assisting and Caring for Others,4.A.4.a.5
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.06,Selling or Influencing Others,4.A.4.a.6
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.01,Resolving Conflicts and Negotiating with Others,4.A.4.a.7
+2026-04-01,2026-05-01,IND,country,onet,3,pct,1.66,Performing for or Working Directly with the Public,4.A.4.a.8
+2026-04-01,2026-05-01,IND,country,onet,3,pct,5.15,Training and Teaching Others,4.A.4.b.3
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.17,Coaching and Developing Others,4.A.4.b.5
+2026-04-01,2026-05-01,IND,country,onet,3,pct,21.43,Providing Consultation and Advice to Others,4.A.4.b.6
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.77,Performing Administrative Activities,4.A.4.c.1
+2026-04-01,2026-05-01,IND,country,onet,3,pct,0.01,Staffing Organizational Units,4.A.4.c.2
+2026-04-01,2026-05-01,IND,country,overall,0,usage_pct,6.92,Overall,-
+2026-04-01,2026-05-01,IND,country,overall,0,usage_per_capita_index,0.31,Overall,-
+2026-04-01,2026-05-01,IND,country,overall,0,use_case_coursework_pct,22.04,Overall,-
+2026-04-01,2026-05-01,IND,country,overall,0,use_case_personal_pct,33.19,Overall,-
+2026-04-01,2026-05-01,IND,country,overall,0,use_case_work_pct,44.77,Overall,-
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.11,Chief Executives,11-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.22,General and Operations Managers,11-1021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.76,Advertising and Promotions Managers,11-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.55,Marketing Managers,11-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Sales Managers,11-2022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.17,Public Relations Managers,11-2032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Fundraising Managers,11-2033.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Administrative Services Managers,11-3012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Facilities Managers,11-3013.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Security Managers,11-3013.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.3,Computer and Information Systems Managers,11-3021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Financial Managers,11-3031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Treasurers and Controllers,11-3031.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.13,Investment Fund Managers,11-3031.03
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Industrial Production Managers,11-3051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.39,Quality Control Systems Managers,11-3051.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Biomass Power Plant Managers,11-3051.04
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Purchasing Managers,11-3061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.09,"Transportation, Storage, and Distribution Managers",11-3071.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Compensation and Benefits Managers,11-3111.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Human Resources Managers,11-3121.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.33,Training and Development Managers,11-3131.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Farmers, Ranchers, and Other Agricultural Managers",11-9013.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Education and Childcare Administrators, Preschool and Daycare",11-9031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.1,"Education Administrators, Kindergarten through Secondary",11-9032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.91,"Education Administrators, Postsecondary",11-9033.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Architectural and Engineering Managers,11-9041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Food Service Managers,11-9051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,"Entertainment and Recreation Managers, Except Gambling",11-9072.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Lodging Managers,11-9081.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Medical and Health Services Managers,11-9111.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Natural Sciences Managers,11-9121.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Clinical Research Coordinators,11-9121.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Postmasters and Mail Superintendents,11-9131.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Social and Community Service Managers,11-9151.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Funeral Home Managers,11-9171.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.19,Fitness and Wellness Coordinators,11-9179.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Spa Managers,11-9179.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Regulatory Affairs Managers,11-9199.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Compliance Managers,11-9199.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Loss Prevention Managers,11-9199.08
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Wind Energy Development Managers,11-9199.10
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,"Agents and Business Managers of Artists, Performers, and Athletes",13-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,"Wholesale and Retail Buyers, Except Farm Products",13-1022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",13-1023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Compliance Officers,13-1041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Government Property Inspectors and Investigators,13-1041.04
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Regulatory Affairs Specialists,13-1041.07
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Customs Brokers,13-1041.08
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Human Resources Specialists,13-1071.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.14,Logisticians,13-1081.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Logistics Engineers,13-1081.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Logistics Analysts,13-1081.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.14,Project Management Specialists,13-1082.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.14,Management Analysts,13-1111.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.1,"Meeting, Convention, and Event Planners",13-1121.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Fundraisers,13-1131.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Compensation, Benefits, and Job Analysis Specialists",13-1141.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.19,Training and Development Specialists,13-1151.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.24,Market Research Analysts and Marketing Specialists,13-1161.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.5,Search Marketing Strategists,13-1161.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Business Continuity Planners,13-1199.04
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Sustainability Specialists,13-1199.05
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.68,Online Merchants,13-1199.06
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Security Management Specialists,13-1199.07
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.09,Accountants and Auditors,13-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Appraisers and Assessors of Real Estate,13-2023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Budget Analysts,13-2031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Credit Analysts,13-2041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.2,Financial and Investment Analysts,13-2051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.26,Personal Financial Advisors,13-2052.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.26,Financial Risk Specialists,13-2054.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Financial Examiners,13-2061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.19,Credit Counselors,13-2071.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Loan Officers,13-2072.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Tax Preparers,13-2082.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.19,Financial Quantitative Analysts,13-2099.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Fraud Examiners, Investigators and Analysts",13-2099.04
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,2.38,Computer Systems Analysts,15-1211.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Computer and Information Research Scientists,15-1221.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Computer Network Support Specialists,15-1231.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,2.03,Computer User Support Specialists,15-1232.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Computer Network Architects,15-1241.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Telecommunications Engineering Specialists,15-1241.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.19,Database Administrators,15-1242.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.19,Database Architects,15-1243.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,2.77,Data Warehousing Specialists,15-1243.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.17,Network and Computer Systems Administrators,15-1244.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,2.65,Computer Programmers,15-1251.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.47,Software Developers,15-1252.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,2.0,Software Quality Assurance Analysts and Testers,15-1253.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.99,Web Developers,15-1254.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,2.46,Web and Digital Interface Designers,15-1255.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.21,Video Game Designers,15-1255.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.27,Web Administrators,15-1299.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.94,Geographic Information Systems Technologists and Technicians,15-1299.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,3.62,Document Management Specialists,15-1299.03
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Penetration Testers,15-1299.04
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.16,Information Security Engineers,15-1299.05
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.21,Digital Forensics Analysts,15-1299.06
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.1,Blockchain Engineers,15-1299.07
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.18,Computer Systems Engineers/Architects,15-1299.08
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Information Technology Project Managers,15-1299.09
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Actuaries,15-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.12,Mathematicians,15-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.29,Operations Research Analysts,15-2031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.29,Statisticians,15-2041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.16,Biostatisticians,15-2041.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.91,Data Scientists,15-2051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.4,Business Intelligence Analysts,15-2051.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.23,Clinical Data Managers,15-2051.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.34,Bioinformatics Technicians,15-2099.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,"Architects, Except Landscape and Naval",17-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Landscape Architects,17-1012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Geodetic Surveyors,17-1022.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Aerospace Engineers,17-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Agricultural Engineers,17-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Bioengineers and Biomedical Engineers,17-2031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Civil Engineers,17-2051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Transportation Engineers,17-2051.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Water/Wastewater Engineers,17-2051.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.28,Computer Hardware Engineers,17-2061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Electrical Engineers,17-2071.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.21,"Electronics Engineers, Except Computer",17-2072.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Environmental Engineers,17-2081.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Health and Safety Engineers, Except Mining Safety Engineers and Inspectors",17-2111.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Industrial Engineers,17-2112.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Human Factors Engineers and Ergonomists,17-2112.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Validation Engineers,17-2112.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.11,Manufacturing Engineers,17-2112.03
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Marine Engineers and Naval Architects,17-2121.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Materials Engineers,17-2131.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.2,Mechanical Engineers,17-2141.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.29,Automotive Engineers,17-2141.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Nuclear Engineers,17-2161.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Petroleum Engineers,17-2171.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Energy Engineers, Except Wind and Solar",17-2199.03
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.3,Mechatronics Engineers,17-2199.05
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Microsystems Engineers,17-2199.06
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.09,Photonics Engineers,17-2199.07
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Robotics Engineers,17-2199.08
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Nanosystems Engineers,17-2199.09
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Solar Energy Systems Engineers,17-2199.11
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Architectural and Civil Drafters,17-3011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Electrical and Electronics Drafters,17-3012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Mechanical Drafters,17-3013.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Civil Engineering Technologists and Technicians,17-3022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Electrical and Electronic Engineering Technologists and Technicians,17-3023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Electro-Mechanical and Mechatronics Technologists and Technicians,17-3024.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.18,Environmental Engineering Technologists and Technicians,17-3025.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.19,Industrial Engineering Technologists and Technicians,17-3026.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.24,Mechanical Engineering Technologists and Technicians,17-3027.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Automotive Engineering Technicians,17-3027.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Surveying and Mapping Technicians,17-3031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Microbiologists,19-1022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.59,Bioinformatics Scientists,19-1029.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.13,Molecular and Cellular Biologists,19-1029.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Biologists,19-1029.04
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Park Naturalists,19-1031.03
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Epidemiologists,19-1041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Astronomers,19-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.14,Physicists,19-2012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Atmospheric and Space Scientists,19-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Chemists,19-2031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.13,Materials Scientists,19-2032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.25,"Environmental Scientists and Specialists, Including Health",19-2041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.15,Remote Sensing Scientists and Technologists,19-2099.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Economists,19-3011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.1,Environmental Economists,19-3011.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Survey Researchers,19-3022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.3,Industrial-Organizational Psychologists,19-3032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.89,Clinical and Counseling Psychologists,19-3033.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,School Psychologists,19-3034.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Neuropsychologists,19-3039.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Clinical Neuropsychologists,19-3039.03
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Sociologists,19-3041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Urban and Regional Planners,19-3051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Anthropologists and Archeologists,19-3091.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Geographers,19-3092.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Historians,19-3093.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Political Scientists,19-3094.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Transportation Planners,19-3099.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.26,Agricultural Technicians,19-4012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Biological Technicians,19-4021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.34,Chemical Technicians,19-4031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Hydrologic Technicians,19-4044.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.14,Social Science Research Assistants,19-4061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.6,Quality Control Analysts,19-4099.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Remote Sensing Technicians,19-4099.03
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.09,Occupational Health and Safety Specialists,19-5011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Occupational Health and Safety Technicians,19-5012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Substance Abuse and Behavioral Disorder Counselors,21-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.34,"Educational, Guidance, and Career Counselors and Advisors",21-1012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.35,Marriage and Family Therapists,21-1013.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.31,Mental Health Counselors,21-1014.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Rehabilitation Counselors,21-1015.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Child, Family, and School Social Workers",21-1021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Social and Human Service Assistants,21-1093.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.29,Community Health Workers,21-1094.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.28,Clergy,21-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.7,"Directors, Religious Activities and Education",21-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.32,Lawyers,23-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Judicial Law Clerks,23-1012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Administrative Law Judges, Adjudicators, and Hearing Officers",23-1021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,"Arbitrators, Mediators, and Conciliators",23-1022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Judges, Magistrate Judges, and Magistrates",23-1023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.16,Paralegals and Legal Assistants,23-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Title Examiners, Abstractors, and Searchers",23-2093.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,"Business Teachers, Postsecondary",25-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Computer Science Teachers, Postsecondary",25-1021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Mathematical Science Teachers, Postsecondary",25-1022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Architecture Teachers, Postsecondary",25-1031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,"Engineering Teachers, Postsecondary",25-1032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Agricultural Sciences Teachers, Postsecondary",25-1041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.09,"Biological Science Teachers, Postsecondary",25-1042.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,"Forestry and Conservation Science Teachers, Postsecondary",25-1043.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.3,"Atmospheric, Earth, Marine, and Space Sciences Teachers, Postsecondary",25-1051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Chemistry Teachers, Postsecondary",25-1052.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Environmental Science Teachers, Postsecondary",25-1053.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Physics Teachers, Postsecondary",25-1054.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,"Anthropology and Archeology Teachers, Postsecondary",25-1061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,"Area, Ethnic, and Cultural Studies Teachers, Postsecondary",25-1062.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Economics Teachers, Postsecondary",25-1063.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Geography Teachers, Postsecondary",25-1064.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Political Science Teachers, Postsecondary",25-1065.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Psychology Teachers, Postsecondary",25-1066.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Sociology Teachers, Postsecondary",25-1067.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Health Specialties Teachers, Postsecondary",25-1071.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Nursing Instructors and Teachers, Postsecondary",25-1072.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Education Teachers, Postsecondary",25-1081.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Library Science Teachers, Postsecondary",25-1082.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Criminal Justice and Law Enforcement Teachers, Postsecondary",25-1111.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Law Teachers, Postsecondary",25-1112.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,"Social Work Teachers, Postsecondary",25-1113.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.26,"Art, Drama, and Music Teachers, Postsecondary",25-1121.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Communications Teachers, Postsecondary",25-1122.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.12,"English Language and Literature Teachers, Postsecondary",25-1123.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Foreign Language and Literature Teachers, Postsecondary",25-1124.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"History Teachers, Postsecondary",25-1125.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.38,"Philosophy and Religion Teachers, Postsecondary",25-1126.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Family and Consumer Sciences Teachers, Postsecondary",25-1192.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Recreation and Fitness Studies Teachers, Postsecondary",25-1193.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.42,"Career/Technical Education Teachers, Postsecondary",25-1194.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.0,"Preschool Teachers, Except Special Education",25-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Kindergarten Teachers, Except Special Education",25-2012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,"Elementary School Teachers, Except Special Education",25-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Middle School Teachers, Except Special and Career/Technical Education",25-2022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Career/Technical Education Teachers, Middle School",25-2023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.0,"Secondary School Teachers, Except Special and Career/Technical Education",25-2031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,"Career/Technical Education Teachers, Secondary School",25-2032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,"Special Education Teachers, Preschool",25-2051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Special Education Teachers, Kindergarten",25-2055.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,"Special Education Teachers, Elementary School",25-2056.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Special Education Teachers, Middle School",25-2057.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Special Education Teachers, Secondary School",25-2058.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.12,"Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",25-3011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.16,Self-Enrichment Teachers,25-3021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,2.7,"Substitute Teachers, Short-Term",25-3031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.83,Tutors,25-3041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.2,Archivists,25-4011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Curators,25-4012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,3.16,Librarians and Media Collections Specialists,25-4022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.17,Library Technicians,25-4031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Farm and Home Management Educators,25-9021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.34,Instructional Coordinators,25-9031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,"Teaching Assistants, Preschool, Elementary, Middle, and Secondary School, Except Special Education",25-9042.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Teaching Assistants, Special Education",25-9043.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.65,"Teaching Assistants, Postsecondary",25-9044.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.12,Art Directors,27-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.15,Craft Artists,27-1012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.18,"Fine Artists, Including Painters, Sculptors, and Illustrators",27-1013.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Special Effects Artists and Animators,27-1014.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.14,Commercial and Industrial Designers,27-1021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Floral Designers,27-1023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.09,Graphic Designers,27-1024.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Interior Designers,27-1025.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.17,Actors,27-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.15,Producers and Directors,27-2012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Media Programming Directors,27-2012.03
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Coaches and Scouts,27-2022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Umpires, Referees, and Other Sports Officials",27-2023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Disc Jockeys, Except Radio",27-2091.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.13,Broadcast Announcers and Radio Disc Jockeys,27-3011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.37,"News Analysts, Reporters, and Journalists",27-3023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.35,Public Relations Specialists,27-3031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,2.18,Editors,27-3041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.28,Technical Writers,27-3042.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.83,Writers and Authors,27-3043.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.1,"Poets, Lyricists and Creative Writers",27-3043.05
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.39,Interpreters and Translators,27-3091.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.56,Audio and Video Technicians,27-4011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Broadcast Technicians,27-4012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Sound Engineering Technicians,27-4014.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Photographers,27-4021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,"Camera Operators, Television, Video, and Film",27-4031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Film and Video Editors,27-4032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.26,Chiropractors,29-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.2,Dietitians and Nutritionists,29-1031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Pharmacists,29-1051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Physician Assistants,29-1071.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Physical Therapists,29-1123.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Speech-Language Pathologists,29-1127.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.13,Exercise Physiologists,29-1128.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Art Therapists,29-1129.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Music Therapists,29-1129.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Registered Nurses,29-1141.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Acute Care Nurses,29-1141.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Advanced Practice Psychiatric Nurses,29-1141.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Clinical Nurse Specialists,29-1141.04
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Nurse Midwives,29-1161.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,Nurse Practitioners,29-1171.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Anesthesiologists,29-1211.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.6,Cardiologists,29-1212.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Emergency Medicine Physicians,29-1214.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Family Medicine Physicians,29-1215.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,General Internal Medicine Physicians,29-1216.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Neurologists,29-1217.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Obstetricians and Gynecologists,29-1218.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Pediatricians, General",29-1221.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Physicians, Pathologists",29-1222.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Psychiatrists,29-1223.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Radiologists,29-1224.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Allergists and Immunologists,29-1229.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Sports Medicine Physicians,29-1229.06
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Naturopathic Physicians,29-1299.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Orthoptists,29-1299.02
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.1,Medical Dosimetrists,29-2036.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Emergency Medical Technicians,29-2042.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Paramedics,29-2043.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Dietetic Technicians,29-2051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.16,Pharmacy Technicians,29-2052.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Psychiatric Technicians,29-2053.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Patient Representatives,29-2099.08
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Athletic Trainers,29-9091.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Genetic Counselors,29-9092.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Midwives,29-9099.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Personal Care Aides,31-1122.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.31,Nursing Assistants,31-1131.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,Medical Assistants,31-9092.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Medical Transcriptionists,31-9094.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Correctional Officers,33-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Police and Detectives,33-1012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.1,Correctional Officers and Jailers,33-3012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Police and Sheriff's Patrol Officers,33-3051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Customs and Border Protection Officers,33-3051.04
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Cooks, Private Household",35-2013.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Bartenders,35-3011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Waiters and Waitresses,35-3031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Dining Room and Cafeteria Attendants and Bartender Helpers,35-9011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.14,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",35-9031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,First-Line Supervisors of Housekeeping and Janitorial Workers,37-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,"First-Line Supervisors of Entertainment and Recreation Workers, Except Gambling Services",39-1014.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Animal Caretakers,39-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Gambling Dealers,39-3011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.59,"Locker Room, Coatroom, and Dressing Room Attendants",39-3093.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Funeral Attendants,39-4021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Barbers,39-5011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,"Hairdressers, Hairstylists, and Cosmetologists",39-5012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Skincare Specialists,39-5094.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Baggage Porters and Bellhops,39-6011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Tour Guides and Escorts,39-7011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Childcare Workers,39-9011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,Exercise Trainers and Group Fitness Instructors,39-9031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.1,Recreation Workers,39-9032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.14,Residential Advisors,39-9041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,First-Line Supervisors of Retail Sales Workers,41-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,First-Line Supervisors of Non-Retail Sales Workers,41-1012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.93,Cashiers,41-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.74,Counter and Rental Clerks,41-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Parts Salespersons,41-2022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.21,Retail Salespersons,41-2031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.13,Advertising Sales Agents,41-3011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.12,"Securities, Commodities, and Financial Services Sales Agents",41-3031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Travel Agents,41-3041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.28,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",41-3091.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.33,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",41-4011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Solar Sales Representatives and Assessors,41-4011.07
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.03,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",41-4012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.75,Demonstrators and Product Promoters,41-9011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Real Estate Sales Agents,41-9022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.71,Sales Engineers,41-9031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.47,Telemarketers,41-9041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.26,"Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",41-9091.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.28,First-Line Supervisors of Office and Administrative Support Workers,43-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,"Switchboard Operators, Including Answering Service",43-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Billing and Posting Clerks,43-3021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.22,"Bookkeeping, Accounting, and Auditing Clerks",43-3031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Payroll and Timekeeping Clerks,43-3051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Tellers,43-3071.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.31,Correspondence Clerks,43-4021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.12,"Court, Municipal, and License Clerks",43-4031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Customer Service Representatives,43-4051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.04,"Eligibility Interviewers, Government Programs",43-4061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.11,File Clerks,43-4071.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.23,"Interviewers, Except Eligibility and Loan",43-4111.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Library Assistants, Clerical",43-4121.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Order Clerks,43-4151.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Human Resources Assistants, Except Payroll and Timekeeping",43-4161.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.3,Receptionists and Information Clerks,43-4171.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Reservation and Transportation Ticket Agents and Travel Clerks,43-4181.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.11,"Production, Planning, and Expediting Clerks",43-5061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Weighers, Measurers, Checkers, and Samplers, Recordkeeping",43-5111.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.28,Executive Secretaries and Executive Administrative Assistants,43-6011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Legal Secretaries and Administrative Assistants,43-6012.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.39,"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",43-6014.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,Data Entry Keyers,43-9021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,1.72,Word Processors and Typists,43-9022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.83,Desktop Publishers,43-9031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.64,Insurance Claims and Policy Processing Clerks,43-9041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.41,"Office Clerks, General",43-9061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.29,Proofreaders and Copy Markers,43-9081.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.38,Statistical Assistants,43-9111.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Agricultural Inspectors,45-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Carpenters,47-2031.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Computer, Automated Teller, and Office Machine Repairers",49-2011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,"Radio, Cellular, and Tower Equipment Installers and Repairers",49-2021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.08,"Telecommunications Equipment Installers and Repairers, Except Line Installers",49-2022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.07,"Electrical and Electronics Repairers, Powerhouse, Substation, and Relay",49-2095.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Audiovisual Equipment Installers and Repairers,49-2097.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Security and Fire Alarm Systems Installers,49-2098.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Automotive Service Technicians and Mechanics,49-3023.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Motorboat Mechanics and Service Technicians,49-3051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Industrial Machinery Mechanics,49-9041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Millwrights,49-9044.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.05,Geothermal Technicians,49-9099.01
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.16,First-Line Supervisors of Production and Operating Workers,51-1011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Electrical and Electronic Equipment Assemblers,51-2022.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Bakers,51-3011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Machinists,51-4041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Cabinetmakers and Bench Carpenters,51-7011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,"Patternmakers, Wood",51-7032.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Nuclear Power Reactor Operators,51-8011.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Power Plant Operators,51-8013.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.47,Stationary Engineers and Boiler Operators,51-8021.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.15,"Inspectors, Testers, Sorters, Samplers, and Weighers",51-9061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,Computer Numerically Controlled Tool Programmers,51-9162.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.06,"First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",53-1042.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Material-Moving Machine and Vehicle Operators,53-1043.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Passenger Attendants,53-1044.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Traffic Technicians,53-6041.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Transportation Inspectors,53-6051.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.1,"Transportation Vehicle, Equipment and Systems Inspectors, Except Aviation",53-6051.07
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.02,Passenger Attendants,53-6061.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,0,pct,0.03,Stockers and Order Fillers,53-7065.00
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,6.37,Management,11
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,5.22,Business and Financial Operations,13
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,27.11,Computer and Mathematical,15
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,3.95,Architecture and Engineering,17
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,5.05,"Life, Physical, and Social Science",19
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,2.33,Community and Social Service,21
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.61,Legal,23
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,13.91,Educational Instruction and Library,25
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,11.63,"Arts, Design, Entertainment, Sports, and Media",27
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,2.38,Healthcare Practitioners and Technical,29
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.45,Healthcare Support,31
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.19,Protective Service,33
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.27,Food Preparation and Serving Related,35
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.09,Building and Grounds Cleaning and Maintenance,37
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,1.14,Personal Care and Service,39
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,7.11,Sales and Related,41
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,7.12,Office and Administrative Support,43
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.02,"Farming, Fishing, and Forestry",45
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.04,Construction and Extraction,47
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.38,"Installation, Maintenance, and Repair",49
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.94,Production,51
+2026-04-01,2026-05-01,IND,country,soc_occupation,1,pct,0.28,Transportation and Material Moving,53
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Study details of artistic productions.,4.A.1.a.1.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.27,Read documents or materials to inform work processes.,4.A.1.a.1.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Investigate criminal or legal matters.,4.A.1.a.1.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,9.13,Gather information from physical or electronic sources.,4.A.1.a.1.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.05,Consult legal materials or public records.,4.A.1.a.1.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Gather data about operational or development activities.,4.A.1.a.1.I06
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.02,Obtain information about goods or services.,4.A.1.a.1.I07
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.16,Collect information about patients or clients.,4.A.1.a.1.I12
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.12,Collect data about consumer needs or opinions.,4.A.1.a.1.I14
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Research biological or ecological phenomena.,4.A.1.a.1.I16
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.05,Research historical or social issues.,4.A.1.a.1.I18
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Research healthcare issues.,4.A.1.a.1.I19
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.06,Research technology designs or applications.,4.A.1.a.1.I20
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Investigate organizational or operational problems.,4.A.1.a.1.I22
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,Interview people to obtain information.,4.A.1.a.1.I23
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Monitor operations to ensure adequate performance.,4.A.1.a.2.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Monitor financial data or activities.,4.A.1.a.2.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,"Monitor external affairs, trends, or events.",4.A.1.a.2.I08
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,Monitor operation of computer or information technologies.,4.A.1.a.2.I10
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.05,Identify business or organizational opportunities.,4.A.1.b.1.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.05,Test performance of computer or information systems.,4.A.1.b.2.I08
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,"Measure physical characteristics of materials, products, or equipment.",4.A.1.b.3.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.06,Estimate project development or operational costs.,4.A.1.b.3.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.37,Calculate financial data.,4.A.1.b.3.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.02,"Assess living, work, or social needs or status of individuals or communities.",4.A.2.a.1.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.07,"Evaluate programs, practices, or processes.",4.A.2.a.1.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.2,"Assess student capabilities, needs, or performance.",4.A.2.a.1.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.15,Evaluate personnel capabilities or performance.,4.A.2.a.1.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Evaluate production inputs or outputs.,4.A.2.a.1.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.05,Evaluate patient or client condition or treatment options.,4.A.2.a.1.I06
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.22,"Evaluate the characteristics, usefulness, or performance of products or technologies.",4.A.2.a.1.I07
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.06,Evaluate scholarly work.,4.A.2.a.1.I08
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,"Evaluate condition of financial assets, property, or other resources.",4.A.2.a.1.I09
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.04,Evaluate project feasibility.,4.A.2.a.1.I10
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.33,Evaluate the quality or accuracy of data.,4.A.2.a.2.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.02,Sort materials or products.,4.A.2.a.2.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.57,"Compile records, documentation, or other data.",4.A.2.a.2.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Reconcile financial data.,4.A.2.a.2.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.32,Examine materials or documentation for accuracy or compliance.,4.A.2.a.3.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.02,"Examine financial activities, operations, or systems.",4.A.2.a.3.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Analyze environmental or geospatial data.,4.A.2.a.4.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.8,Analyze market or industry conditions.,4.A.2.a.4.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.11,Analyze business or financial risks.,4.A.2.a.4.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.3,Analyze scientific or applied data using mathematical principles.,4.A.2.a.4.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.53,"Evaluate designs, specifications, or other technical data.",4.A.2.a.4.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.21,Analyze health or medical data.,4.A.2.a.4.I06
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.85,Analyze data to improve operations.,4.A.2.a.4.I07
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.09,"Research laws, precedents, or other legal data.",4.A.2.a.4.I08
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,Assess characteristics or impacts of regulations or policies.,4.A.2.a.4.I09
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Analyze biological or chemical substances or related data.,4.A.2.a.4.I10
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.36,Analyze business or financial data.,4.A.2.a.4.I11
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.2,Analyze performance of systems or equipment.,4.A.2.a.4.I12
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.04,Determine values or prices of goods or services.,4.A.2.b.1.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.87,Diagnose system or equipment problems.,4.A.2.b.1.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.1,Determine operational methods or procedures.,4.A.2.b.1.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,3.7,Edit written materials or documents.,4.A.2.b.1.I07
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.02,Determine resource needs of projects or operations.,4.A.2.b.1.I08
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.06,Implement procedures or processes.,4.A.2.b.1.I09
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.02,Alter audio or video recordings.,4.A.2.b.1.I11
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.12,Develop patient or client care or treatment plans.,4.A.2.b.2.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,3.8,Design computer or information systems or applications.,4.A.2.b.2.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.87,Develop business or marketing plans.,4.A.2.b.2.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.07,Develop recipes or menus.,4.A.2.b.2.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,"Develop safety standards, policies, or procedures.",4.A.2.b.2.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.08,Design databases.,4.A.2.b.2.I06
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.57,Develop technical specifications for products or operations.,4.A.2.b.2.I07
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.23,Develop financial or business plans.,4.A.2.b.2.I09
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.06,Design structures or facilities.,4.A.2.b.2.I11
+2026-05-01,2026-06-01,IND,country,onet,2,pct,2.62,Develop marketing or promotional materials.,4.A.2.b.2.I12
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Design industrial systems or equipment.,4.A.2.b.2.I14
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.34,"Develop educational programs, plans, or procedures.",4.A.2.b.2.I15
+2026-05-01,2026-06-01,IND,country,onet,2,pct,2.71,Create visual designs or displays.,4.A.2.b.2.I18
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.04,"Develop models of systems, processes, or products.",4.A.2.b.2.I21
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.95,"Develop news, entertainment, or artistic content.",4.A.2.b.2.I22
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.13,Develop research plans or methodologies.,4.A.2.b.2.I23
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.02,Design electrical or electronic systems or equipment.,4.A.2.b.2.I24
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.32,Create artistic designs or performances.,4.A.2.b.2.I25
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.08,Develop scientific or mathematical theories or models.,4.A.2.b.2.I26
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.08,Develop organizational or program goals or objectives.,4.A.2.b.2.I27
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,Maintain current knowledge in area of expertise.,4.A.2.b.3.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.11,"Develop organizational policies, systems, or processes.",4.A.2.b.4.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.07,Develop operational or technical procedures or standards.,4.A.2.b.4.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,Schedule appointments.,4.A.2.b.5.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.05,Plan events or programs.,4.A.2.b.6.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.28,Plan work activities.,4.A.2.b.6.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,4.49,Program computer systems or production equipment.,4.A.3.b.1.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,Implement security measures for computer or information systems.,4.A.3.b.1.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.05,"Set up computer systems, networks, or other information systems.",4.A.3.b.1.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,4.28,Resolve computer problems.,4.A.3.b.1.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.12,Operate computer systems or computerized equipment.,4.A.3.b.1.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,3.3,Process digital or online data.,4.A.3.b.1.I06
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.11,"Prepare financial documents, reports, or budgets.",4.A.3.b.6.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.54,Present research or technical information.,4.A.3.b.6.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.04,Prepare health or medical documents.,4.A.3.b.6.I06
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.11,Prepare proposals or grant applications.,4.A.3.b.6.I07
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.3,Maintain operational records.,4.A.3.b.6.I08
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.35,"Document technical designs, procedures, or activities.",4.A.3.b.6.I09
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Maintain sales or financial records.,4.A.3.b.6.I10
+2026-05-01,2026-06-01,IND,country,onet,2,pct,5.64,Prepare informational or instructional materials.,4.A.3.b.6.I12
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.09,"Prepare documentation for contracts, applications, or permits.",4.A.3.b.6.I13
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.33,Prepare legal or regulatory documents.,4.A.3.b.6.I14
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.25,Prepare reports of operational or procedural activities.,4.A.3.b.6.I15
+2026-05-01,2026-06-01,IND,country,onet,2,pct,3.58,Write material for artistic or commercial purposes.,4.A.3.b.6.I16
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.47,Explain technical details of products or services.,4.A.4.a.1.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.54,"Explain regulations, policies, or procedures.",4.A.4.a.1.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.49,"Interpret language, cultural, or religious information for others.",4.A.4.a.1.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.22,Explain financial information.,4.A.4.a.1.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.27,Explain medical information to patients or family members.,4.A.4.a.1.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.04,Communicate with others about operational plans or activities.,4.A.4.a.2.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.05,Communicate with others about specifications or project details.,4.A.4.a.2.I09
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.16,Confer with clients to determine needs or order specifications.,4.A.4.a.2.I13
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.98,"Provide information to guests, clients, or customers.",4.A.4.a.3.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.04,Assist others to access additional services or resources.,4.A.4.a.5.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Intervene in crisis situations or emergencies.,4.A.4.a.5.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Assist individuals with paperwork.,4.A.4.a.5.I08
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.06,"Provide general assistance to others, such as customers, patrons, or motorists.",4.A.4.a.5.I10
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.06,"Promote products, services, or programs.",4.A.4.a.6.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.77,Respond to customer problems or inquiries.,4.A.4.a.8.I03
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,Teach life skills.,4.A.4.b.3.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,5.04,Teach academic or vocational subjects.,4.A.4.b.3.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.06,Train others on operational or work procedures.,4.A.4.b.3.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.34,Train others to use equipment or products.,4.A.4.b.3.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.03,Train others on health or medical topics.,4.A.4.b.3.I06
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Assign work to others.,4.A.4.b.4.I13
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.09,Coach others.,4.A.4.b.5.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.11,Provide support or encouragement to others.,4.A.4.b.5.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.98,Advise patients or clients on medical issues.,4.A.4.b.6.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,4.61,Advise others on products or services.,4.A.4.b.6.I02
+2026-05-01,2026-06-01,IND,country,onet,2,pct,6.38,Advise others on the design or use of technologies.,4.A.4.b.6.I04
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.86,Advise others on business or operational matters.,4.A.4.b.6.I05
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.51,Advise others on healthcare or wellness issues.,4.A.4.b.6.I06
+2026-05-01,2026-06-01,IND,country,onet,2,pct,3.03,Advise others on educational or vocational matters.,4.A.4.b.6.I07
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.56,Advise others on legal or regulatory matters.,4.A.4.b.6.I08
+2026-05-01,2026-06-01,IND,country,onet,2,pct,2.49,Counsel others about personal matters.,4.A.4.b.6.I10
+2026-05-01,2026-06-01,IND,country,onet,2,pct,1.47,Advise others on financial matters.,4.A.4.b.6.I11
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.81,Perform administrative or clerical activities.,4.A.4.c.1.I01
+2026-05-01,2026-06-01,IND,country,onet,2,pct,0.01,Process shipments or mail.,4.A.4.c.1.I05
+2026-05-01,2026-06-01,IND,country,onet,3,pct,9.95,Getting Information,4.A.1.a.1
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.07,"Monitoring Processes, Materials, or Surroundings",4.A.1.a.2
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.05,"Identifying Objects, Actions, and Events",4.A.1.b.1
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.06,"Inspecting Equipment, Structures, or Materials",4.A.1.b.2
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.47,"Estimating the Quantifiable Characteristics of Products, Events, or Information",4.A.1.b.3
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.83,"Judging the Qualities of Objects, Services, or People",4.A.2.a.1
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.92,Processing Information,4.A.2.a.2
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.34,Evaluating Information to Determine Compliance with Standards,4.A.2.a.3
+2026-05-01,2026-06-01,IND,country,onet,3,pct,5.49,Analyzing Data or Information,4.A.2.a.4
+2026-05-01,2026-06-01,IND,country,onet,3,pct,4.82,Making Decisions and Solving Problems,4.A.2.b.1
+2026-05-01,2026-06-01,IND,country,onet,3,pct,14.13,Thinking Creatively,4.A.2.b.2
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.03,Updating and Using Relevant Knowledge,4.A.2.b.3
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.18,Developing Objectives and Strategies,4.A.2.b.4
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.05,Scheduling Work and Activities,4.A.2.b.5
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.33,"Organizing, Planning, and Prioritizing Work",4.A.2.b.6
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.01,Handling and Moving Objects,4.A.3.a.2
+2026-05-01,2026-06-01,IND,country,onet,3,pct,12.27,Working with Computers,4.A.3.b.1
+2026-05-01,2026-06-01,IND,country,onet,3,pct,12.35,Documenting/Recording Information,4.A.3.b.6
+2026-05-01,2026-06-01,IND,country,onet,3,pct,2.99,Interpreting the Meaning of Information for Others,4.A.4.a.1
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.25,"Communicating with Supervisors, Peers, or Subordinates",4.A.4.a.2
+2026-05-01,2026-06-01,IND,country,onet,3,pct,1.8,Communicating with People Outside the Organization,4.A.4.a.3
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.13,Assisting and Caring for Others,4.A.4.a.5
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.06,Selling or Influencing Others,4.A.4.a.6
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.02,Resolving Conflicts and Negotiating with Others,4.A.4.a.7
+2026-05-01,2026-06-01,IND,country,onet,3,pct,1.8,Performing for or Working Directly with the Public,4.A.4.a.8
+2026-05-01,2026-06-01,IND,country,onet,3,pct,5.5,Training and Teaching Others,4.A.4.b.3
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.01,"Guiding, Directing, and Motivating Subordinates",4.A.4.b.4
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.2,Coaching and Developing Others,4.A.4.b.5
+2026-05-01,2026-06-01,IND,country,onet,3,pct,22.92,Providing Consultation and Advice to Others,4.A.4.b.6
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.82,Performing Administrative Activities,4.A.4.c.1
+2026-05-01,2026-06-01,IND,country,onet,3,pct,0.02,Staffing Organizational Units,4.A.4.c.2
+2026-05-01,2026-06-01,IND,country,overall,0,usage_pct,7.12,Overall,-
+2026-05-01,2026-06-01,IND,country,overall,0,usage_per_capita_index,0.3,Overall,-
+2026-05-01,2026-06-01,IND,country,overall,0,use_case_coursework_pct,19.95,Overall,-
+2026-05-01,2026-06-01,IND,country,overall,0,use_case_personal_pct,35.92,Overall,-
+2026-05-01,2026-06-01,IND,country,overall,0,use_case_work_pct,44.14,Overall,-
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.13,Chief Executives,11-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.23,General and Operations Managers,11-1021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.77,Advertising and Promotions Managers,11-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.59,Marketing Managers,11-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Sales Managers,11-2022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.17,Public Relations Managers,11-2032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Fundraising Managers,11-2033.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Administrative Services Managers,11-3012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Facilities Managers,11-3013.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Security Managers,11-3013.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.33,Computer and Information Systems Managers,11-3021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Financial Managers,11-3031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Treasurers and Controllers,11-3031.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.14,Investment Fund Managers,11-3031.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Industrial Production Managers,11-3051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.41,Quality Control Systems Managers,11-3051.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,Biomass Power Plant Managers,11-3051.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Purchasing Managers,11-3061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,"Transportation, Storage, and Distribution Managers",11-3071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Supply Chain Managers,11-3071.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Compensation and Benefits Managers,11-3111.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Human Resources Managers,11-3121.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.32,Training and Development Managers,11-3131.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Farmers, Ranchers, and Other Agricultural Managers",11-9013.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Education and Childcare Administrators, Preschool and Daycare",11-9031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.22,"Education Administrators, Kindergarten through Secondary",11-9032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.09,"Education Administrators, Postsecondary",11-9033.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Architectural and Engineering Managers,11-9041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Food Service Managers,11-9051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,"Entertainment and Recreation Managers, Except Gambling",11-9072.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Lodging Managers,11-9081.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Medical and Health Services Managers,11-9111.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Natural Sciences Managers,11-9121.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Clinical Research Coordinators,11-9121.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Postmasters and Mail Superintendents,11-9131.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Social and Community Service Managers,11-9151.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Funeral Home Managers,11-9171.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.18,Fitness and Wellness Coordinators,11-9179.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Spa Managers,11-9179.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Regulatory Affairs Managers,11-9199.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Compliance Managers,11-9199.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Loss Prevention Managers,11-9199.08
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Wind Energy Development Managers,11-9199.10
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,"Agents and Business Managers of Artists, Performers, and Athletes",13-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,"Wholesale and Retail Buyers, Except Farm Products",13-1022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",13-1023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Claims Adjusters, Examiners, and Investigators",13-1031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,Compliance Officers,13-1041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Government Property Inspectors and Investigators,13-1041.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Regulatory Affairs Specialists,13-1041.07
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Customs Brokers,13-1041.08
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Cost Estimators,13-1051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Human Resources Specialists,13-1071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.11,Logisticians,13-1081.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Logistics Engineers,13-1081.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Logistics Analysts,13-1081.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.13,Project Management Specialists,13-1082.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.13,Management Analysts,13-1111.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.1,"Meeting, Convention, and Event Planners",13-1121.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Fundraisers,13-1131.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Compensation, Benefits, and Job Analysis Specialists",13-1141.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.19,Training and Development Specialists,13-1151.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.24,Market Research Analysts and Marketing Specialists,13-1161.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.51,Search Marketing Strategists,13-1161.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Business Continuity Planners,13-1199.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Sustainability Specialists,13-1199.05
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.72,Online Merchants,13-1199.06
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Security Management Specialists,13-1199.07
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Accountants and Auditors,13-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Appraisers and Assessors of Real Estate,13-2023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Budget Analysts,13-2031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Credit Analysts,13-2041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.21,Financial and Investment Analysts,13-2051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.29,Personal Financial Advisors,13-2052.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.29,Financial Risk Specialists,13-2054.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Financial Examiners,13-2061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.28,Credit Counselors,13-2071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Loan Officers,13-2072.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Tax Examiners and Collectors, and Revenue Agents",13-2081.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Tax Preparers,13-2082.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.19,Financial Quantitative Analysts,13-2099.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Fraud Examiners, Investigators and Analysts",13-2099.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,2.2,Computer Systems Analysts,15-1211.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Computer and Information Research Scientists,15-1221.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Computer Network Support Specialists,15-1231.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.98,Computer User Support Specialists,15-1232.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Computer Network Architects,15-1241.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Telecommunications Engineering Specialists,15-1241.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.2,Database Administrators,15-1242.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.18,Database Architects,15-1243.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,2.56,Data Warehousing Specialists,15-1243.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.15,Network and Computer Systems Administrators,15-1244.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,2.49,Computer Programmers,15-1251.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.47,Software Developers,15-1252.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.82,Software Quality Assurance Analysts and Testers,15-1253.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.95,Web Developers,15-1254.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,2.38,Web and Digital Interface Designers,15-1255.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.2,Video Game Designers,15-1255.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.27,Web Administrators,15-1299.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.93,Geographic Information Systems Technologists and Technicians,15-1299.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,3.87,Document Management Specialists,15-1299.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Penetration Testers,15-1299.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.15,Information Security Engineers,15-1299.05
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.22,Digital Forensics Analysts,15-1299.06
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Blockchain Engineers,15-1299.07
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.15,Computer Systems Engineers/Architects,15-1299.08
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Information Technology Project Managers,15-1299.09
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Actuaries,15-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.09,Mathematicians,15-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.3,Operations Research Analysts,15-2031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.31,Statisticians,15-2041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.14,Biostatisticians,15-2041.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.69,Data Scientists,15-2051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.43,Business Intelligence Analysts,15-2051.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.23,Clinical Data Managers,15-2051.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.34,Bioinformatics Technicians,15-2099.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,"Architects, Except Landscape and Naval",17-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Landscape Architects,17-1012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Cartographers and Photogrammetrists,17-1021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Surveyors,17-1022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Geodetic Surveyors,17-1022.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Aerospace Engineers,17-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Agricultural Engineers,17-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Bioengineers and Biomedical Engineers,17-2031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Civil Engineers,17-2051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Transportation Engineers,17-2051.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Water/Wastewater Engineers,17-2051.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.13,Computer Hardware Engineers,17-2061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Electrical Engineers,17-2071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.18,"Electronics Engineers, Except Computer",17-2072.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Environmental Engineers,17-2081.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Health and Safety Engineers, Except Mining Safety Engineers and Inspectors",17-2111.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Industrial Engineers,17-2112.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Human Factors Engineers and Ergonomists,17-2112.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Validation Engineers,17-2112.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.12,Manufacturing Engineers,17-2112.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Marine Engineers and Naval Architects,17-2121.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Materials Engineers,17-2131.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.21,Mechanical Engineers,17-2141.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Fuel Cell Engineers,17-2141.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.29,Automotive Engineers,17-2141.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Mining and Geological Engineers, Including Mining Safety Engineers",17-2151.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Nuclear Engineers,17-2161.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Petroleum Engineers,17-2171.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Energy Engineers, Except Wind and Solar",17-2199.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.27,Mechatronics Engineers,17-2199.05
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Microsystems Engineers,17-2199.06
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,Photonics Engineers,17-2199.07
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Robotics Engineers,17-2199.08
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Nanosystems Engineers,17-2199.09
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Solar Energy Systems Engineers,17-2199.11
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Architectural and Civil Drafters,17-3011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Electrical and Electronics Drafters,17-3012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Mechanical Drafters,17-3013.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Civil Engineering Technologists and Technicians,17-3022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Electrical and Electronic Engineering Technologists and Technicians,17-3023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Electro-Mechanical and Mechatronics Technologists and Technicians,17-3024.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.19,Environmental Engineering Technologists and Technicians,17-3025.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.17,Industrial Engineering Technologists and Technicians,17-3026.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.22,Mechanical Engineering Technologists and Technicians,17-3027.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Automotive Engineering Technicians,17-3027.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Surveying and Mapping Technicians,17-3031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Microbiologists,19-1022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Zoologists and Wildlife Biologists,19-1023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.49,Bioinformatics Scientists,19-1029.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.12,Molecular and Cellular Biologists,19-1029.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Geneticists,19-1029.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Biologists,19-1029.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Park Naturalists,19-1031.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Epidemiologists,19-1041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Medical Scientists, Except Epidemiologists",19-1042.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Astronomers,19-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.12,Physicists,19-2012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Atmospheric and Space Scientists,19-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Chemists,19-2031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.11,Materials Scientists,19-2032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.25,"Environmental Scientists and Specialists, Including Health",19-2041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.14,Remote Sensing Scientists and Technologists,19-2099.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Economists,19-3011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.1,Environmental Economists,19-3011.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Survey Researchers,19-3022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.29,Industrial-Organizational Psychologists,19-3032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.91,Clinical and Counseling Psychologists,19-3033.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,School Psychologists,19-3034.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Neuropsychologists,19-3039.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Clinical Neuropsychologists,19-3039.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Sociologists,19-3041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Urban and Regional Planners,19-3051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Anthropologists and Archeologists,19-3091.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Geographers,19-3092.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Historians,19-3093.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Political Scientists,19-3094.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.26,Agricultural Technicians,19-4012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Biological Technicians,19-4021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.29,Chemical Technicians,19-4031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Hydrologic Technicians,19-4044.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.14,Social Science Research Assistants,19-4061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Forest and Conservation Technicians,19-4071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.56,Quality Control Analysts,19-4099.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Remote Sensing Technicians,19-4099.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,Occupational Health and Safety Specialists,19-5011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Occupational Health and Safety Technicians,19-5012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Substance Abuse and Behavioral Disorder Counselors,21-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.4,"Educational, Guidance, and Career Counselors and Advisors",21-1012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.37,Marriage and Family Therapists,21-1013.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.35,Mental Health Counselors,21-1014.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Rehabilitation Counselors,21-1015.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Child, Family, and School Social Workers",21-1021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Mental Health and Substance Abuse Social Workers,21-1023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Social and Human Service Assistants,21-1093.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.31,Community Health Workers,21-1094.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.3,Clergy,21-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.73,"Directors, Religious Activities and Education",21-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.34,Lawyers,23-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Judicial Law Clerks,23-1012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,"Administrative Law Judges, Adjudicators, and Hearing Officers",23-1021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,"Arbitrators, Mediators, and Conciliators",23-1022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Judges, Magistrate Judges, and Magistrates",23-1023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.18,Paralegals and Legal Assistants,23-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Title Examiners, Abstractors, and Searchers",23-2093.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,"Business Teachers, Postsecondary",25-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Computer Science Teachers, Postsecondary",25-1021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Mathematical Science Teachers, Postsecondary",25-1022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Architecture Teachers, Postsecondary",25-1031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,"Engineering Teachers, Postsecondary",25-1032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Agricultural Sciences Teachers, Postsecondary",25-1041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,"Biological Science Teachers, Postsecondary",25-1042.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,"Forestry and Conservation Science Teachers, Postsecondary",25-1043.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.28,"Atmospheric, Earth, Marine, and Space Sciences Teachers, Postsecondary",25-1051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Chemistry Teachers, Postsecondary",25-1052.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Environmental Science Teachers, Postsecondary",25-1053.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Physics Teachers, Postsecondary",25-1054.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,"Anthropology and Archeology Teachers, Postsecondary",25-1061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,"Area, Ethnic, and Cultural Studies Teachers, Postsecondary",25-1062.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Economics Teachers, Postsecondary",25-1063.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Geography Teachers, Postsecondary",25-1064.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Political Science Teachers, Postsecondary",25-1065.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Psychology Teachers, Postsecondary",25-1066.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Sociology Teachers, Postsecondary",25-1067.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Health Specialties Teachers, Postsecondary",25-1071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Nursing Instructors and Teachers, Postsecondary",25-1072.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Education Teachers, Postsecondary",25-1081.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Library Science Teachers, Postsecondary",25-1082.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Criminal Justice and Law Enforcement Teachers, Postsecondary",25-1111.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Law Teachers, Postsecondary",25-1112.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,"Social Work Teachers, Postsecondary",25-1113.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.31,"Art, Drama, and Music Teachers, Postsecondary",25-1121.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Communications Teachers, Postsecondary",25-1122.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.14,"English Language and Literature Teachers, Postsecondary",25-1123.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Foreign Language and Literature Teachers, Postsecondary",25-1124.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"History Teachers, Postsecondary",25-1125.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.34,"Philosophy and Religion Teachers, Postsecondary",25-1126.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Family and Consumer Sciences Teachers, Postsecondary",25-1192.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Recreation and Fitness Studies Teachers, Postsecondary",25-1193.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.48,"Career/Technical Education Teachers, Postsecondary",25-1194.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.0,"Preschool Teachers, Except Special Education",25-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Kindergarten Teachers, Except Special Education",25-2012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,"Elementary School Teachers, Except Special Education",25-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,"Middle School Teachers, Except Special and Career/Technical Education",25-2022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Career/Technical Education Teachers, Middle School",25-2023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.0,"Secondary School Teachers, Except Special and Career/Technical Education",25-2031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Career/Technical Education Teachers, Secondary School",25-2032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,"Special Education Teachers, Preschool",25-2051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Special Education Teachers, Kindergarten",25-2055.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,"Special Education Teachers, Elementary School",25-2056.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Special Education Teachers, Middle School",25-2057.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Special Education Teachers, Secondary School",25-2058.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.13,"Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",25-3011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.15,Self-Enrichment Teachers,25-3021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,2.87,"Substitute Teachers, Short-Term",25-3031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,2.08,Tutors,25-3041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.17,Archivists,25-4011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Curators,25-4012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,3.36,Librarians and Media Collections Specialists,25-4022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.19,Library Technicians,25-4031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Farm and Home Management Educators,25-9021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.44,Instructional Coordinators,25-9031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,"Teaching Assistants, Preschool, Elementary, Middle, and Secondary School, Except Special Education",25-9042.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Teaching Assistants, Special Education",25-9043.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.69,"Teaching Assistants, Postsecondary",25-9044.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.11,Art Directors,27-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.12,Craft Artists,27-1012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.17,"Fine Artists, Including Painters, Sculptors, and Illustrators",27-1013.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Special Effects Artists and Animators,27-1014.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.14,Commercial and Industrial Designers,27-1021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Fashion Designers,27-1022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Floral Designers,27-1023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.06,Graphic Designers,27-1024.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Interior Designers,27-1025.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.15,Actors,27-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.18,Producers and Directors,27-2012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Media Programming Directors,27-2012.03
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Coaches and Scouts,27-2022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Umpires, Referees, and Other Sports Officials",27-2023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Music Directors and Composers,27-2041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Musicians and Singers,27-2042.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Disc Jockeys, Except Radio",27-2091.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.16,Broadcast Announcers and Radio Disc Jockeys,27-3011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.32,"News Analysts, Reporters, and Journalists",27-3023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.34,Public Relations Specialists,27-3031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,2.3,Editors,27-3041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.27,Technical Writers,27-3042.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.86,Writers and Authors,27-3043.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.16,"Poets, Lyricists and Creative Writers",27-3043.05
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.43,Interpreters and Translators,27-3091.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.59,Audio and Video Technicians,27-4011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Broadcast Technicians,27-4012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Sound Engineering Technicians,27-4014.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Photographers,27-4021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,"Camera Operators, Television, Video, and Film",27-4031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,Film and Video Editors,27-4032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.3,Chiropractors,29-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Orthodontists,29-1023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.21,Dietitians and Nutritionists,29-1031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.11,Pharmacists,29-1051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Physician Assistants,29-1071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Physical Therapists,29-1123.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Speech-Language Pathologists,29-1127.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.16,Exercise Physiologists,29-1128.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Music Therapists,29-1129.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Veterinarians,29-1131.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Acute Care Nurses,29-1141.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Advanced Practice Psychiatric Nurses,29-1141.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Clinical Nurse Specialists,29-1141.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Nurse Midwives,29-1161.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,Nurse Practitioners,29-1171.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Anesthesiologists,29-1211.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.68,Cardiologists,29-1212.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Emergency Medicine Physicians,29-1214.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Family Medicine Physicians,29-1215.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,General Internal Medicine Physicians,29-1216.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Neurologists,29-1217.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Obstetricians and Gynecologists,29-1218.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Pediatricians, General",29-1221.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Physicians, Pathologists",29-1222.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Radiologists,29-1224.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Allergists and Immunologists,29-1229.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Sports Medicine Physicians,29-1229.06
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Ophthalmologists, Except Pediatric",29-1241.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Naturopathic Physicians,29-1299.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Orthoptists,29-1299.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Cytogenetic Technologists,29-2011.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.11,Medical Dosimetrists,29-2036.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Emergency Medical Technicians,29-2042.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Paramedics,29-2043.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Dietetic Technicians,29-2051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.18,Pharmacy Technicians,29-2052.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Psychiatric Technicians,29-2053.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Patient Representatives,29-2099.08
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Athletic Trainers,29-9091.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Genetic Counselors,29-9092.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Midwives,29-9099.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Personal Care Aides,31-1122.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.35,Nursing Assistants,31-1131.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Medical Assistants,31-9092.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Medical Transcriptionists,31-9094.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Correctional Officers,33-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Police and Detectives,33-1012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.1,Correctional Officers and Jailers,33-3012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Intelligence Analysts,33-3021.06
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Police and Sheriff's Patrol Officers,33-3051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Customs and Border Protection Officers,33-3051.04
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Retail Loss Prevention Specialists,33-9099.02
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Cooks, Institution and Cafeteria",35-2012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Cooks, Private Household",35-2013.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Bartenders,35-3011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Fast Food and Counter Workers,35-3023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.09,Waiters and Waitresses,35-3031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Dining Room and Cafeteria Attendants and Bartender Helpers,35-9011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.15,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",35-9031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,First-Line Supervisors of Housekeeping and Janitorial Workers,37-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Pest Control Workers,37-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,"First-Line Supervisors of Entertainment and Recreation Workers, Except Gambling Services",39-1014.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Animal Caretakers,39-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Gambling Dealers,39-3011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.65,"Locker Room, Coatroom, and Dressing Room Attendants",39-3093.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.0,Crematory Operators,39-4012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Funeral Attendants,39-4021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Morticians, Undertakers, and Funeral Arrangers",39-4031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Barbers,39-5011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,"Hairdressers, Hairstylists, and Cosmetologists",39-5012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Skincare Specialists,39-5094.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Baggage Porters and Bellhops,39-6011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Tour Guides and Escorts,39-7011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Childcare Workers,39-9011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Exercise Trainers and Group Fitness Instructors,39-9031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.11,Recreation Workers,39-9032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.17,Residential Advisors,39-9041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,First-Line Supervisors of Retail Sales Workers,41-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,First-Line Supervisors of Non-Retail Sales Workers,41-1012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.0,Cashiers,41-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,2.1,Counter and Rental Clerks,41-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Parts Salespersons,41-2022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.25,Retail Salespersons,41-2031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.13,Advertising Sales Agents,41-3011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.14,"Securities, Commodities, and Financial Services Sales Agents",41-3031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.29,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",41-3091.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.34,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",41-4011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Solar Sales Representatives and Assessors,41-4011.07
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.17,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",41-4012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.81,Demonstrators and Product Promoters,41-9011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Real Estate Sales Agents,41-9022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.67,Sales Engineers,41-9031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.53,Telemarketers,41-9041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.26,"Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",41-9091.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.29,First-Line Supervisors of Office and Administrative Support Workers,43-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,"Switchboard Operators, Including Answering Service",43-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Billing and Posting Clerks,43-3021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.25,"Bookkeeping, Accounting, and Auditing Clerks",43-3031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Payroll and Timekeeping Clerks,43-3051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Procurement Clerks,43-3061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Tellers,43-3071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.31,Correspondence Clerks,43-4021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.13,"Court, Municipal, and License Clerks",43-4031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Customer Service Representatives,43-4051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,"Eligibility Interviewers, Government Programs",43-4061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.11,File Clerks,43-4071.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.22,"Interviewers, Except Eligibility and Loan",43-4111.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Library Assistants, Clerical",43-4121.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Loan Interviewers and Clerks,43-4131.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,New Accounts Clerks,43-4141.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Order Clerks,43-4151.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,"Human Resources Assistants, Except Payroll and Timekeeping",43-4161.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.35,Receptionists and Information Clerks,43-4171.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.07,Reservation and Transportation Ticket Agents and Travel Clerks,43-4181.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Freight Forwarders,43-5011.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.12,"Production, Planning, and Expediting Clerks",43-5061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Weighers, Measurers, Checkers, and Samplers, Recordkeeping",43-5111.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.28,Executive Secretaries and Executive Administrative Assistants,43-6011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,Legal Secretaries and Administrative Assistants,43-6012.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Medical Secretaries and Administrative Assistants,43-6013.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.41,"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",43-6014.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,Data Entry Keyers,43-9021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,1.7,Word Processors and Typists,43-9022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.91,Desktop Publishers,43-9031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.69,Insurance Claims and Policy Processing Clerks,43-9041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.45,"Office Clerks, General",43-9061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.3,Proofreaders and Copy Markers,43-9081.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.38,Statistical Assistants,43-9111.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Agricultural Inspectors,45-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",45-2092.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Construction Trades and Extraction Workers,47-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Carpenters,47-2031.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Computer, Automated Teller, and Office Machine Repairers",49-2011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Radio, Cellular, and Tower Equipment Installers and Repairers",49-2021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,"Telecommunications Equipment Installers and Repairers, Except Line Installers",49-2022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.05,"Electrical and Electronics Repairers, Powerhouse, Substation, and Relay",49-2095.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Audiovisual Equipment Installers and Repairers,49-2097.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Security and Fire Alarm Systems Installers,49-2098.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Automotive Service Technicians and Mechanics,49-3023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Motorboat Mechanics and Service Technicians,49-3051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Industrial Machinery Mechanics,49-9041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Millwrights,49-9044.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.08,Geothermal Technicians,49-9099.01
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.17,First-Line Supervisors of Production and Operating Workers,51-1011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Electrical and Electronic Equipment Assemblers,51-2022.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Bakers,51-3011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Machinists,51-4041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Cabinetmakers and Bench Carpenters,51-7011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,"Patternmakers, Wood",51-7032.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.03,Nuclear Power Reactor Operators,51-8011.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Power Plant Operators,51-8013.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.46,Stationary Engineers and Boiler Operators,51-8021.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,"Mixing and Blending Machine Setters, Operators, and Tenders",51-9023.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.16,"Inspectors, Testers, Sorters, Samplers, and Weighers",51-9061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Computer Numerically Controlled Tool Programmers,51-9162.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.06,"First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",53-1042.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Material-Moving Machine and Vehicle Operators,53-1043.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,First-Line Supervisors of Passenger Attendants,53-1044.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Traffic Technicians,53-6041.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.01,Transportation Inspectors,53-6051.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.1,"Transportation Vehicle, Equipment and Systems Inspectors, Except Aviation",53-6051.07
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.02,Passenger Attendants,53-6061.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,0,pct,0.04,Stockers and Order Fillers,53-7065.00
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,6.84,Management,11
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,5.47,Business and Financial Operations,13
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,26.17,Computer and Mathematical,15
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,3.72,Architecture and Engineering,17
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,4.75,"Life, Physical, and Social Science",19
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,2.53,Community and Social Service,21
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.65,Legal,23
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,14.85,Educational Instruction and Library,25
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,11.82,"Arts, Design, Entertainment, Sports, and Media",27
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,2.72,Healthcare Practitioners and Technical,29
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.49,Healthcare Support,31
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.2,Protective Service,33
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.3,Food Preparation and Serving Related,35
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.09,Building and Grounds Cleaning and Maintenance,37
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,1.29,Personal Care and Service,39
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,7.84,Sales and Related,41
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,7.46,Office and Administrative Support,43
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.02,"Farming, Fishing, and Forestry",45
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.05,Construction and Extraction,47
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.37,"Installation, Maintenance, and Repair",49
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.96,Production,51
+2026-05-01,2026-06-01,IND,country,soc_occupation,1,pct,0.29,Transportation and Material Moving,53

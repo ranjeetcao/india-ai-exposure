@@ -1,0 +1,19 @@
+{
+  "dataset": "O*NET 30.2 Database, IWA Reference",
+  "source_page": "https://www.onetcenter.org/database.html",
+  "methodology": "https://www.onetcenter.org/dictionary/30.2/text/iwa_reference.html",
+  "license": "CC BY 4.0",
+  "attribution": "This repository includes information from the O*NET 30.2 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. Rows copied without changing values.",
+  "metric": "Reference table: intermediate work activity IDs and titles",
+  "unit": "none",
+  "limitations": "Names only. Providers may classify against a different O*NET version.",
+  "provider": "onet",
+  "rebuilt_at": "2026-12-10T04:46:34.926239+00:00",
+  "source_url": "https://www.onetcenter.org/dl_files/database/db_30_2_text/IWA%20Reference.txt",
+  "archive_member": null,
+  "source_sha256": "21aea17a4ac775fc2a4e3cae359a681f001f1696692af80c993dffcb764503cf",
+  "output_file": "iwa_reference.csv",
+  "output_sha256": "0f702c0939a19c9acbd68831b323654fb62474f49ed5c2ab48132361280233d9",
+  "rows": 332,
+  "input_mode": "local-file"
+}
