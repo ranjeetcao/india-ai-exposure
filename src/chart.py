@@ -1,6 +1,9 @@
-"""Draw the bar chart and the radar chart from the job-group table.
+"""Draw the charts from the tables in the output directory.
 
-Usage: python -I src/chart.py <output_dir>
+Usage: python -I src/chart.py <output_dir> [exposure|usage]
+
+exposure (the default) draws the bar chart and the radar chart from the job-group table.
+usage draws the chart of measured usage in India from the provider tables.
 """
 import json, logging, os, sys, textwrap
 import numpy as np
@@ -10,6 +13,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # so the import below works under python -I
+from usage import OTHER_ACTIVITIES, percent
+
 TEXT, SECONDARY, GRID = "#191919", "#666666", "#e6e6e6"
 OBSERVED, THEORY, WORKERS = "#257de0", "#a8c9f2", "#c9c9c9"
 THEORY_EDGE, OBSERVED_EDGE = "#6ea6ea", "#1b5fb0"   # outlines of the radar's two areas
@@ -18,6 +24,13 @@ THEORY_LABEL = "Theoretical exposure: tasks AI could speed up"
 OBSERVED_LABEL = "Claude-derived proxy: tasks seen in Claude use"
 TASKS_TITLE = "Share of tasks in the matching US occupations"   # what every percentage on both charts is
 ALL_WORKERS = "All workers in the survey"
+
+# The usage chart gives each provider one colour wherever it appears. The three were checked
+# together for colour-blind separation; orange and green are light, so every bar carries its value.
+CLAUDE, CHATGPT, GOOGLE = OBSERVED, "#f47230", "#00b894"
+USAGE_ACTIVITIES = 15   # work activities shown, largest share on either platform first
+USAGE_GROUPS = 6        # Claude occupation groups shown
+NOT_MEASURED = "None of them counts how many Indian workers use AI"
 
 # Spokes of the radar chart, clockwise from the top, in ISCO-08 occupational order:
 # managers and professionals first, then clerical, service, farm, trade and elementary work.
@@ -220,7 +233,106 @@ def draw_radar(out_dir):
     return path
 
 
+def usage_note(summary):
+    names = summary["datasets"]
+    return (
+        "Shares of each platform's own usage in India, as each company publishes them. They have different bases and "
+        "are not on a common scale: Claude is all usage (work, personal and coursework), ChatGPT is work-related "
+        "consumer messages, and Google publishes only its top occupation groups, on its own measure. "
+        f"{NOT_MEASURED}. An activity or group a company does not publish is missing, not zero. Each company "
+        f"classifies its own usage with its own model. Sources: {names['anthropic']['dataset']}; "
+        f"{names['openai']['dataset']}; {names['google']['dataset']}; activity names from the "
+        f"{names['onet']['dataset'].split(',')[0]}. An independent analysis, not endorsed by any of them."
+    )
+
+
+def draw_usage(out_dir):
+    """Measured usage in India: Claude and ChatGPT by work activity, Claude and Google by occupation group."""
+    activities = pd.read_csv(f"{out_dir}/india_usage_by_work_activity.csv")
+    groups = pd.read_csv(f"{out_dir}/india_usage_by_occupation_group.csv")
+    with open(f"{out_dir}/usage_summary.json") as f:
+        summary = json.load(f)
+    claude, chatgpt, google = summary["claude"], summary["chatgpt"], summary["google"]
+    activities = activities[activities.activity_id != OTHER_ACTIVITIES]
+    activities = activities.head(USAGE_ACTIVITIES).reset_index(drop=True)
+    claude_groups = groups[groups.provider == "anthropic"].head(USAGE_GROUPS).reset_index(drop=True)
+    google_groups = groups[groups.provider == "google"].reset_index(drop=True)
+
+    fig = plt.figure(figsize=(12, 12.8), dpi=200, facecolor="white")
+    activity_ax = fig.add_axes([0.40, 0.375, 0.545, 0.455])
+    # The two lower panels give every row the same height, so the shorter Google panel ends higher up.
+    lower_top, row_height = 0.295, 0.0285
+    claude_height = row_height * (len(claude_groups) + 0.2)
+    google_height = row_height * (len(google_groups) + 0.2)
+    claude_ax = fig.add_axes([0.27, lower_top - claude_height, 0.27, claude_height])
+    google_ax = fig.add_axes([0.715, lower_top - google_height, 0.23, google_height])
+
+    def bars(ax, rows, values, colour, height, limit):
+        """Horizontal bars with the value at the end of each; a missing value is said in words."""
+        shown = [0 if pd.isna(v) else v for v in values]
+        ax.barh(rows, shown, height=height, color=colour, zorder=2)
+        for row, value in zip(rows, values):
+            if pd.isna(value):
+                ax.text(limit * 0.012, row, "not published", va="center", ha="left", fontsize=8.5, color=SECONDARY)
+            else:
+                ax.text(value + limit * 0.012, row, percent(value), va="center", ha="left", fontsize=9, color=TEXT)
+
+    def finish(ax, labels, limit, step, wrap, title):
+        ax.set_yticks(range(len(labels)))
+        ax.set_yticklabels([textwrap.fill(label, wrap) for label in labels], fontsize=10, color=TEXT, linespacing=1.15)
+        ax.set_ylim(len(labels) - 0.4, -0.6)
+        ax.set_xlim(0, limit)
+        ticks = list(range(0, int(limit) + 1, step))
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([f"{tick}%" for tick in ticks], fontsize=9.5, color=SECONDARY)
+        ax.xaxis.grid(True, color=GRID, lw=0.8, zorder=0)
+        ax.set_axisbelow(True)
+        ax.tick_params(length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+        ax.set_title(title, fontsize=10.5, color=SECONDARY, loc="left", pad=8, linespacing=1.35)
+
+    # Top panel: two bars per work activity, Claude above ChatGPT.
+    rows = np.arange(len(activities))
+    limit = 5 * np.ceil(np.nanmax(activities[["claude_pct", "chatgpt_pct"]].values) / 5)
+    bars(activity_ax, rows - 0.185, activities.claude_pct, CLAUDE, 0.33, limit)
+    bars(activity_ax, rows + 0.185, activities.chatgpt_pct, CHATGPT, 0.33, limit)
+    finish(activity_ax, activities.work_activity, limit, 5, 56,
+           "Work activities: share of each platform's own usage in India")
+
+    # Bottom panels: each provider's occupation groups on its own scale.
+    limit = 10 * np.ceil(claude_groups.pct.max() / 10)
+    bars(claude_ax, np.arange(len(claude_groups)), claude_groups.pct, CLAUDE, BAR_HEIGHT, limit)
+    finish(claude_ax, claude_groups.occupation_group, limit, 10, 30,
+           "Claude: largest occupation groups\n(share of all Claude usage in India)")
+    limit = 5 * np.ceil(google_groups.pct.max() / 5)
+    bars(google_ax, np.arange(len(google_groups)), google_groups.pct, GOOGLE, BAR_HEIGHT, limit)
+    finish(google_ax, google_groups.occupation_group, limit, 5, 24,
+           f"Google: its top {len(google_groups)} occupation groups\n(Google's own measure, a different scale)")
+
+    fig.text(0.03, 0.965, "India: what Claude, ChatGPT and Google's AI are used for",
+             fontsize=17, fontweight="bold", color=TEXT, ha="left")
+    fig.text(0.03, 0.934, "Usage in India as published by each company. Each platform's shares are of its own usage, "
+             "on its own basis.\n"
+             f"{NOT_MEASURED}.", fontsize=10, color=SECONDARY, ha="left", va="center", linespacing=1.5)
+    labels = [f"Claude, {claude['period']}: share of all usage (work, personal and coursework)",
+              f"ChatGPT, {chatgpt['period']}: share of work-related consumer messages",
+              f"Google (Gemini app and AI Mode), {google['period']}: top occupation groups only"]
+    fig.legend([plt.Rectangle((0, 0), 1, 1, color=colour) for colour in (CLAUDE, CHATGPT, GOOGLE)], labels,
+               loc="upper left", bbox_to_anchor=(0.025, 0.912), ncol=1, frameon=False, fontsize=10,
+               handlelength=1.2, handleheight=0.9, labelspacing=0.45, labelcolor=TEXT)
+    fig.text(0.03, 0.015, textwrap.fill(usage_note(summary), 150), fontsize=8, color=SECONDARY, ha="left",
+             va="bottom", linespacing=1.45)
+    path = f"{out_dir}/india_ai_usage_chart.png"
+    fig.savefig(path, facecolor="white", metadata={"Software": None})
+    plt.close(fig)
+    return path
+
+
 if __name__ == "__main__":
     use_fonts()
-    print("saved", draw_bars(sys.argv[1]))
-    print("saved", draw_radar(sys.argv[1]))
+    what = sys.argv[2] if len(sys.argv) > 2 else "exposure"
+    if what not in ("exposure", "usage"):
+        sys.exit(f"chart.py: unknown chart set {what!r}; use exposure or usage")
+    for draw in ([draw_bars, draw_radar] if what == "exposure" else [draw_usage]):
+        print("saved", draw(sys.argv[1]))
