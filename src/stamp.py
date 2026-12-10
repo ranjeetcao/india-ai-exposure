@@ -6,6 +6,7 @@ and writes <data_dir>/refresh_summary.txt, which is worded to be used as a commi
 Usage: python -I src/stamp.py <data_dir> <output_dir> <readme_path>
 """
 import csv, json, os, re, sys
+from decimal import Decimal, ROUND_HALF_UP
 
 HEADLINE_LABELS = {
     "employment_year": "Employment year",
@@ -18,20 +19,25 @@ HEADLINE_LABELS = {
 }
 
 
+def whole(value):
+    """4.5 becomes '5': the nearest whole number, halves rounded up as a reader would expect."""
+    return str(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
 def status_block(headline, fetched_at, scenarios):
     theory = [float(s["india_theoretical_pct"]) for s in scenarios]
     observed = [float(s["india_observed_pct"]) for s in scenarios]
     return (
         f"**Exploratory result ({headline['employment_year']} employment, {headline['workers_millions']:.0f} million workers):** "
-        f"The India employment-weighted theoretical exposure score is about **{headline['india_theoretical_pct']:.0f}%**, "
-        f"and the Claude-derived proxy is about **{headline['india_observed_pct']:.0f}%**. "
+        f"The India employment-weighted theoretical exposure score is about **{whole(headline['india_theoretical_pct'])}%**, "
+        f"and the Claude-derived proxy is about **{whole(headline['india_observed_pct'])}%**. "
         "These transfer US occupation scores to Indian employment weights; they do not measure Indian AI adoption, "
         "the share of all work performed by AI, or productivity gains.\n\n"
         f"Worker counts are the labour force survey's occupation shares, scaled to the ILO's modelled employment "
         f"total. The survey's own weights add up to {headline['survey_workers_millions']:.0f} million workers, "
         "which is too few for India's population. See [Method](#method).\n\n"
-        f"Selected one-at-a-time scenarios range from {min(theory):.0f}% to {max(theory):.0f}% (theoretical) "
-        f"and {min(observed):.0f}% to {max(observed):.0f}% (Claude-derived). "
+        f"Selected one-at-a-time scenarios range from {whole(min(theory))}% to {whole(max(theory))}% (theoretical) "
+        f"and {whole(min(observed))}% to {whole(max(observed))}% (Claude-derived). "
         "These are not confidence intervals or bounds on combined uncertainty. See [Sensitivity](#sensitivity).\n\n"
         f"Sources last checked on {fetched_at}. Checksums of every source file are in "
         "[`output/status.json`](output/status.json)."

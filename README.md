@@ -72,7 +72,7 @@ The rest of this page, down to "Run it yourself", is about this estimate.
 
 Worker counts are the labour force survey's occupation shares, scaled to the ILO's modelled employment total. The survey's own weights add up to 477 million workers, which is too few for India's population. See [Method](#method).
 
-Selected one-at-a-time scenarios range from 25% to 39% (theoretical) and 4% to 6% (Claude-derived). These are not confidence intervals or bounds on combined uncertainty. See [Sensitivity](#sensitivity).
+Selected one-at-a-time scenarios range from 8% to 40% (theoretical) and 4% to 6% (Claude-derived). These are not confidence intervals or bounds on combined uncertainty. See [Sensitivity](#sensitivity).
 
 Sources last checked on 2026-12-10. Checksums of every source file are in [`output/status.json`](output/status.json).
 <!-- STATUS:END -->
@@ -85,14 +85,15 @@ This is an independent estimate. It is not an Anthropic chart.
   make at least twice as fast, from Eloundou et al. (2023), "GPTs are GPTs". It is the average of
   the human rating and the GPT-4 rating of their widest measure (gamma). Gamma is used because
   Anthropic's appendix counts a task as feasible whenever Eloundou's beta score is above zero,
-  which is what gamma measures.
+  which is what gamma measures. Their two narrower measures give much lower figures, shown in
+  the [sensitivity table](#sensitivity).
 - **Claude-derived proxy** is Anthropic's observed exposure score for the matching US occupations.
   The source measure filters for feasible tasks and work-related Claude use, adjusts automation
   versus augmentation, and weights tasks by time spent. Reweighting these US occupation scores
   does not reconstruct Indian task patterns or measure Indian adoption.
 
-Both indicators aggregate occupation task scores, first using US projected openings within
-ISCO groups, then Indian worker counts across groups. They are not estimates of
+Both indicators aggregate occupation task scores, first using US employment within ISCO
+groups, then Indian worker counts across groups. They are not estimates of
 the fraction of all Indian task hours exposed. Theoretical ratings date from 2023 and do not
 constitute a fresh assessment of current model capabilities.
 
@@ -102,10 +103,11 @@ constitute a fresh assessment of current model capabilities.
   zero. With that many workers, this one group largely sets the overall figures.
 - Clerks, business and finance professionals and IT workers are the most exposed groups on both
   measures, but together they are about 5% of the workforce.
-- Shop and market sales is the least reliable row. It shows about 20% on the Claude-derived proxy
-  across about 56 million workers, which makes it more than a third of the overall proxy figure.
-  The score comes from US cashiers and retail salespeople, and most Indian sales workers run or
-  staff small shops and market stalls, so it is likely overstated. The
+- Shop and market sales is the least reliable row. It shows about 16% on the Claude-derived proxy
+  across about 56 million workers, which makes it about a third of the overall proxy figure.
+  The score comes mostly from US cashiers, retail salespeople and fast food counter workers, and
+  most Indian sales workers run or staff small shops and market stalls, so it is likely
+  overstated. The
   [sensitivity table](#sensitivity) shows how far the overall figure moves with it.
 
 ### The same figures as a radar chart
@@ -130,26 +132,33 @@ occupation mapping.
 <!-- SENSITIVITY:START -->
 | One assumption changed | Theoretical exposure | Claude-derived proxy |
 |---|---|---|
-| Published estimate | 32.0% | 4.9% |
-| Farmers scored as US farm managers only | 39.1% | 4.8% |
-| Farmers scored as US farmworkers only | 24.9% | 5.0% |
-| Shop and market sales scored as US cashiers only | 30.9% | 3.8% |
-| Shop and market sales scored as US retail salespersons only | 32.2% | 6.1% |
-| Theoretical exposure from human ratings only | 28.1% | 4.9% |
-| Theoretical exposure from GPT-4 ratings only | 35.9% | 4.9% |
+| Published estimate | 32.3% | 4.5% |
+| Farmers scored as US farm managers only | 39.6% | 4.4% |
+| Farmers scored as US farmworkers only | 25.1% | 4.6% |
+| Shop and market sales scored as US cashiers only | 31.9% | 3.9% |
+| Shop and market sales scored as US retail salespersons only | 33.2% | 6.1% |
+| Theoretical exposure from human ratings only | 28.2% | 4.5% |
+| Theoretical exposure from GPT-4 ratings only | 36.5% | 4.5% |
+| Theoretical exposure with tasks that need extra tools counted as half | 20.2% | 4.5% |
+| Theoretical exposure from a language model with no extra tools | 8.0% | 4.5% |
 | US occupations weighted equally inside each job group | 29.1% | 3.6% |
 <!-- SENSITIVITY:END -->
 
 - **Farmers.** Cultivators are about a third of all workers, so how they are scored largely
   decides the theoretical figure. The published estimate treats them as half US farm managers and
   half US farmworkers. The two rows show each extreme.
-- **Shop and market sales.** There is no Indian task data to score this group with. US cashiers
-  and US retail salespersons are the two largest US occupations mapped to it, and they bracket
-  the result.
+- **Shop and market sales.** There is no Indian task data to score this group with. US retail
+  salespersons and US cashiers are two of the three largest US occupations mapped to it. The two
+  rows show the result if the whole group were scored as one or the other.
 - **Ratings.** Eloundou et al. publish a human rating and a GPT-4 rating. The published estimate
   averages them.
-- **Weights.** Inside each job group, US occupations are weighted by projected US job openings.
-  The last row weights them equally.
+- **Which tasks count.** The published estimate uses Eloundou's widest measure (gamma): a task
+  counts in full whether a language model can speed it up alone or only with extra tools built
+  on it. Their middle measure (beta) counts tasks that need extra tools as half. Their narrowest
+  (alpha) leaves those tasks out. This choice moves the theoretical figure more than any other
+  row, from about 32% down to 20% or 8%.
+- **Weights.** Inside each job group, US occupations are weighted by US employment. The last row
+  weights them equally.
 
 One assumption is not in the table: the occupation mapping. Replacing it with the official BLS
 crosswalk has not been tested yet.
@@ -163,8 +172,10 @@ The table is rebuilt on every run and is also in [`output/sensitivity.csv`](outp
    the theoretical figure only.
 2. Map each US occupation to an ISCO-08 two-digit group using the mapping in
    [`src/soc_to_isco.py`](src/soc_to_isco.py).
-3. Average within each ISCO group, weighting US occupations by O*NET projected job openings.
-   113 occupations have no openings figure and take the median of their group.
+3. Average within each ISCO group, weighting US occupations by US employment in 2022 from the
+   BLS Employment Projections, which count all workers including the self-employed. The BLS
+   reports 25 of the occupations in 12 combined rows; each combined row is split equally among
+   its occupations.
 4. Score Indian cultivators as half US farm managers and half US farmworkers (see Caveats).
 5. Weight the ISCO groups by India's employment by occupation from ILOSTAT (latest year
    available) and roll them up into 18 job groups.
@@ -179,13 +190,20 @@ measures: 53% in the survey and 54% in the ILO's modelled estimates, which use U
 population figures. So the survey's occupation shares are kept and only the total is replaced,
 which gives 596 million workers.
 
+**Correction, December 2026.** Until this date, step 3 weighted US occupations by projected job
+openings, read from a file that used an older version of the US occupation codes. 113 of the 798
+occupations had no usable figure there and were given a placeholder weight. Fast food and
+counter workers, one of the largest US occupations, was among them. The weights now come from a
+table that uses the same codes as the scores, and all 798 occupations have a figure. This moved
+the theoretical figure from 32.0% to 32.3% and the Claude-derived proxy from 4.9% to 4.5%.
+
 The United States figure is a rough comparison, not a like-for-like one. It averages US
 occupations within the 22 SOC major groups and weights the groups by BLS employment, so it does
 not pass through the ISCO mapping.
 
 As a check against the source, Anthropic reports theoretical capability of 94% for computer and
 mathematical occupations and 90% for office and administrative support, and observed exposure of
-33% for computer and mathematical occupations. This method gives 93%, 82% and 38% for the same US
+33% for computer and mathematical occupations. This method gives 90%, 81% and 36% for the same US
 groups. Anthropic works from task-level data and time spent on each task, which this repository
 does not have.
 
@@ -223,9 +241,11 @@ Also not checked: the survey's reference period, who it covers, and how the ILO'
 employment differs from India's official one.
 
 The hand-built mapping still needs comparison with the official SOC–ISCO crosswalk, including
-review of high-employment groups and quantification of mapping sensitivity. Projected openings
-measure hiring flows, not employment stocks; occupation employment weights would be preferable
-where available. The equal-weight scenario illustrates sensitivity to this choice.
+review of high-employment groups and quantification of mapping sensitivity.
+
+Inside each job group, the weights are US employment, so a job group's score reflects the mix of
+occupations in the United States, not in India. The equal-weight scenario illustrates
+sensitivity to this choice.
 
 US figures remain in the machine-readable outputs for reproducibility, but use a different
 aggregation route and are excluded from the headline. A defensible country comparison needs
@@ -322,8 +342,9 @@ The repository owner has verified parts of it by hand, not all of it.
 
 | Data | Source | Licence |
 |---|---|---|
-| Observed exposure, projected openings, SOC structure, BLS employment shares | [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex) on Hugging Face | CC-BY |
+| Observed exposure, SOC structure, BLS employment shares by major group | [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex) on Hugging Face | CC-BY |
 | Theoretical exposure | [openai/GPTs-are-GPTs](https://github.com/openai/GPTs-are-GPTs), Eloundou, Manning, Mishkin and Rock (2023) | MIT |
+| US employment by occupation | US Bureau of Labor Statistics, Employment Projections 2022–32, Table 1.2. Downloaded from the copy in [openai/GPTs-are-GPTs](https://github.com/openai/GPTs-are-GPTs) (`data/occupation_2023_final.xlsx`) | Public domain (US government) |
 | India employment by occupation | [ILOSTAT](https://ilostat.ilo.org/), indicator `EMP_TEMP_SEX_OC2_NB_A` | ILO open data terms |
 | India total employment | [ILOSTAT](https://ilostat.ilo.org/), ILO modelled estimates, indicator `EMP_2EMP_SEX_AGE_NB_A` | ILO open data terms |
 | Claude usage in India | [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex), release 2026-06-26, report "Cadences" | CC-BY |

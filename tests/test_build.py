@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 import build
+from conftest import BLS_COLUMNS, BLS_OCCUPATIONS, write_bls_workbook
 
 SMALL_JOB_GROUPS = {"IT": ["25"], "Farm": ["61", "92"], "Sales": ["52"]}
 
@@ -28,20 +29,59 @@ def test_us_occupations_are_merged_on_six_digit_codes(us):
     programmers = us.set_index("soc6").loc["15-1299"]
     assert programmers.human_rating_gamma == pytest.approx(0.6)  # mean of its two O*NET variants
     assert math.isnan(programmers.observed)                       # no observed score published
-    assert programmers.openings == 200                            # larger of its two variants
+    assert programmers.employment == 200
 
 
-def test_missing_openings_take_the_group_median_then_the_overall_median(us):
-    openings = scores(us, "soc6", "openings")
-    assert openings["15-1252"] == 200   # median of the other two occupations in ISCO group 25
-    assert openings["55-1011"] == 250   # no ISCO group, so the median of all known figures
+def test_us_employment_reads_occupation_rows_only(data_dir):
+    employment = build.load_us_employment(data_dir)
+    assert employment.to_dict() == {"11-9013": 100, "45-2092": 300, "41-2011": 600, "41-2031": 400,
+                                    "15-1251": 200, "15-1299": 200}
+
+
+def test_us_employment_rejects_a_duplicated_occupation(data_dir, tmp_path):
+    write_bls_workbook(tmp_path / "occupation_2023_final.xlsx",
+                       BLS_OCCUPATIONS + [("Cashiers", "41-2011", "Line item", 700)])
+    with pytest.raises(ValueError, match="more than once"):
+        build.load_us_employment(data_dir)
+
+
+def test_us_employment_rejects_a_table_with_renamed_columns(data_dir, tmp_path):
+    columns = [name.replace("2022", "2023") for name in BLS_COLUMNS]
+    write_bls_workbook(tmp_path / "occupation_2023_final.xlsx", columns=columns)
+    with pytest.raises(ValueError, match="missing columns"):
+        build.load_us_employment(data_dir)
+
+
+def test_missing_employment_takes_the_group_median_then_the_overall_median(us):
+    employment = scores(us, "soc6", "employment")
+    assert employment["15-1252"] == 200   # median of the other two occupations in ISCO group 25
+    assert employment["55-1011"] == 250   # no ISCO group, so the median of all known figures
+    assert scores(us, "soc6", "has_employment") == {
+        "11-9013": True, "15-1251": True, "15-1252": False, "15-1299": True, "41-2011": True, "41-2031": True,
+        "45-2092": True, "55-1011": False}
+
+
+def test_a_combined_bls_row_is_split_among_its_scored_occupations(data_dir, tmp_path, monkeypatch):
+    # The table reports cashiers and retail salespersons as one row of 900 and software developers
+    # in a row shared with an occupation that has no scores.
+    rows = [row for row in BLS_OCCUPATIONS if not row[1].startswith("41-20")]
+    rows += [("Cashiers and retail", "41-2010", "Line item", 900), ("Developers", "15-1250", "Line item", 500)]
+    write_bls_workbook(tmp_path / "occupation_2023_final.xlsx", rows)
+    monkeypatch.setattr(build, "COMBINED_BLS_ROWS", {"41-2010": ["41-2011", "41-2031"],
+                                                     "15-1250": ["15-1252", "15-1259"], "99-9990": ["15-1251"]})
+    us = build.load_us_occupations(data_dir)
+    employment = scores(us, "soc6", "employment")
+    assert employment["41-2011"] == employment["41-2031"] == 450
+    assert employment["15-1252"] == 500   # the only scored occupation in its combined row
+    assert employment["15-1251"] == 200   # already has its own figure, so the table leaves it alone
+    assert us.set_index("soc6").has_employment["15-1252"]
 
 
 def test_military_occupations_have_no_isco_group(us):
     assert pd.isna(us.set_index("soc6").isco2["55-1011"])  # None or NaN, depending on the pandas version
 
 
-def test_group_scores_are_weighted_by_openings(us):
+def test_group_scores_are_weighted_by_employment(us):
     isco = build.score_groups(build.with_theory(us), "isco2")
     assert scores(isco, "isco2", "theory") == pytest.approx({"25": 0.8, "52": 0.44, "61": 0.5, "92": 0.2})
     # Group 25's observed score skips the occupation that has none.
@@ -49,8 +89,8 @@ def test_group_scores_are_weighted_by_openings(us):
     assert scores(isco, "isco2", "us_occupations") == {"25": 3, "52": 2, "61": 1, "92": 1}
 
 
-def test_group_scores_can_ignore_openings(us):
-    isco = build.score_groups(build.with_theory(us), "isco2", use_openings=False)
+def test_group_scores_can_ignore_employment(us):
+    isco = build.score_groups(build.with_theory(us), "isco2", use_employment=False)
     assert scores(isco, "isco2", "theory")["52"] == pytest.approx(0.45)
     assert scores(isco, "isco2", "observed")["52"] == pytest.approx(0.2)
 
@@ -118,7 +158,9 @@ def test_headline_weights_groups_by_workers(us, emp):
     ({"score_as": {"52": "41-2011"}}, 0.365, 0.085),
     ({"score_as": {"52": "41-2031"}}, 0.380, 0.115),
     ({"theory_ratings": (build.GPT4_RATING,)}, 1010 / 3000, 0.097),  # (1000*0.3 + 500*0.2 + 300*0.4 + 200*2.3/3) / 2000
-    ({"use_openings": False}, 0.3725, 0.100),
+    ({"theory_ratings": build.TOOLS_AT_HALF}, 0.371 / 2, 0.097),  # every beta rating is half its gamma
+    ({"theory_ratings": build.NO_TOOLS}, 0.371 / 4, 0.097),       # and every alpha rating a quarter
+    ({"use_employment": False}, 0.3725, 0.100),
 ])
 def test_one_assumption_changed(us, emp, changes, theory, observed):
     got_theory, got_observed = build.headline(build.india_estimate(us, emp, **changes))
@@ -199,6 +241,11 @@ class TestCheck:
         india, emp, total, groups = inputs   # groups still add up to the survey's 500 million
         with pytest.raises(ValueError, match="modelled total"):
             build.check(india, emp, total, groups, job_groups=SMALL_JOB_GROUPS, modelled_total_k=600_000.0)
+
+    def test_rejects_us_occupations_that_mostly_lack_employment(self, us, inputs):
+        build.check(*inputs, job_groups=SMALL_JOB_GROUPS, us=us.assign(has_employment=True))
+        with pytest.raises(ValueError, match="2 of 8 US occupations have no employment figure"):
+            build.check(*inputs, job_groups=SMALL_JOB_GROUPS, us=us)   # 2 of 8 is over the 5% limit
 
     def test_rejects_an_isco_group_missing_from_the_job_groups(self, inputs):
         with pytest.raises(ValueError, match=r"differ: \['52'\]"):

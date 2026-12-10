@@ -32,6 +32,12 @@ def test_status_block_states_the_headline_and_the_range():
     assert "Sources last checked on 2026-12-09" in block
 
 
+def test_halves_round_up_in_the_text():
+    assert [stamp.whole(value) for value in (4.5, 4.4, 5.5, 32.3, 0.5)] == ["5", "4", "6", "32", "1"]
+    block = stamp.status_block(dict(HEADLINE, india_observed_pct=4.5), "2026-12-09", SCENARIOS)
+    assert "about **5%**" in block
+
+
 def test_sensitivity_block_is_a_markdown_table():
     lines = stamp.sensitivity_block(SCENARIOS).splitlines()
     assert lines[0].startswith("| One assumption changed |") and lines[1] == "|---|---|---|"

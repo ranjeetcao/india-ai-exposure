@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # so the import below works under python -I
+from stamp import whole
 from usage import OTHER_ACTIVITIES, percent
 
 TEXT, SECONDARY, GRID = "#191919", "#666666", "#e6e6e6"
@@ -129,9 +130,9 @@ def draw_bars(out_dir):
     tasks_ax.barh(rows, observed, height=BAR_HEIGHT, color=OBSERVED, zorder=3, label=OBSERVED_LABEL)
     for row, could, used in zip(rows, theory, observed):
         weight = "bold" if row == total_row else "normal"
-        tasks_ax.text(could + 1.0, row, f"{could:.0f}%", va="center", ha="left", fontsize=9.5,
+        tasks_ax.text(could + 1.0, row, f"{whole(could)}%", va="center", ha="left", fontsize=9.5,
                       color=SECONDARY, fontweight=weight)
-        label = f"{used:.0f}%" if used >= 0.95 else "<1%"
+        label = f"{whole(used)}%" if used >= 0.95 else "<1%"
         if could - used > 9:  # room for the label inside the light bar
             tasks_ax.text(used + 1.0, row, label, va="center", ha="left", fontsize=9.5, color=TEXT, fontweight=weight)
         else:
@@ -221,8 +222,8 @@ def draw_radar(out_dir):
     fig.text(0.03, 0.918,
              f"{TASKS_TITLE}, with millions of workers ({year}) in brackets. Every spoke is one job group, "
              "whatever its size.\n"
-             f"{ALL_WORKERS}: theoretical exposure {headline['india_theoretical_pct']:.0f}%, "
-             f"Claude-derived proxy {headline['india_observed_pct']:.0f}%. AI use in India is not measured.",
+             f"{ALL_WORKERS}: theoretical exposure {whole(headline['india_theoretical_pct'])}%, "
+             f"Claude-derived proxy {whole(headline['india_observed_pct'])}%. AI use in India is not measured.",
              fontsize=10, color=SECONDARY, ha="left", va="center", linespacing=1.5)
     fig.legend([plt.Rectangle((0, 0), 1, 1, color=THEORY), plt.Rectangle((0, 0), 1, 1, color=OBSERVED)],
                [THEORY_LABEL, OBSERVED_LABEL], loc="upper left", bbox_to_anchor=(0.025, 0.89), ncol=2, frameon=False,
