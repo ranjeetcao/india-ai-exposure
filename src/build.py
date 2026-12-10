@@ -43,6 +43,7 @@ CASHIERS, RETAIL_SALESPERSONS = "41-2011", "41-2031"
 # occupation "farmers, ranchers and agricultural managers". Assumption: treat them as half
 # US farm managers and half US farmworkers (group 92). Subsistence farmers (63) get the same.
 FARM_MANAGER_SHARE = 0.5
+ALL_ADULTS = "AGE_YTHADULT_YGE15"   # ILOSTAT's code for everyone aged 15 and over
 
 # Each scenario changes one assumption and leaves the rest as published.
 SCENARIOS = [
@@ -143,6 +144,29 @@ def india_estimate(us, emp, farm_manager_share=FARM_MANAGER_SHARE, theory_rating
     return india
 
 
+def load_modelled_employment(data_dir, year):
+    """The ILO's modelled estimate of India's total employment in `year`, in thousands.
+
+    The labour force survey's weights add up to far fewer adults than India has, so its worker
+    counts are too low. The modelled series is built on United Nations population estimates.
+    """
+    ilo = pd.read_csv(f"{data_dir}/ilo_ind_modelled_employment.csv")
+    total = ilo[(ilo.sex == "SEX_T") & (ilo.classif1 == ALL_ADULTS) & (ilo.time == year)].obs_value
+    if len(total) != 1:
+        raise ValueError(f"ILO modelled estimates: expected one employment total for {year}, found {len(total)}")
+    return float(total.iloc[0])
+
+
+def scale_to(emp, total_k):
+    """Keep every group's share of workers and make the counts add up to total_k.
+
+    The survey's own counts stay in survey_workers_thousands. Scaling every group by the same
+    factor leaves all the exposure figures as they were: those depend only on the shares.
+    """
+    factor = total_k / emp.workers_thousands.sum()
+    return emp.assign(survey_workers_thousands=emp.workers_thousands, workers_thousands=emp.workers_thousands * factor)
+
+
 def headline(india):
     """All-India (theory, observed) as fractions, weighting ISCO groups by workers."""
     weights = india.workers_thousands
@@ -193,10 +217,19 @@ def sensitivity_table(us, emp):
     return pd.DataFrame(rows)
 
 
-def check(india, emp, total_k, groups, job_groups=JOB_GROUPS):
-    """Fail loudly rather than publish a broken chart."""
+def check(india, emp, total_k, groups, job_groups=JOB_GROUPS, modelled_total_k=None):
+    """Fail loudly rather than publish a broken chart.
+
+    emp and total_k are the survey's own groups and total. modelled_total_k, when given, is the
+    total the published worker counts were scaled to.
+    """
     if not 350_000 < total_k < 700_000:
         raise ValueError(f"India total employment looks wrong: {total_k}")
+    if modelled_total_k is not None:
+        if not 0.8 < modelled_total_k / total_k < 1.5:
+            raise ValueError(f"modelled employment {modelled_total_k} is out of line with the survey's {total_k}")
+        if abs(groups.workers_millions.sum() * 1000 / modelled_total_k - 1) >= 0.001:
+            raise ValueError("job groups do not add up to the modelled total")
     if abs(emp.workers_thousands.sum() / total_k - 1) >= 0.02:
         raise ValueError("ISCO groups do not add up to the total")
     grouped = [code for codes in job_groups.values() for code in codes]
@@ -214,10 +247,12 @@ def check(india, emp, total_k, groups, job_groups=JOB_GROUPS):
 def main(data_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     us = load_us_occupations(data_dir)
-    emp, total_k, year = load_india_employment(data_dir)
+    survey, survey_total_k, year = load_india_employment(data_dir)
+    modelled_total_k = load_modelled_employment(data_dir, year)
+    emp = scale_to(survey, modelled_total_k)
     india = india_estimate(us, emp)
     groups = job_group_table(india)
-    check(india, emp, total_k, groups)
+    check(india, survey, survey_total_k, groups, modelled_total_k=modelled_total_k)
     india_theory, india_observed = headline(india)
     us_theory, us_observed = us_estimate(us, data_dir)
 
@@ -225,12 +260,13 @@ def main(data_dir, out_dir):
     india.assign(
         us_occupations=india.us_occupations.astype("Int64"),
         theoretical_capability_pct=100 * india.theory, observed_exposure_pct=100 * india.observed,
-    )[["isco2", "workers_thousands", "us_occupations", "theoretical_capability_pct", "observed_exposure_pct"]
-      ].round(2).to_csv(f"{out_dir}/india_ai_exposure_by_isco2.csv", index=False)
+    )[["isco2", "workers_thousands", "survey_workers_thousands", "us_occupations", "theoretical_capability_pct",
+       "observed_exposure_pct"]].round(2).to_csv(f"{out_dir}/india_ai_exposure_by_isco2.csv", index=False)
     sensitivity_table(us, emp).round(1).to_csv(f"{out_dir}/sensitivity.csv", index=False)
     result = {
         "employment_year": year,
-        "workers_millions": round(total_k / 1000, 1),
+        "workers_millions": round(modelled_total_k / 1000, 1),
+        "survey_workers_millions": round(survey_total_k / 1000, 1),
         "india_theoretical_pct": round(100 * india_theory, 1),
         "india_observed_pct": round(100 * india_observed, 1),
         "us_theoretical_pct": round(100 * us_theory, 1),

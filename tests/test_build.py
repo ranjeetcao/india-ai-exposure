@@ -66,6 +66,25 @@ def test_india_employment_uses_the_latest_year_and_both_sexes(data_dir):
     assert scores(emp, "isco2", "workers_thousands") == {"61": 1000, "92": 500, "52": 300, "25": 200}
 
 
+def test_modelled_employment_is_the_all_adults_total_for_the_survey_year(data_dir):
+    assert build.load_modelled_employment(data_dir, 2025) == 2500
+    assert build.load_modelled_employment(data_dir, 2024) == 2400
+    with pytest.raises(ValueError, match="2023"):
+        build.load_modelled_employment(data_dir, 2023)
+
+
+def test_scaling_changes_the_counts_and_nothing_else(us, emp):
+    scaled = build.scale_to(emp, 2500)
+    assert scores(scaled, "isco2", "workers_thousands") == pytest.approx({"61": 1250, "92": 625, "52": 375, "25": 250})
+    assert scores(scaled, "isco2", "survey_workers_thousands") == {"61": 1000, "92": 500, "52": 300, "25": 200}
+    assert build.headline(build.india_estimate(us, scaled)) == pytest.approx(build.headline(build.india_estimate(us, emp)))
+    before = build.job_group_table(build.india_estimate(us, emp), SMALL_JOB_GROUPS).set_index("job_group")
+    after = build.job_group_table(build.india_estimate(us, scaled), SMALL_JOB_GROUPS).set_index("job_group")
+    assert after.workers_millions.sum() == pytest.approx(2.5)
+    for column in ["share_of_workers_pct", "theoretical_capability_pct", "observed_exposure_pct"]:
+        assert after[column].to_dict() == pytest.approx(before[column].to_dict())
+
+
 def test_india_employment_rejects_a_duplicated_group(data_dir, tmp_path):
     with open(tmp_path / "ilo_ind_oc2.csv", "a") as f:
         f.write("IND,BX:2,EMP,SEX_T,OC2_ISCO08_61,2025,900\n")
@@ -164,6 +183,22 @@ class TestCheck:
         india, emp, _, groups = inputs
         with pytest.raises(ValueError, match="add up"):
             build.check(india, emp, 600_000.0, groups, job_groups=SMALL_JOB_GROUPS)
+
+    def test_accepts_counts_scaled_to_a_modelled_total(self, us, inputs):
+        _, emp, total, _ = inputs
+        india = build.india_estimate(us, build.scale_to(emp, 600_000.0))
+        groups = build.job_group_table(india, SMALL_JOB_GROUPS)
+        build.check(india, emp, total, groups, job_groups=SMALL_JOB_GROUPS, modelled_total_k=600_000.0)
+
+    def test_rejects_a_modelled_total_out_of_line_with_the_survey(self, inputs):
+        india, emp, total, groups = inputs
+        with pytest.raises(ValueError, match="out of line"):
+            build.check(india, emp, total, groups, job_groups=SMALL_JOB_GROUPS, modelled_total_k=900_000.0)
+
+    def test_rejects_counts_that_were_not_scaled_to_the_modelled_total(self, inputs):
+        india, emp, total, groups = inputs   # groups still add up to the survey's 500 million
+        with pytest.raises(ValueError, match="modelled total"):
+            build.check(india, emp, total, groups, job_groups=SMALL_JOB_GROUPS, modelled_total_k=600_000.0)
 
     def test_rejects_an_isco_group_missing_from_the_job_groups(self, inputs):
         with pytest.raises(ValueError, match=r"differ: \['52'\]"):

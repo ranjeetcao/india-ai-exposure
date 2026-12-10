@@ -1,8 +1,9 @@
 {
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-10",
   "headline": {
     "employment_year": 2025,
-    "workers_millions": 476.6,
+    "workers_millions": 596.4,
+    "survey_workers_millions": 476.6,
     "india_theoretical_pct": 32.0,
     "india_observed_pct": 4.9,
     "us_theoretical_pct": 48.9,
@@ -31,7 +32,11 @@
     },
     "ilo_ind_oc2.csv": {
       "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OC2_NB_A&ref_area=IND&format=.csv",
-      "sha256": "0601b2771e59d18af16c61d06fff7854761ab9f2957670242a9693997f9a19c1"
+      "sha256": "7b1a657f45dff7f147b849c3435b0623d9970c82c64d353a63a5b59974d5778e"
+    },
+    "ilo_ind_modelled_employment.csv": {
+      "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_AGE_NB_A&ref_area=IND&format=.csv",
+      "sha256": "1c76bc090b835bf6dca47e96c085b0b0718ddb17b83cca305eb084fc0cd09510"
     }
   }
 }

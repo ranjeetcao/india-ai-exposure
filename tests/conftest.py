@@ -62,6 +62,14 @@ IND,BA:1,EMP,SEX_T,OC2_ISCO08_TOTAL,2024,1900
 IND,BA:1,EMP,SEX_T,OC2_ISCO08_61,2024,1900
 """
 
+# The ILO's modelled total for everyone aged 15 and over in 2025. The other rows must be ignored.
+ILO_MODELLED = """ref_area,source,indicator,sex,classif1,time,obs_value
+IND,XA:1,EMP,SEX_T,AGE_YTHADULT_YGE15,2025,2500
+IND,XA:1,EMP,SEX_T,AGE_YTHADULT_Y15-24,2025,400
+IND,XA:1,EMP,SEX_M,AGE_YTHADULT_YGE15,2025,1700
+IND,XA:1,EMP,SEX_T,AGE_YTHADULT_YGE15,2024,2400
+"""
+
 FILES = {
     "job_exposure.csv": JOB_EXPOSURE,
     "occ_level.csv": OCC_LEVEL,
@@ -69,6 +77,7 @@ FILES = {
     "SOC_Structure.csv": SOC_STRUCTURE,
     "bls_employment_may_2023.csv": BLS_EMPLOYMENT,
     "ilo_ind_oc2.csv": ILO,
+    "ilo_ind_modelled_employment.csv": ILO_MODELLED,
 }
 
 

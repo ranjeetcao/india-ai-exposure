@@ -17,6 +17,9 @@ SOURCES = {
     "occ_level.csv": "https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occ_level.csv",
     # ILOSTAT: India employment by ISCO-08 two-digit occupation group
     "ilo_ind_oc2.csv": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OC2_NB_A&ref_area=IND&format=.csv",
+    # ILOSTAT, ILO modelled estimates: India total employment, used to scale the survey's worker counts
+    "ilo_ind_modelled_employment.csv":
+        "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_AGE_NB_A&ref_area=IND&format=.csv",
 }
 USER_AGENT = "india-ai-exposure/1.0"
 
