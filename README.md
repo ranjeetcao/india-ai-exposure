@@ -229,3 +229,46 @@ Source files are downloaded at run time and are not stored in this repository.
 ## Licence
 
 Code in this repository is under the MIT licence. See [LICENSE](LICENSE).
+
+## Independent provider usage datasets
+
+These datasets describe platform usage in India. They remain separate from the
+employment-weighted exposure estimates above, and from each other: message shares,
+occupation usage shares and exposure scores have different denominators.
+
+| Provider | India output | Meaning and coverage |
+|---|---|---|
+| OpenAI Signals v3.0 | [Work-activity usage](output/providers/openai/india_usage.csv), [provenance](output/providers/openai/manifest.json) | Quarterly shares of work-related consumer ChatGPT messages by O*NET intermediate work activity. Fractions, not percentages. Excludes enterprise and Codex. |
+| Google ATLAS v1.0 | [Top occupation usage](output/providers/google/india_usage.csv), [provenance](output/providers/google/manifest.json) | Country top-jobs export: only three India occupation rows are published in this asset. Percent units. Missing occupations are not zero; do not renormalize the rows to 100%. April 6–19, 2026 observations. |
+
+Refresh each provider independently, without changing the other provider or the
+original exposure outputs:
+
+```bash
+.venv/bin/python src/refresh_provider.py openai
+.venv/bin/python src/refresh_provider.py google
+```
+
+Use `--source-file /absolute/path/to/download` for an offline rebuild from an official
+download (OpenAI ZIP, Google CSV). Each refresh validates source columns, India rows,
+unique category keys and share ranges before replacing outputs. Raw downloads are
+stored in ignored `data/providers/<provider>/source.bin`. Each provider's manifest
+records retrieval time, source URL, source and output SHA-256, units and limitations.
+`run.sh` continues to refresh the original exposure study only.
+
+To add a provider, add `src/providers/<name>.py` following the existing modules:
+source URL, optional ZIP member, country column, required columns, unique keys,
+value column and range, and metadata describing units, denominator, period,
+licence and limitations. The generic refresh command discovers the module by name;
+no changes to other provider modules are needed. A structurally different source
+requires extending the parser and adding a representative fixture test.
+
+Sources: [OpenAI Signals data and CC-BY-4.0 attribution](https://openai.com/signals/data-download/)
+and [Google ATLAS methodology](https://ai.google/economy/atlas/methodology/).
+OpenAI attribution: OpenAI Economic Research, *OpenAI Signals v3.0* (2026),
+India rows extracted without changing values. Google attribution: Google,
+*AI & Economy ATLAS v1.0* (2026), India rows extracted without changing values.
+A dataset-specific Google reuse licence has not been verified; the repository's
+MIT code licence does not grant rights to provider data. Consult the source terms
+before redistributing Google-derived outputs. Both sources use privacy-protected
+aggregates and automated classifications; neither measures national worker adoption.

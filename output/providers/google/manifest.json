@@ -1,0 +1,20 @@
+{
+  "dataset": "Google AI & Economy ATLAS v1.0",
+  "source_page": "https://ai.google/economy/atlas/",
+  "methodology": "https://ai.google/economy/atlas/methodology/",
+  "license": "No dataset-specific reuse license verified; consult Google terms before redistribution",
+  "attribution": "Google AI & Economy ATLAS v1.0 (2026). India rows extracted without changing values.",
+  "period": "2026-04-06 through 2026-04-19; filename 08_31_2026 is an asset version, not observation date",
+  "metric": "Published occupation usage share within country; top-jobs export, not a complete occupational distribution",
+  "unit": "percent",
+  "limitations": "Differentially private platform aggregates. Missing occupations are not zero. Not worker adoption, national task coverage, or comparable to Anthropic exposure scores.",
+  "provider": "google",
+  "country": "IN",
+  "retrieved_at": "2026-12-10T04:05:41.858566+00:00",
+  "source_url": "https://ai.google/economy/atlas/embed-report-2026/atlas2026/data/visualizations/geography/global_dorling_queries_dp_top_jobs_soc_l2_08_31_2026.csv",
+  "archive_member": null,
+  "source_sha256": "51086cee2f20684ff3818536572456061cfd8e7da7e6928c21fbaa1af1f9266a",
+  "output_sha256": "684c82e1ace4ce0f7b97f5ee3112baefb0e4f3ff4d58b9e32d5d06cc35f73171",
+  "rows": 3,
+  "input_mode": "download"
+}
