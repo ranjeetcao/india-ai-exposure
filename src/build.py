@@ -34,6 +34,33 @@ JOB_GROUPS = {
 # Eloundou et al.'s gamma measure: a task counts if a language model, alone or with tools,
 # could make it at least twice as fast. Rated once by people and once by GPT-4.
 HUMAN_RATING, GPT4_RATING = "human_rating_gamma", "dv_rating_gamma"
+# Their two narrower measures. Beta counts a task that needs extra tools as half a task.
+# Alpha counts only tasks a language model can speed up with no extra tools.
+TOOLS_AT_HALF = ("human_rating_beta", "dv_rating_beta")
+NO_TOOLS = ("human_rating_alpha", "dv_rating_alpha")
+RATINGS = [HUMAN_RATING, GPT4_RATING, *TOOLS_AT_HALF, *NO_TOOLS]
+
+# The BLS employment table reports these groups of occupations as one combined row.
+# Assumption: split each combined row equally among its occupations that have scores.
+COMBINED_BLS_ROWS = {
+    "13-1020": ["13-1021", "13-1022", "13-1023"],   # buyers and purchasing agents
+    "13-2020": ["13-2022", "13-2023"],              # property appraisers and assessors
+    "21-1018": ["21-1011", "21-1014"],              # substance abuse and mental health counsellors
+    "25-2052": ["25-2055", "25-2056"],              # special education teachers, kindergarten and elementary
+    "25-9045": ["25-9042", "25-9043"],              # teaching assistants
+    "29-2010": ["29-2011", "29-2012"],              # clinical laboratory technologists and technicians
+    "31-1120": ["31-1121", "31-1122"],              # home health and personal care aides
+    "39-7010": ["39-7011", "39-7012"],              # tour and travel guides
+    "47-4090": ["47-4091", "47-4099"],              # miscellaneous construction workers
+    "51-2028": ["51-2022", "51-2023"],              # electrical and electromechanical assemblers
+    "51-2090": ["51-2092", "51-2099"],              # miscellaneous assemblers and fabricators
+    "53-1047": ["53-1042", "53-1043", "53-1044"],   # supervisors of transport and material-moving workers
+}
+BLS_SHEET = "Table 1.2"   # employment by detailed occupation, 2022 and projected 2032
+BLS_CODE, BLS_TYPE, BLS_EMPLOYMENT = "2022 National Employment Matrix code", "Occupation type", "Employment, 2022"
+# Stop if more than this share of US occupations has no employment figure: that would mean the
+# employment file and the score files no longer use the same occupation codes.
+MAX_WITHOUT_EMPLOYMENT = 0.05
 
 # ISCO-08 groups and US occupations that the assumptions below refer to.
 CULTIVATORS, SUBSISTENCE_FARMERS, FARM_LABOURERS, SALES_WORKERS = "61", "63", "92", "52"
@@ -54,8 +81,27 @@ SCENARIOS = [
     ("Shop and market sales scored as US retail salespersons only", {"score_as": {SALES_WORKERS: RETAIL_SALESPERSONS}}),
     ("Theoretical exposure from human ratings only", {"theory_ratings": (HUMAN_RATING,)}),
     ("Theoretical exposure from GPT-4 ratings only", {"theory_ratings": (GPT4_RATING,)}),
-    ("US occupations weighted equally inside each job group", {"use_openings": False}),
+    ("Theoretical exposure with tasks that need extra tools counted as half", {"theory_ratings": TOOLS_AT_HALF}),
+    ("Theoretical exposure from a language model with no extra tools", {"theory_ratings": NO_TOOLS}),
+    ("US occupations weighted equally inside each job group", {"use_employment": False}),
 ]
+
+
+def load_us_employment(data_dir):
+    """US employment in 2022 per occupation code (SOC 2018), in thousands.
+
+    From Table 1.2 of the BLS Employment Projections 2022-32. It counts all workers, including
+    the self-employed and farm workers, whom the BLS wage survey leaves out.
+    """
+    table = pd.read_excel(f"{data_dir}/occupation_2023_final.xlsx", sheet_name=BLS_SHEET, header=1)
+    missing = {BLS_CODE, BLS_TYPE, BLS_EMPLOYMENT} - set(table.columns)
+    if missing:
+        raise ValueError(f"BLS employment table: missing columns {sorted(missing)}")
+    table = table[table[BLS_TYPE] == "Line item"]   # the other rows are subtotals
+    if table[BLS_CODE].duplicated().any():
+        raise ValueError("BLS employment table: an occupation appears more than once")
+    employment = pd.to_numeric(table[BLS_EMPLOYMENT], errors="coerce")
+    return pd.Series(employment.values, index=table[BLS_CODE].values).dropna()
 
 
 def load_us_occupations(data_dir):
@@ -65,19 +111,24 @@ def load_us_occupations(data_dir):
 
     eloundou = pd.read_csv(f"{data_dir}/occ_level.csv")
     eloundou["soc6"] = eloundou["O*NET-SOC Code"].str[:7]
-    ratings = eloundou.groupby("soc6")[[HUMAN_RATING, GPT4_RATING]].mean().reset_index()
+    ratings = eloundou.groupby("soc6")[RATINGS].mean().reset_index()
 
-    openings = pd.read_csv(f"{data_dir}/wage_data.csv")
-    openings["soc6"] = openings.SOCcode.str[:7]
-    openings = openings.groupby("soc6").JobForecast.max().reset_index()
-
-    us = observed.merge(ratings, on="soc6", how="outer").merge(openings, on="soc6", how="left")
+    us = observed.merge(ratings, on="soc6", how="outer")
     us["isco2"] = us.soc6.map(soc_to_isco2)
     us["major"] = us.soc6.str[:2]
-    # Weight of each US occupation inside its group: O*NET projected job openings. Occupations
-    # with no figure get the median of their ISCO group, or the overall median if that is missing.
-    us["openings"] = us.JobForecast.where(us.JobForecast > 0)
-    us["openings"] = us.openings.fillna(us.groupby("isco2").openings.transform("median")).fillna(us.openings.median())
+
+    # Weight of each US occupation inside its group: the number of people employed in it.
+    bls = load_us_employment(data_dir)
+    us["employment"] = us.soc6.map(bls)
+    for combined, members in COMBINED_BLS_ROWS.items():
+        share = us.soc6.isin(members) & us.employment.isna()
+        if combined in bls.index and share.any():
+            us.loc[share, "employment"] = bls[combined] / share.sum()
+    # Occupations still without a figure get the median of their ISCO group, or the overall
+    # median if that is missing.
+    us["has_employment"] = us.employment.notna()
+    us["employment"] = (us.employment.fillna(us.groupby("isco2").employment.transform("median"))
+                        .fillna(us.employment.median()))
     return us
 
 
@@ -92,9 +143,9 @@ def weighted_mean(values, weights):
     return np.average(values[keep], weights=weights[keep]) if keep.any() else np.nan
 
 
-def score_groups(us, by, use_openings=True):
+def score_groups(us, by, use_employment=True):
     """Average the US occupation scores within each value of `by` ("isco2" or "major")."""
-    weights = us.openings if use_openings else pd.Series(1.0, index=us.index)
+    weights = us.employment if use_employment else pd.Series(1.0, index=us.index)
     us = us.assign(weight=weights).dropna(subset=[by])
     return pd.DataFrame([
         {by: key, "us_occupations": len(g),
@@ -124,13 +175,13 @@ def load_india_employment(data_dir):
 
 
 def india_estimate(us, emp, farm_manager_share=FARM_MANAGER_SHARE, theory_ratings=(HUMAN_RATING, GPT4_RATING),
-                   use_openings=True, score_as=None):
+                   use_employment=True, score_as=None):
     """Score every Indian ISCO group. Returns `emp` with theory and observed columns added.
 
     score_as maps an ISCO group to one US occupation whose scores replace the group average.
     """
     us = with_theory(us, theory_ratings)
-    india = emp.merge(score_groups(us, "isco2", use_openings), on="isco2", how="left")
+    india = emp.merge(score_groups(us, "isco2", use_employment), on="isco2", how="left")
     for col in ["theory", "observed"]:
         managers = india.loc[india.isco2 == CULTIVATORS, col].iloc[0]
         labourers = india.loc[india.isco2 == FARM_LABOURERS, col].iloc[0]
@@ -217,12 +268,14 @@ def sensitivity_table(us, emp):
     return pd.DataFrame(rows)
 
 
-def check(india, emp, total_k, groups, job_groups=JOB_GROUPS, modelled_total_k=None):
+def check(india, emp, total_k, groups, job_groups=JOB_GROUPS, modelled_total_k=None, us=None):
     """Fail loudly rather than publish a broken chart.
 
     emp and total_k are the survey's own groups and total. modelled_total_k, when given, is the
-    total the published worker counts were scaled to.
+    total the published worker counts were scaled to. us, when given, is the US occupation table.
     """
+    if us is not None and (~us.has_employment).mean() > MAX_WITHOUT_EMPLOYMENT:
+        raise ValueError(f"{(~us.has_employment).sum()} of {len(us)} US occupations have no employment figure")
     if not 350_000 < total_k < 700_000:
         raise ValueError(f"India total employment looks wrong: {total_k}")
     if modelled_total_k is not None:
@@ -252,7 +305,7 @@ def main(data_dir, out_dir):
     emp = scale_to(survey, modelled_total_k)
     india = india_estimate(us, emp)
     groups = job_group_table(india)
-    check(india, survey, survey_total_k, groups, modelled_total_k=modelled_total_k)
+    check(india, survey, survey_total_k, groups, modelled_total_k=modelled_total_k, us=us)
     india_theory, india_observed = headline(india)
     us_theory, us_observed = us_estimate(us, data_dir)
 

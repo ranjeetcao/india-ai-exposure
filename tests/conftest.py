@@ -1,4 +1,5 @@
 """A miniature copy of every source file, small enough to check the arithmetic by hand."""
+import pandas as pd
 import pytest
 
 JOB_EXPOSURE = """occ_code,title,observed_exposure
@@ -11,28 +12,46 @@ JOB_EXPOSURE = """occ_code,title,observed_exposure
 55-1011,Air Crew Officers,0.9
 """
 
-# 15-1299 has two O*NET variants and no observed score. 15-1252 has no openings figure.
-OCC_LEVEL = """O*NET-SOC Code,Title,dv_rating_gamma,human_rating_gamma
-11-9013.00,Farm managers,0.4,0.6
-45-2092.00,Farmworkers,0.2,0.2
-41-2011.00,Cashiers,0.4,0.4
-41-2031.00,Retail Salespersons,0.4,0.6
-15-1252.00,Software Developers,0.8,1.0
-15-1251.00,Computer Programmers,0.9,0.9
-15-1299.08,Computer Systems Engineers,0.5,0.5
-15-1299.09,IT Project Managers,0.7,0.7
-55-1011.00,Air Crew Officers,1.0,1.0
-"""
+# 15-1299 has two O*NET variants and no observed score. Each occupation has all six ratings;
+# beta is half of gamma and alpha a quarter, so those scenarios can be checked by hand.
+def _occ_level():
+    gamma = [("11-9013.00", "Farm managers", 0.4, 0.6), ("45-2092.00", "Farmworkers", 0.2, 0.2),
+             ("41-2011.00", "Cashiers", 0.4, 0.4), ("41-2031.00", "Retail Salespersons", 0.4, 0.6),
+             ("15-1252.00", "Software Developers", 0.8, 1.0), ("15-1251.00", "Computer Programmers", 0.9, 0.9),
+             ("15-1299.08", "Computer Systems Engineers", 0.5, 0.5), ("15-1299.09", "IT Project Managers", 0.7, 0.7),
+             ("55-1011.00", "Air Crew Officers", 1.0, 1.0)]
+    lines = ["O*NET-SOC Code,Title,dv_rating_alpha,dv_rating_beta,dv_rating_gamma,"
+             "human_rating_alpha,human_rating_beta,human_rating_gamma"]
+    for code, title, gpt4, human in gamma:
+        lines.append(f"{code},{title},{gpt4 / 4},{gpt4 / 2},{gpt4},{human / 4},{human / 2},{human}")
+    return "\n".join(lines) + "\n"
 
-WAGE_DATA = """SOCcode,JobName,JobForecast
-11-9013.00,Farm managers,100
-45-2092.00,Farmworkers,300
-41-2011.00,Cashiers,600
-41-2031.00,Retail Salespersons,400
-15-1251.00,Computer Programmers,200
-15-1299.08,Computer Systems Engineers,100
-15-1299.09,IT Project Managers,200
-"""
+
+OCC_LEVEL = _occ_level()
+
+# Table 1.2 of the BLS projections workbook. Only "Line item" rows are occupations; the rest
+# are subtotals. 15-1252 and 55-1011 have no employment figure.
+BLS_OCCUPATIONS = [
+    ("Total, all occupations", "00-0000", "Summary", 1800),
+    ("Sales and related occupations", "41-0000", "Summary", 1000),
+    ("Farm managers", "11-9013", "Line item", 100),
+    ("Farmworkers", "45-2092", "Line item", 300),
+    ("Cashiers", "41-2011", "Line item", 600),
+    ("Retail salespersons", "41-2031", "Line item", 400),
+    ("Computer programmers", "15-1251", "Line item", 200),
+    ("Computer occupations, all other", "15-1299", "Line item", 200),
+]
+BLS_COLUMNS = ["2022 National Employment Matrix title", "2022 National Employment Matrix code", "Occupation type",
+               "Employment, 2022"]
+
+
+def write_bls_workbook(path, rows=BLS_OCCUPATIONS, columns=BLS_COLUMNS):
+    """Write the table as the BLS lays it out: a title in the first row, the header in the second."""
+    table = pd.DataFrame(rows, columns=columns)
+    with pd.ExcelWriter(path) as workbook:
+        pd.DataFrame(["Occupation.xlsx contents"]).to_excel(workbook, sheet_name="Index", header=False, index=False)
+        table.to_excel(workbook, sheet_name="Table 1.2", startrow=1, index=False)
+
 
 SOC_STRUCTURE = """Major Group,Minor Group,SOC or O*NET-SOC 2019 Title
 11-0000,,Management Occupations
@@ -73,7 +92,6 @@ IND,XA:1,EMP,SEX_T,AGE_YTHADULT_YGE15,2024,2400
 FILES = {
     "job_exposure.csv": JOB_EXPOSURE,
     "occ_level.csv": OCC_LEVEL,
-    "wage_data.csv": WAGE_DATA,
     "SOC_Structure.csv": SOC_STRUCTURE,
     "bls_employment_may_2023.csv": BLS_EMPLOYMENT,
     "ilo_ind_oc2.csv": ILO,
@@ -85,4 +103,5 @@ FILES = {
 def data_dir(tmp_path):
     for name, text in FILES.items():
         (tmp_path / name).write_text(text)
+    write_bls_workbook(tmp_path / "occupation_2023_final.xlsx")
     return str(tmp_path)

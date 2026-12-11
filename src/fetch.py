@@ -6,15 +6,18 @@ import hashlib, json, os, sys, urllib.request
 from datetime import datetime, timezone
 
 HF = "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/"
+ELOUNDOU = "https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/"
 SOURCES = {
     # Anthropic Economic Index: observed exposure per US occupation (SOC 2018)
     "job_exposure.csv": HF + "labor_market_impacts/job_exposure.csv",
-    # Anthropic Economic Index, first release: O*NET projected openings, SOC structure, BLS employment shares
-    "wage_data.csv": HF + "release_2025_02_10/wage_data.csv",
+    # Anthropic Economic Index, first release: SOC structure, BLS employment shares by major group
     "SOC_Structure.csv": HF + "release_2025_02_10/SOC_Structure.csv",
     "bls_employment_may_2023.csv": HF + "release_2025_02_10/bls_employment_may_2023.csv",
     # Eloundou et al. (2023): theoretical exposure per US occupation
-    "occ_level.csv": "https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occ_level.csv",
+    "occ_level.csv": ELOUNDOU + "occ_level.csv",
+    # BLS Employment Projections 2022-32: US employment per occupation (SOC 2018), all workers
+    # including the self-employed. This is the copy in the Eloundou et al. repository.
+    "occupation_2023_final.xlsx": ELOUNDOU + "occupation_2023_final.xlsx",
     # ILOSTAT: India employment by ISCO-08 two-digit occupation group
     "ilo_ind_oc2.csv": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OC2_NB_A&ref_area=IND&format=.csv",
     # ILOSTAT, ILO modelled estimates: India total employment, used to scale the survey's worker counts
