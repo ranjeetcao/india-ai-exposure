@@ -117,7 +117,7 @@ def test_each_chart_says_what_it_measures_and_what_it_does_not(tmp_path, monkeyp
     assert "do not measure AI use in India" in words
     assert "not a lower bound on AI use in India" in words
     assert "Shop and market sales is the least certain row" in words and "likely overstated" in words
-    assert "All workers in the survey" in words
+    assert "All workers" in words and "scaled to the ILO's modelled total" in words
     assert "not an Anthropic chart" in words
 
 

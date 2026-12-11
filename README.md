@@ -68,11 +68,13 @@ The rest of this page, down to "Run it yourself", is about this estimate.
 ![India employment-weighted theoretical and Claude-derived exposure scores](output/india_ai_exposure_chart.png)
 
 <!-- STATUS:START -->
-**Exploratory result (2025 labour force survey, 477 million workers):** The India employment-weighted theoretical exposure score is about **32%**, and the Claude-derived proxy is about **5%**. These transfer US occupation scores to Indian employment weights; they do not measure Indian AI adoption, the share of all work performed by AI, or productivity gains.
+**Exploratory result (2025 employment, 596 million workers):** The India employment-weighted theoretical exposure score is about **32%**, and the Claude-derived proxy is about **5%**. These transfer US occupation scores to Indian employment weights; they do not measure Indian AI adoption, the share of all work performed by AI, or productivity gains.
+
+Worker counts are the labour force survey's occupation shares, scaled to the ILO's modelled employment total. The survey's own weights add up to 477 million workers, which is too few for India's population. See [Method](#method).
 
 Selected one-at-a-time scenarios range from 25% to 39% (theoretical) and 4% to 6% (Claude-derived). These are not confidence intervals or bounds on combined uncertainty. See [Sensitivity](#sensitivity).
 
-Sources last checked on 2026-12-09. Checksums of every source file are in [`output/status.json`](output/status.json).
+Sources last checked on 2026-12-10. Checksums of every source file are in [`output/status.json`](output/status.json).
 <!-- STATUS:END -->
 
 This is an independent estimate. It is not an Anthropic chart.
@@ -101,7 +103,7 @@ constitute a fresh assessment of current model capabilities.
 - Clerks, business and finance professionals and IT workers are the most exposed groups on both
   measures, but together they are about 5% of the workforce.
 - Shop and market sales is the least reliable row. It shows about 20% on the Claude-derived proxy
-  across about 45 million workers, which makes it more than a third of the overall proxy figure.
+  across about 56 million workers, which makes it more than a third of the overall proxy figure.
   The score comes from US cashiers and retail salespeople, and most Indian sales workers run or
   staff small shops and market stalls, so it is likely overstated. The
   [sensitivity table](#sensitivity) shows how far the overall figure moves with it.
@@ -164,8 +166,18 @@ The table is rebuilt on every run and is also in [`output/sensitivity.csv`](outp
 3. Average within each ISCO group, weighting US occupations by O*NET projected job openings.
    113 occupations have no openings figure and take the median of their group.
 4. Score Indian cultivators as half US farm managers and half US farmworkers (see Caveats).
-5. Weight the ISCO groups by India's employment from ILOSTAT (latest year available) and roll
-   them up into 18 job groups.
+5. Weight the ISCO groups by India's employment by occupation from ILOSTAT (latest year
+   available) and roll them up into 18 job groups.
+6. Scale the worker counts to the ILO's modelled estimate of India's total employment for the
+   same year. Every group keeps its share of workers, so this changes the counts on the charts
+   and none of the exposure figures.
+
+Step 6 is there because the labour force survey's weights add up to too few people. In the 2025
+data they give 903 million people aged 15 and over and 477 million workers, while India has
+about 1.1 billion people of that age. The share of adults in work is almost the same on both
+measures: 53% in the survey and 54% in the ILO's modelled estimates, which use United Nations
+population figures. So the survey's occupation shares are kept and only the total is replaced,
+which gives 596 million workers.
 
 The United States figure is a rough comparison, not a like-for-like one. It averages US
 occupations within the 22 SOC major groups and weights the groups by BLS employment, so it does
@@ -196,15 +208,19 @@ does not have.
 
 ## Validation needed before making national claims
 
-The 476.6 million workers come from ILOSTAT's occupation series for India. In the 2025 data,
+The occupation shares come from ILOSTAT's occupation series for India. In the 2025 data,
 ILOSTAT gives the source as India's Periodic Labour Force Survey, processed by the ILO from the
-survey microdata. The 40 occupation groups add up to the published total, so no workers are left
+survey microdata. The 40 occupation groups add up to the survey's total, so no workers are left
 unclassified. The loader takes the latest year and checks for duplicate groups and that the
 groups add up to the total.
 
-What has not been checked is the survey's reference period, who it covers, and how the ILO's
-definition of employment differs from India's official one. Until that is done, read the total
-as the survey's estimate of employment, not as a count of all Indian workers.
+The worker counts are scaled to the ILO's modelled total (see [Method](#method)). That assumes
+the survey undercounts every occupation by the same proportion, which has not been checked. If
+it misses some kinds of worker more than others, the shares would shift, and the exposure
+figures with them.
+
+Also not checked: the survey's reference period, who it covers, and how the ILO's definition of
+employment differs from India's official one.
 
 The hand-built mapping still needs comparison with the official SOC–ISCO crosswalk, including
 review of high-employment groups and quantification of mapping sensitivity. Projected openings
@@ -309,6 +325,7 @@ The repository owner has verified parts of it by hand, not all of it.
 | Observed exposure, projected openings, SOC structure, BLS employment shares | [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex) on Hugging Face | CC-BY |
 | Theoretical exposure | [openai/GPTs-are-GPTs](https://github.com/openai/GPTs-are-GPTs), Eloundou, Manning, Mishkin and Rock (2023) | MIT |
 | India employment by occupation | [ILOSTAT](https://ilostat.ilo.org/), indicator `EMP_TEMP_SEX_OC2_NB_A` | ILO open data terms |
+| India total employment | [ILOSTAT](https://ilostat.ilo.org/), ILO modelled estimates, indicator `EMP_2EMP_SEX_AGE_NB_A` | ILO open data terms |
 | Claude usage in India | [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex), release 2026-06-26, report "Cadences" | CC-BY |
 | ChatGPT usage in India | [OpenAI Signals v3.0](https://openai.com/signals/data-download/), OpenAI Economic Research (2026) | CC BY 4.0 |
 | Google AI usage in India | [Google AI & Economy ATLAS v1.0](https://ai.google/economy/atlas/) (2026), [methodology](https://ai.google/economy/atlas/methodology/) | None stated; see below |

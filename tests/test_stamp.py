@@ -5,7 +5,8 @@ import pytest
 
 import stamp
 
-HEADLINE = {"employment_year": 2025, "workers_millions": 476.6, "india_theoretical_pct": 32.0,
+HEADLINE = {"employment_year": 2025, "workers_millions": 596.4, "survey_workers_millions": 476.6,
+            "india_theoretical_pct": 32.0,
             "india_observed_pct": 4.9, "us_theoretical_pct": 48.9, "us_observed_pct": 13.0}
 SCENARIOS = [
     {"scenario": "Published estimate", "india_theoretical_pct": "32.0", "india_observed_pct": "4.9"},
@@ -21,7 +22,8 @@ def status(date="2026-12-16", ilo="aaa", observed=4.9):
 
 def test_status_block_states_the_headline_and_the_range():
     block = stamp.status_block(HEADLINE, "2026-12-09", SCENARIOS)
-    assert "2025 labour force survey, 477 million workers" in block
+    assert "2025 employment, 596 million workers" in block
+    assert "scaled to the ILO's modelled employment total" in block and "add up to 477 million workers" in block
     assert "about **32%**" in block and "about **5%**" in block
     assert "Indian AI adoption" in block
     assert "United States" not in block

@@ -23,7 +23,7 @@ BAR_HEIGHT = 0.62
 THEORY_LABEL = "Theoretical exposure: tasks AI could speed up"
 OBSERVED_LABEL = "Claude-derived proxy: tasks seen in Claude use"
 TASKS_TITLE = "Share of tasks in the matching US occupations"   # what every percentage on both charts is
-ALL_WORKERS = "All workers in the survey"
+ALL_WORKERS = "All workers"
 
 # The usage chart gives each provider one colour wherever it appears. The three were checked
 # together for colour-blind separation; orange and green are light, so every bar carries its value.
@@ -88,13 +88,14 @@ def millions_label(millions):
 
 def source_note(year):
     return (
-        "Exploratory: scores for US occupations applied to India's workforce. They do not measure AI use in India. "
-        f"Workers from ILOSTAT (India's labour force survey, {year}). Theoretical exposure from Eloundou et al. (2023): "
-        "the share of tasks a language model, with tools, could make at least twice as fast. Claude-derived proxy from "
-        "Anthropic's observed exposure: Claude usage only, not a lower bound on AI use in India. US occupations are "
-        "matched to Indian job groups by an approximate, unvalidated hand-built mapping. Farmers are scored as half US "
-        "farm managers, half US farmworkers. Shop and market sales is the least certain row: scored from US "
-        "cashiers and retail salespeople, it is likely overstated. An independent analysis, not an Anthropic chart."
+        "Exploratory: US occupation scores applied to India's workforce. They do not measure AI use in India. "
+        f"Workers: survey shares scaled to the ILO's modelled total for {year}. Theoretical exposure from Eloundou "
+        "et al. (2023): the share of tasks a language model with tools could make at least twice as fast. "
+        "Claude-derived proxy from Anthropic's observed exposure: Claude usage only, not a lower bound on AI use in "
+        "India. US occupations are matched to Indian job groups by an approximate, unvalidated mapping. Farmers are "
+        "scored as half US farm managers, half US farmworkers. Shop and market sales is the least certain row: "
+        "scored from US cashiers and retail sales staff, it is likely overstated. Independent analysis, not an "
+        "Anthropic chart."
     )
 
 
@@ -112,11 +113,12 @@ def draw_bars(out_dir):
 
     # Left panel: number of workers
     workers_ax.barh(group_rows, groups.workers_millions, height=BAR_HEIGHT, color=WORKERS, zorder=2)
+    gap = groups.workers_millions.max() * 0.02
     for row, millions in zip(group_rows, groups.workers_millions):
-        workers_ax.text(millions + 4, row, millions_label(millions), va="center", ha="left", fontsize=9.5, color=TEXT)
-    workers_ax.text(4, total_row, f"{headline['workers_millions']:.0f}M", va="center", ha="left",
+        workers_ax.text(millions + gap, row, millions_label(millions), va="center", ha="left", fontsize=9.5, color=TEXT)
+    workers_ax.text(gap, total_row, f"{headline['workers_millions']:.0f}M", va="center", ha="left",
                     fontsize=9.5, color=TEXT, fontweight="bold")
-    workers_ax.set_xlim(0, 260)
+    workers_ax.set_xlim(0, groups.workers_millions.max() * 1.32)   # room for the count beside the longest bar
     workers_ax.set_xticks([])
     workers_ax.set_title("Workers (millions)", fontsize=10.5, color=SECONDARY, loc="left", pad=8)
 
