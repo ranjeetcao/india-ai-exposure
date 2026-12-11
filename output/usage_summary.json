@@ -1,0 +1,99 @@
+{
+  "claude": {
+    "period": "May 2026",
+    "date_start": "2026-05-01",
+    "date_end": "2026-06-01",
+    "basis": "share of all Claude usage in India, including personal and coursework use",
+    "activities_published": 137,
+    "top_activities": [
+      {
+        "name": "Gather information from physical or electronic sources",
+        "pct": 9.13
+      },
+      {
+        "name": "Advise others on the design or use of technologies",
+        "pct": 6.38
+      },
+      {
+        "name": "Prepare informational or instructional materials",
+        "pct": 5.64
+      }
+    ],
+    "top_occupation_groups": [
+      {
+        "name": "Computer and Mathematical",
+        "pct": 26.17
+      },
+      {
+        "name": "Educational Instruction and Library",
+        "pct": 14.85
+      },
+      {
+        "name": "Arts, Design, Entertainment, Sports, and Media",
+        "pct": 11.82
+      }
+    ],
+    "work_pct": 44.14,
+    "personal_pct": 35.92,
+    "coursework_pct": 19.95,
+    "share_of_global_usage_pct": 7.12
+  },
+  "chatgpt": {
+    "period": "April to June 2026",
+    "quarter": "2026-04-01",
+    "basis": "share of work-related consumer ChatGPT messages in India",
+    "activities_published": 164,
+    "top_activities": [
+      {
+        "name": "Edit written materials or documents",
+        "pct": 13.861
+      },
+      {
+        "name": "Create visual designs or displays",
+        "pct": 7.144
+      },
+      {
+        "name": "Program computer systems or production equipment",
+        "pct": 6.177
+      }
+    ]
+  },
+  "google": {
+    "period": "6 to 19 April 2026",
+    "basis": "Google's published share of AI queries linked to the occupation group, top groups only",
+    "top_occupation_groups": [
+      {
+        "name": "Business Operations Specialists",
+        "pct": 11.44
+      },
+      {
+        "name": "Computer Occupations",
+        "pct": 10.99
+      },
+      {
+        "name": "Art and Design Workers",
+        "pct": 10.15
+      }
+    ]
+  },
+  "activities_published_by_both": 120,
+  "rank_agreement": 0.5,
+  "datasets": {
+    "anthropic": {
+      "dataset": "Anthropic Economic Index, release 2026-06-26",
+      "license": "CC-BY"
+    },
+    "openai": {
+      "dataset": "OpenAI Signals v3.0",
+      "license": "CC-BY-4.0"
+    },
+    "google": {
+      "dataset": "Google AI & Economy ATLAS v1.0",
+      "license": "No dataset-specific reuse license verified; consult Google terms before redistribution"
+    },
+    "onet": {
+      "dataset": "O*NET 30.2 Database, IWA Reference",
+      "license": "CC BY 4.0"
+    }
+  }
+}

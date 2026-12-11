@@ -1,0 +1,20 @@
+{
+  "dataset": "Anthropic Economic Index, release 2026-06-26",
+  "source_page": "https://huggingface.co/datasets/Anthropic/EconomicIndex",
+  "methodology": "https://huggingface.co/datasets/Anthropic/EconomicIndex/blob/main/release_2026_06_26/data_documentation.md",
+  "license": "CC-BY",
+  "attribution": "Anthropic, Anthropic Economic Index report: Cadences (2026-06-26). India rows extracted without changing values.",
+  "metric": "pct: percentage of India's Claude usage in each O*NET work activity or SOC occupation, by calendar month. Overall rows: use-case split, share of global usage, per-capita index.",
+  "unit": "percent, except usage_per_capita_index",
+  "limitations": "Claude chat and Cowork on Free, Pro and Max plans; API usage is published only globally. Cells below Anthropic's privacy thresholds are not published: missing is not zero. Shares are of all usage, including personal and coursework use. Automated classification. Not worker adoption.",
+  "provider": "anthropic",
+  "country": "IND",
+  "rebuilt_at": "2026-12-10T04:46:34.011594+00:00",
+  "source_url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2026_06_26/data/aei_claude_ai_2026-06-26.csv",
+  "archive_member": null,
+  "source_sha256": "f974b358bce0e5a8417510c61da4342234cd0de9d9d0b62acf4c6dbcf8ec7b68",
+  "output_file": "india_usage.csv",
+  "output_sha256": "cb5143ff5cfcee0d9c08de37fa20d624163f93f605f62255a49b0c1096ea9da2",
+  "rows": 1291,
+  "input_mode": "local-file"
+}

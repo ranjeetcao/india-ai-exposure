@@ -1,0 +1,183 @@
+activity_id,work_activity,claude_pct,chatgpt_pct
+4.A.2.b.1.I07,Edit written materials or documents,3.7,13.861
+4.A.1.a.1.I04,Gather information from physical or electronic sources,9.13,1.76
+4.A.2.b.2.I18,Create visual designs or displays,2.71,7.144
+4.A.4.b.6.I04,Advise others on the design or use of technologies,6.38,1.308
+4.A.3.b.1.I01,Program computer systems or production equipment,4.49,6.177
+4.A.4.b.6.I07,Advise others on educational or vocational matters,3.03,5.783
+4.A.3.b.6.I12,Prepare informational or instructional materials,5.64,3.97
+4.A.2.b.2.I12,Develop marketing or promotional materials,2.62,5.196
+4.A.4.b.3.I02,Teach academic or vocational subjects,5.04,3.698
+4.A.4.b.6.I02,Advise others on products or services,4.61,0.129
+4.A.3.b.1.I04,Resolve computer problems,4.28,3.836
+4.A.2.b.2.I02,Design computer or information systems or applications,3.8,0.839
+4.A.3.b.6.I16,Write material for artistic or commercial purposes,3.58,2.735
+4.A.3.b.1.I06,Process digital or online data,3.3,0.739
+4.A.4.b.6.I10,Counsel others about personal matters,2.49,0.218
+4.A.4.a.1.I03,"Interpret language, cultural, or religious information for others",0.49,2.451
+4.A.1.a.1.I07,Obtain information about goods or services,0.02,2.427
+4.A.1.a.1.I20,Research technology designs or applications,0.06,2.275
+4.A.4.b.6.I01,Advise patients or clients on medical issues,1.98,0.065
+4.A.2.b.2.I22,"Develop news, entertainment, or artistic content",1.95,1.44
+4.A.4.b.6.I05,Advise others on business or operational matters,1.86,0.733
+4.A.2.a.4.I07,Analyze data to improve operations,1.85,0.075
+4.A.4.a.8.I03,Respond to customer problems or inquiries,1.77,0.237
+4.A.4.a.1.I01,Explain technical details of products or services,1.47,1.549
+4.A.3.b.6.I03,Present research or technical information,1.54,0.455
+Other IWA,Other activities (grouped by OpenAI for privacy),,1.538
+4.A.2.a.1.I07,"Evaluate the characteristics, usefulness, or performance of products or technologies",0.22,1.519
+4.A.1.a.1.I19,Research healthcare issues,0.01,1.517
+4.A.4.b.6.I11,Advise others on financial matters,1.47,0.322
+4.A.3.b.6.I13,"Prepare documentation for contracts, applications, or permits",0.09,1.382
+4.A.2.a.4.I04,Analyze scientific or applied data using mathematical principles,1.3,0.526
+4.A.4.a.1.I02,"Explain regulations, policies, or procedures",0.54,1.028
+4.A.4.a.3.I03,"Provide information to guests, clients, or customers",0.98,0.013
+4.A.1.b.3.I03,Calculate financial data,0.37,0.903
+4.A.2.b.1.I02,Diagnose system or equipment problems,0.87,0.22
+4.A.2.b.2.I03,Develop business or marketing plans,0.87,0.657
+4.A.4.c.1.I01,Perform administrative or clerical activities,0.81,0.592
+4.A.2.a.4.I02,Analyze market or industry conditions,0.8,0.335
+4.A.4.a.1.I04,Explain financial information,0.22,0.794
+4.A.4.b.6.I08,Advise others on legal or regulatory matters,0.56,0.772
+4.A.1.a.1.I09,"Research organizational behavior, processes, or performance",,0.741
+4.A.2.b.2.I15,"Develop educational programs, plans, or procedures",0.34,0.724
+4.A.3.b.1.I03,"Set up computer systems, networks, or other information systems",0.05,0.708
+4.A.3.b.6.I15,Prepare reports of operational or procedural activities,0.25,0.595
+4.A.3.b.6.I14,Prepare legal or regulatory documents,0.33,0.572
+4.A.2.a.2.I03,"Compile records, documentation, or other data",0.57,0.517
+4.A.2.b.2.I07,Develop technical specifications for products or operations,0.57,0.14
+4.A.1.a.1.I18,Research historical or social issues,0.05,0.567
+4.A.4.a.5.I08,Assist individuals with paperwork,0.01,0.532
+4.A.2.a.4.I05,"Evaluate designs, specifications, or other technical data",0.53,0.275
+4.A.2.a.4.I08,"Research laws, precedents, or other legal data",0.09,0.511
+4.A.4.b.6.I06,Advise others on healthcare or wellness issues,0.51,0.078
+4.A.4.a.2.I03,Communicate with others about operational plans or activities,0.04,0.47
+4.A.4.c.2.I01,Perform recruiting or hiring activities,,0.429
+4.A.1.b.1.I02,Identify business or organizational opportunities,0.05,0.414
+4.A.3.b.6.I09,"Document technical designs, procedures, or activities",0.35,0.401
+4.A.2.a.3.I01,Examine materials or documentation for accuracy or compliance,0.32,0.366
+4.A.1.a.1.I02,Read documents or materials to inform work processes,0.27,0.362
+4.A.2.a.4.I11,Analyze business or financial data,0.36,0.228
+4.A.4.b.3.I05,Train others to use equipment or products,0.34,0.137
+4.A.2.b.2.I23,Develop research plans or methodologies,0.13,0.336
+4.A.3.b.6.I01,"Prepare financial documents, reports, or budgets",0.11,0.336
+4.A.2.a.2.I01,Evaluate the quality or accuracy of data,0.33,0.148
+4.A.3.b.6.I06,Prepare health or medical documents,0.04,0.329
+4.A.1.a.1.I17,Obtain formal documentation or authorization,,0.322
+4.A.2.b.2.I25,Create artistic designs or performances,0.32,0.077
+4.A.1.a.1.I01,Study details of artistic productions,0.01,0.311
+4.A.2.a.1.I04,Evaluate personnel capabilities or performance,0.15,0.305
+4.A.3.b.6.I08,Maintain operational records,0.3,0.124
+4.A.2.b.1.I11,Alter audio or video recordings,0.02,0.297
+4.A.2.b.6.I02,Plan work activities,0.28,0.231
+4.A.4.a.1.I05,Explain medical information to patients or family members,0.27,0.01
+4.A.2.b.1.I01,Determine values or prices of goods or services,0.04,0.262
+4.A.2.a.1.I08,Evaluate scholarly work,0.06,0.259
+4.A.2.a.1.I03,"Assess student capabilities, needs, or performance",0.2,0.253
+4.A.2.b.2.I09,Develop financial or business plans,0.23,0.105
+4.A.2.b.2.I11,Design structures or facilities,0.06,0.229
+4.A.4.a.6.I03,"Promote products, services, or programs",0.06,0.218
+4.A.2.a.1.I02,"Evaluate programs, practices, or processes",0.07,0.21
+4.A.2.a.4.I06,Analyze health or medical data,0.21,0.075
+4.A.2.a.4.I12,Analyze performance of systems or equipment,0.2,0.043
+4.A.2.b.5.I02,Schedule operational activities,,0.196
+4.A.3.b.1.I05,Operate computer systems or computerized equipment,0.12,0.191
+4.A.4.a.4.I01,Develop professional relationships or networks,,0.189
+4.A.1.a.1.I13,Research agricultural processes or practices,,0.187
+4.A.1.a.1.I16,Research biological or ecological phenomena,0.01,0.186
+4.A.1.b.3.I02,Estimate project development or operational costs,0.06,0.175
+4.A.3.b.1.I02,Implement security measures for computer or information systems,0.03,0.175
+4.A.2.b.2.I01,Develop patient or client care or treatment plans,0.12,0.169
+4.A.3.b.6.I07,Prepare proposals or grant applications,0.11,0.165
+4.A.1.a.1.I12,Collect information about patients or clients,0.16,0.019
+4.A.4.a.2.I13,Confer with clients to determine needs or order specifications,0.16,0.035
+4.A.4.a.2.I09,Communicate with others about specifications or project details,0.05,0.155
+4.A.4.b.5.I01,Coach others,0.09,0.148
+4.A.2.b.4.I03,Develop operational or technical procedures or standards,0.07,0.146
+4.A.2.b.1.I08,Determine resource needs of projects or operations,0.02,0.145
+4.A.3.b.6.I10,Maintain sales or financial records,0.01,0.136
+4.A.4.a.6.I02,Sell products or services,,0.136
+4.A.2.a.1.I10,Evaluate project feasibility,0.04,0.124
+4.A.2.b.6.I01,Plan events or programs,0.05,0.121
+4.A.1.a.1.I14,Collect data about consumer needs or opinions,0.12,0.037
+4.A.1.a.1.I05,Consult legal materials or public records,0.05,0.114
+4.A.1.a.1.I15,"Investigate individuals' background, behavior, or activities",,0.111
+4.A.4.a.7.I02,Negotiate contracts or agreements,,0.111
+4.A.2.a.4.I03,Analyze business or financial risks,0.11,0.059
+4.A.2.b.4.I01,"Develop organizational policies, systems, or processes",0.11,0.084
+4.A.4.b.5.I02,Provide support or encouragement to others,0.11,0.079
+4.A.4.a.2.I04,Coordinate with others to resolve problems,,0.105
+4.A.2.b.2.I06,Design databases,0.08,0.104
+4.A.4.a.2.I08,Notify others of emergencies or problems,,0.104
+4.A.2.b.1.I04,Determine operational methods or procedures,0.1,
+4.A.2.b.3.I01,Maintain current knowledge in area of expertise,0.03,0.092
+4.A.2.b.1.I10,Select materials or equipment for operations or projects,,0.086
+4.A.2.b.2.I26,Develop scientific or mathematical theories or models,0.08,0.033
+4.A.2.b.2.I27,Develop organizational or program goals or objectives,0.08,0.055
+4.A.2.b.5.I03,Schedule appointments,0.03,0.08
+4.A.1.a.1.I03,Investigate criminal or legal matters,0.01,0.077
+4.A.1.a.1.I08,Research issues related to earth sciences,,0.075
+4.A.2.b.2.I21,"Develop models of systems, processes, or products",0.04,0.075
+4.A.2.b.2.I04,Develop recipes or menus,0.07,0.074
+4.A.1.a.1.I06,Gather data about operational or development activities,0.01,0.07
+4.A.1.a.2.I10,Monitor operation of computer or information technologies,0.03,0.066
+4.A.4.c.3.I05,Purchase goods or services,,0.065
+4.A.2.a.4.I09,Assess characteristics or impacts of regulations or policies,0.03,0.064
+4.A.4.a.7.I03,Resolve personnel or operational problems,,0.063
+4.A.1.b.3.I01,"Measure physical characteristics of materials, products, or equipment",0.03,0.061
+4.A.2.a.4.I10,Analyze biological or chemical substances or related data,0.01,0.06
+4.A.2.b.1.I09,Implement procedures or processes,0.06,
+4.A.4.a.5.I10,"Provide general assistance to others, such as customers, patrons, or motorists",0.06,0.001
+4.A.4.b.3.I04,Train others on operational or work procedures,0.06,0.045
+4.A.2.b.1.I06,Diagnose health conditions or disorders,,0.051
+4.A.1.b.2.I08,Test performance of computer or information systems,0.05,
+4.A.2.a.1.I06,Evaluate patient or client condition or treatment options,0.05,0.031
+4.A.1.a.2.I08,"Monitor external affairs, trends, or events",0.01,0.047
+4.A.3.a.1.I01,Prepare mixtures or solutions,,0.047
+4.A.4.c.1.I03,Execute financial transactions,,0.046
+4.A.4.a.5.I01,Assist others to access additional services or resources,0.04,0.018
+4.A.2.a.4.I01,Analyze environmental or geospatial data,0.01,0.037
+4.A.4.c.1.I04,Issue documentation,,0.037
+4.A.1.a.1.I23,Interview people to obtain information,0.03,0.036
+4.A.4.b.3.I01,Teach life skills,0.03,0.014
+4.A.4.b.3.I06,Train others on health or medical topics,0.03,
+4.A.1.a.1.I21,Investigate incidents or accidents,,0.028
+4.A.4.a.2.I06,Communicate with others about business strategies,,0.028
+4.A.2.b.5.I01,Prepare schedules for services or facilities,,0.027
+4.A.2.a.1.I01,"Assess living, work, or social needs or status of individuals or communities",0.02,0.024
+4.A.4.a.2.I11,"Coordinate activities with clients, agencies, or organizations",,0.023
+4.A.2.a.2.I02,Sort materials or products,0.02,
+4.A.2.a.3.I03,"Examine financial activities, operations, or systems",0.02,
+4.A.2.b.2.I24,Design electrical or electronic systems or equipment,0.02,
+4.A.1.a.1.I11,Gather information for news stories,,0.019
+4.A.4.a.2.I01,Communicate environmental or sustainability information,,0.017
+4.A.3.b.6.I05,Record images with photographic or audiovisual equipment,,0.016
+4.A.4.a.2.I02,"Assist scientists, scholars, or technical specialists with projects or research",,0.016
+4.A.4.a.5.I03,Administer basic health care or medical treatments,,0.016
+4.A.4.a.5.I04,Care for plants or animals,,0.015
+4.A.2.a.2.I05,Verify personal information,,0.014
+4.A.4.a.6.I01,Advocate for individual or community needs,,0.013
+4.A.4.a.2.I12,"Discuss legal matters with clients, disputants, or legal professionals or staff",,0.012
+4.A.1.b.2.I09,Examine people or animals to assess health conditions or physical characteristics,,0.011
+4.A.1.a.1.I22,Investigate organizational or operational problems,0.01,
+4.A.1.a.2.I02,Monitor operations to ensure adequate performance,0.01,
+4.A.1.a.2.I03,Monitor financial data or activities,0.01,
+4.A.2.a.1.I05,Evaluate production inputs or outputs,0.01,
+4.A.2.a.1.I09,"Evaluate condition of financial assets, property, or other resources",0.01,0.008
+4.A.2.a.2.I04,Reconcile financial data,0.01,
+4.A.2.b.2.I05,"Develop safety standards, policies, or procedures",0.01,
+4.A.2.b.2.I14,Design industrial systems or equipment,0.01,
+4.A.4.a.5.I05,Intervene in crisis situations or emergencies,0.01,
+4.A.4.b.4.I13,Assign work to others,0.01,
+4.A.4.c.1.I05,Process shipments or mail,0.01,
+4.A.3.a.1.I16,"Perform athletic activities for fitness, competition, or artistic purposes",,0.007
+4.A.2.b.2.I19,Develop contingency or emergency response plans,,0.006
+4.A.3.a.2.I46,Set up equipment,,0.006
+4.A.3.a.1.I03,"Clean tools, equipment, facilities, or work areas",,0.005
+4.A.3.a.2.I03,Prepare foods or beverages,,0.005
+4.A.3.a.1.I08,"Clean workpieces, finished products, or other objects",,0.003
+4.A.4.a.3.I02,Provide information or assistance to the public,,0.003
+4.A.4.a.8.I01,Present arts or entertainment performances,,0.001
+4.A.3.a.2.I21,Apply hygienic or cosmetic agents to skin or hair,,0.0
+4.A.4.a.7.I01,Mediate disputes,,0.0
+4.A.4.a.8.I02,Conduct amusement or gaming activities,,0.0

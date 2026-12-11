@@ -1,4 +1,5 @@
 """The committed results must agree with each other and with the README."""
+import hashlib
 import json
 import os
 import re
@@ -9,6 +10,7 @@ import pytest
 import build
 import chart
 import stamp
+import usage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT = os.path.join(ROOT, "output")
@@ -117,6 +119,59 @@ def test_each_chart_says_what_it_measures_and_what_it_does_not(tmp_path, monkeyp
     assert "Shop and market sales is the least certain row" in words and "likely overstated" in words
     assert "All workers in the survey" in words
     assert "not an Anthropic chart" in words
+
+
+def test_usage_tables_match_the_provider_extracts():
+    """Rebuilding from the committed extracts must give the committed tables, to the byte."""
+    activities, groups, summary = usage.build(OUTPUT)
+    for table, name in ((activities, "india_usage_by_work_activity.csv"), (groups, "india_usage_by_occupation_group.csv")):
+        with open(os.path.join(OUTPUT, name), newline="") as f:
+            assert f.read() == table.to_csv(index=False), name
+    with open(os.path.join(OUTPUT, "usage_summary.json")) as f:
+        assert json.load(f) == summary
+
+
+def test_readme_shows_the_current_usage_figures(readme):
+    with open(os.path.join(OUTPUT, "usage_summary.json")) as f:
+        assert block(readme, "USAGE") == usage.usage_block(json.load(f))
+
+
+@pytest.mark.parametrize("provider", sorted(os.listdir(os.path.join(OUTPUT, "providers"))))
+def test_each_provider_extract_matches_its_manifest(provider):
+    folder = os.path.join(OUTPUT, "providers", provider)
+    with open(os.path.join(folder, "manifest.json")) as f:
+        manifest = json.load(f)
+    with open(os.path.join(folder, manifest.get("output_file", "india_usage.csv")), "rb") as f:
+        extract = f.read()
+    assert hashlib.sha256(extract).hexdigest() == manifest["output_sha256"]
+    assert extract.count(b"\n") - 1 == manifest["rows"]
+    assert manifest["license"] and manifest["attribution"] and manifest["source_url"].startswith("https://")
+
+
+def test_usage_chart_says_what_it_shows_and_what_it_does_not(tmp_path, monkeypatch):
+    for name in ["india_usage_by_work_activity.csv", "india_usage_by_occupation_group.csv", "usage_summary.json"]:
+        with open(os.path.join(OUTPUT, name), "rb") as source, open(tmp_path / name, "wb") as copy:
+            copy.write(source.read())
+    figures = []
+    monkeypatch.setattr(chart.plt, "close", figures.append)   # keep the figure so its text can be read
+    path = chart.draw_usage(str(tmp_path))
+    figure = figures[0]
+    try:
+        words = " ".join(" ".join(text.get_text().split()) for text in figure.findobj(chart.matplotlib.text.Text))
+    finally:
+        monkeypatch.undo()
+        chart.plt.close(figure)
+    assert os.path.basename(path) == "india_ai_usage_chart.png" and os.path.getsize(path) > 50_000
+    assert os.path.exists(os.path.join(OUTPUT, "india_ai_usage_chart.png"))   # and the committed copy is there
+    for provider in ("Claude", "ChatGPT", "Google"):
+        assert provider in words
+    assert "share of each platform's own usage in India" in words               # what a percentage is
+    assert "None of them counts how many Indian workers use AI" in words
+    assert "not on a common scale" in words and "missing, not zero" in words
+    assert "Google's own measure, a different scale" in words
+    assert "not endorsed by any of them" in words
+    assert len(figure.axes) == 3
+    assert len(figure.axes[0].get_yticklabels()) == chart.USAGE_ACTIVITIES
 
 
 def test_radar_has_one_spoke_per_job_group():

@@ -1,9 +1,69 @@
-# India AI exposure: an exploratory transfer of US occupation scores
+# India AI exposure and usage: what the published data shows
 
-An India version of the "theoretical capability versus observed exposure" chart from Anthropic's
-[Labor market impacts of AI](https://www.anthropic.com/research/labor-market-impacts) research.
-It maps published US occupation-level scores onto Indian employment weights to construct
-exploratory exposure indicators by job group. It does not measure actual AI use in India.
+Two views of AI and work in India, built only from data the AI companies and statistical
+agencies publish:
+
+1. **Measured usage.** What Claude, ChatGPT and Google's AI are used for in India, from the usage
+   data each company publishes, side by side.
+2. **Exposure estimate.** An India version of the "theoretical capability versus observed
+   exposure" chart from Anthropic's
+   [Labor market impacts of AI](https://www.anthropic.com/research/labor-market-impacts)
+   research. It applies published US occupation-level scores to Indian employment by job group.
+
+Neither view counts how many Indian workers use AI. This is an independent analysis. It is not
+endorsed by Anthropic, OpenAI, Google or the ILO.
+
+## Measured usage: what Claude, ChatGPT and Google's AI are used for in India
+
+![Bar chart of India usage shares by work activity for Claude and ChatGPT, and by occupation group for Claude and Google](output/india_ai_usage_chart.png)
+
+<!-- USAGE:START -->
+**Measured usage in India** (Claude: May 2026. ChatGPT: April to June 2026. Google: 6 to 19 April 2026.)
+
+- **ChatGPT** (share of work-related consumer ChatGPT messages in India): the largest work activities are edit written materials or documents (13.9%), create visual designs or displays (7.1%) and program computer systems or production equipment (6.2%).
+- **Claude** (share of all Claude usage in India, including personal and coursework use): the largest work activities are gather information from physical or electronic sources (9.1%), advise others on the design or use of technologies (6.4%) and prepare informational or instructional materials (5.6%). By occupation group, the largest are Computer and Mathematical (26.2%), Educational Instruction and Library (14.9%) and Arts, Design, Entertainment, Sports, and Media (11.8%). About 44% of Claude's India usage is for work, 36% is personal and 20% is coursework.
+- **Google** (Gemini app and AI Mode) publishes only India's top 3 occupation groups, on its own measure: Business Operations Specialists (11.4%), Computer Occupations (11.0%) and Art and Design Workers (10.2%).
+
+Claude and ChatGPT both publish 120 of the same work activities for India. The rank correlation between the two lists is 0.50, where 1 would be the same order and 0 no relation.
+
+These are shares of each platform's own usage. They are not on a common scale, and none of them counts how many Indian workers use AI.
+<!-- USAGE:END -->
+
+### How to read the usage chart
+
+- **Each bar is a share of that platform's own usage in India.** Claude's shares are of all its
+  usage, including personal and coursework use. ChatGPT's are of work-related consumer messages
+  only. A Claude bar and a ChatGPT bar for the same activity are therefore not on the same scale.
+  Compare which activities lead on each platform, not the two percentages.
+- **Missing is not zero.** Each company leaves out activities and groups that fall below its
+  privacy thresholds. The chart says "not published" where that happens.
+- **Google publishes only its top three occupation groups for India.** It defines the figure as
+  the relative volume of AI queries linked to an occupation group, per capita. That is a different
+  measure from Claude's share of usage, so it is drawn on its own scale.
+- **Each company classifies its own usage with its own model.** Claude and ChatGPT both use the
+  O*NET list of work activities, and Claude and Google both use US occupation groups. Some of the
+  difference between platforms will be a difference between classifiers.
+- **Nothing is added up across providers.** There is no combined score.
+
+The tables behind the chart are
+[`output/india_usage_by_work_activity.csv`](output/india_usage_by_work_activity.csv) and
+[`output/india_usage_by_occupation_group.csv`](output/india_usage_by_occupation_group.csv). They
+are built from one extract per provider:
+
+| Provider | India extract | What it is |
+|---|---|---|
+| Anthropic Economic Index, release 2026-06-26 | [Usage by activity and occupation](output/providers/anthropic/india_usage.csv), [provenance](output/providers/anthropic/manifest.json) | Monthly percentage of India's Claude usage (chat and Cowork on Free, Pro and Max plans) by O*NET work activity and by occupation, plus India's split between work, personal and coursework use. |
+| OpenAI Signals v3.0 | [Work-activity usage](output/providers/openai/india_usage.csv), [provenance](output/providers/openai/manifest.json) | Quarterly shares of work-related consumer ChatGPT messages by O*NET intermediate work activity. Fractions, not percentages. Excludes enterprise and Codex. |
+| Google ATLAS v1.0 | [Top occupation usage](output/providers/google/india_usage.csv), [provenance](output/providers/google/manifest.json) | Country top-jobs export: only three India occupation rows are published in this asset. Percent units. Missing occupations are not zero; do not renormalize the rows to 100%. April 6–19, 2026 observations. |
+| O*NET 30.2 | [Activity names](output/providers/onet/iwa_reference.csv), [provenance](output/providers/onet/manifest.json) | Names of the work activities. Not usage data. |
+
+Each extract copies the provider's rows for India without changing any value. Each manifest
+records the source URL, the SHA-256 of the source file and of the extract, the units, the licence
+and the limitations.
+
+## Exposure estimate: US occupation scores applied to India's workforce
+
+The rest of this page, down to "Run it yourself", is about this estimate.
 
 ![India employment-weighted theoretical and Claude-derived exposure scores](output/india_ai_exposure_chart.png)
 
@@ -15,8 +75,7 @@ Selected one-at-a-time scenarios range from 25% to 39% (theoretical) and 4% to 6
 Sources last checked on 2026-12-09. Checksums of every source file are in [`output/status.json`](output/status.json).
 <!-- STATUS:END -->
 
-This is an independent estimate. It is not an Anthropic chart and is not endorsed by Anthropic,
-OpenAI or the ILO.
+This is an independent estimate. It is not an Anthropic chart.
 
 ## What the two bars mean
 
@@ -164,8 +223,9 @@ python3 -m venv .venv
 PYTHON=.venv/bin/python ./run.sh
 ```
 
-`run.sh` downloads the source files into `data/`, rebuilds the tables, redraws both charts and
-updates the numbers on this page. Nothing needs an account or an API key.
+`run.sh` downloads the source files into `data/`, rebuilds the exposure tables, redraws both
+exposure charts and updates the exposure numbers on this page. `./usage.sh` does the same for the
+measured-usage section. Nothing needs an account or an API key.
 
 To run the tests, which need no network access:
 
@@ -199,6 +259,35 @@ git commit -F data/refresh_summary.txt
 If a download fails or a sanity check in `src/build.py` does not hold, the run stops before
 anything on this page is updated.
 
+### Refreshing the usage data
+
+```bash
+PYTHON=.venv/bin/python ./usage.sh
+```
+
+`usage.sh` downloads each provider's file, keeps the India rows, rebuilds the two usage tables,
+redraws the usage chart and updates the usage figures at the top of this page. The Anthropic file
+is about 220 MB. One provider can be refreshed without touching the others:
+
+```bash
+.venv/bin/python src/refresh_provider.py openai
+```
+
+- **Offline rebuild.** Add `--source-file /absolute/path/to/download` to rebuild from a file
+  downloaded earlier (Anthropic CSV, OpenAI ZIP, Google CSV, O*NET text file). The manifest then
+  records when the extract was rebuilt, not when the file was downloaded.
+- **Checks.** Each refresh checks the source columns, that the India rows exist, that row keys
+  are unique and that shares are in range, before it replaces anything. A failed refresh leaves
+  the previous extract and every other provider untouched.
+- **Raw downloads** are kept in ignored `data/providers/<provider>/source.bin`.
+- **New releases.** The Anthropic and O*NET URLs name a specific release. To move to a newer one,
+  change the URL and the dataset name in `src/providers/`. OpenAI's URL has no version in it, so
+  the script warns when that file changes and the version named in `src/providers/openai.py`
+  needs checking.
+- **Adding a provider.** Add `src/providers/<name>.py` following the existing modules. The
+  settings a module can define are listed at the top of `src/refresh_provider.py`. A provider
+  only appears in the chart once `src/usage.py` and `src/chart.py` are taught how to read it.
+
 ## How this was built
 
 The first version of this repository, including the code, the occupation mapping and this page,
@@ -206,7 +295,10 @@ was written by Claude, Anthropic's AI model, in Claude Cowork, working to the re
 brief. It was then reviewed in Claude Code, which re-ran the pipeline on fresh downloads,
 reproduced the published numbers, and added the tests, the sensitivity table and the check script.
 A later pass in OpenAI Codex reworded this page and the charts to make clear that the figures are
-US occupation scores applied to India's workforce, not measured AI use in India.
+US occupation scores applied to India's workforce, not measured AI use in India. Codex also added
+the OpenAI and Google extracts. Putting the providers side by side in one chart was the
+repository owner's idea; the Anthropic extract, the usage tables and the usage chart were then
+built in Claude Code.
 
 The repository owner has verified parts of it by hand, not all of it.
 
@@ -217,8 +309,19 @@ The repository owner has verified parts of it by hand, not all of it.
 | Observed exposure, projected openings, SOC structure, BLS employment shares | [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex) on Hugging Face | CC-BY |
 | Theoretical exposure | [openai/GPTs-are-GPTs](https://github.com/openai/GPTs-are-GPTs), Eloundou, Manning, Mishkin and Rock (2023) | MIT |
 | India employment by occupation | [ILOSTAT](https://ilostat.ilo.org/), indicator `EMP_TEMP_SEX_OC2_NB_A` | ILO open data terms |
+| Claude usage in India | [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex), release 2026-06-26, report "Cadences" | CC-BY |
+| ChatGPT usage in India | [OpenAI Signals v3.0](https://openai.com/signals/data-download/), OpenAI Economic Research (2026) | CC BY 4.0 |
+| Google AI usage in India | [Google AI & Economy ATLAS v1.0](https://ai.google/economy/atlas/) (2026), [methodology](https://ai.google/economy/atlas/methodology/) | None stated; see below |
+| Work activity names | [O*NET 30.2 Database](https://www.onetcenter.org/database.html), U.S. Department of Labor, Employment and Training Administration | CC BY 4.0 |
 
-Source files are downloaded at run time and are not stored in this repository.
+Source files for the exposure estimate are downloaded at run time and are not stored in this
+repository. The usage extracts in `output/providers/` are stored here: they hold the providers'
+India rows, unchanged, with the attribution each licence asks for in the manifest beside them.
+
+Google does not state a reuse licence for the ATLAS data, and the Google file is the data behind
+a chart on its site, not an official download. Consult Google's terms before redistributing the
+Google-derived rows. All three usage sources are privacy-protected aggregates classified by
+automated models.
 
 ## Related work
 
@@ -228,47 +331,6 @@ Source files are downloaded at run time and are not stored in this repository.
 
 ## Licence
 
-Code in this repository is under the MIT licence. See [LICENSE](LICENSE).
-
-## Independent provider usage datasets
-
-These datasets describe platform usage in India. They remain separate from the
-employment-weighted exposure estimates above, and from each other: message shares,
-occupation usage shares and exposure scores have different denominators.
-
-| Provider | India output | Meaning and coverage |
-|---|---|---|
-| OpenAI Signals v3.0 | [Work-activity usage](output/providers/openai/india_usage.csv), [provenance](output/providers/openai/manifest.json) | Quarterly shares of work-related consumer ChatGPT messages by O*NET intermediate work activity. Fractions, not percentages. Excludes enterprise and Codex. |
-| Google ATLAS v1.0 | [Top occupation usage](output/providers/google/india_usage.csv), [provenance](output/providers/google/manifest.json) | Country top-jobs export: only three India occupation rows are published in this asset. Percent units. Missing occupations are not zero; do not renormalize the rows to 100%. April 6–19, 2026 observations. |
-
-Refresh each provider independently, without changing the other provider or the
-original exposure outputs:
-
-```bash
-.venv/bin/python src/refresh_provider.py openai
-.venv/bin/python src/refresh_provider.py google
-```
-
-Use `--source-file /absolute/path/to/download` for an offline rebuild from an official
-download (OpenAI ZIP, Google CSV). Each refresh validates source columns, India rows,
-unique category keys and share ranges before replacing outputs. Raw downloads are
-stored in ignored `data/providers/<provider>/source.bin`. Each provider's manifest
-records retrieval time, source URL, source and output SHA-256, units and limitations.
-`run.sh` continues to refresh the original exposure study only.
-
-To add a provider, add `src/providers/<name>.py` following the existing modules:
-source URL, optional ZIP member, country column, required columns, unique keys,
-value column and range, and metadata describing units, denominator, period,
-licence and limitations. The generic refresh command discovers the module by name;
-no changes to other provider modules are needed. A structurally different source
-requires extending the parser and adding a representative fixture test.
-
-Sources: [OpenAI Signals data and CC-BY-4.0 attribution](https://openai.com/signals/data-download/)
-and [Google ATLAS methodology](https://ai.google/economy/atlas/methodology/).
-OpenAI attribution: OpenAI Economic Research, *OpenAI Signals v3.0* (2026),
-India rows extracted without changing values. Google attribution: Google,
-*AI & Economy ATLAS v1.0* (2026), India rows extracted without changing values.
-A dataset-specific Google reuse licence has not been verified; the repository's
-MIT code licence does not grant rights to provider data. Consult the source terms
-before redistributing Google-derived outputs. Both sources use privacy-protected
-aggregates and automated classifications; neither measures national worker adoption.
+Code in this repository is under the MIT licence. See [LICENSE](LICENSE). The MIT licence does
+not cover the data in `output/providers/`, which stays under each provider's own terms, listed
+under [Sources](#sources).
