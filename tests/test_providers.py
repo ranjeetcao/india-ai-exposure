@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+from pathlib import Path
 import zipfile
 
 import pytest
@@ -109,3 +110,66 @@ def test_refresh_writes_into_the_repository_wherever_it_is_run_from():
 def test_unknown_provider_is_named_with_the_ones_that_exist(tmp_path):
     with pytest.raises(ValueError, match="Unknown provider 'nosuch'.*anthropic, google, onet, openai"):
         refresh("nosuch", root=tmp_path)
+
+
+@pytest.mark.parametrize('existing', [False, True])
+@pytest.mark.parametrize('failed_file', ['manifest.json', 'source.bin'])
+def test_publication_failure_restores_extract_and_manifest(tmp_path, monkeypatch, existing, failed_file):
+    source = tmp_path / 'download.txt'
+    source.write_bytes(b'Element ID\tIWA ID\tIWA Title\n4.A.1\t4.A.1.I01\tEdit things.\n')
+    out = tmp_path / 'output/providers/onet'
+    out.mkdir(parents=True)
+    extract, manifest = out / 'iwa_reference.csv', out / 'manifest.json'
+    raw = tmp_path / 'data/providers/onet/source.bin'
+    raw.parent.mkdir(parents=True)
+    if existing:
+        extract.write_bytes(b'old extract')
+        extract.chmod(0o640)
+        manifest.write_bytes(b'{"source_sha256": "old"}')
+        raw.write_bytes(b'old source')
+    other = tmp_path / 'output/providers/google/india_usage.csv'
+    other.parent.mkdir(parents=True)
+    other.write_bytes(b'untouched')
+    original_replace = Path.replace
+
+    def fail_publication(self, target):
+        if target == (manifest if failed_file == 'manifest.json' else raw):
+            raise OSError('publication failed')
+        return original_replace(self, target)
+
+    monkeypatch.setattr(Path, 'replace', fail_publication)
+    with pytest.raises(OSError, match='publication failed'):
+        refresh('onet', root=tmp_path, source_file=source)
+    if existing:
+        assert extract.read_bytes() == b'old extract'
+        assert extract.stat().st_mode & 0o777 == 0o640
+        assert manifest.read_bytes() == b'{"source_sha256": "old"}'
+        assert raw.read_bytes() == b'old source'
+    else:
+        assert not extract.exists() and not manifest.exists()
+        assert not raw.exists()
+    assert sorted(p.name for p in out.iterdir()) == (['iwa_reference.csv', 'manifest.json'] if existing else [])
+    assert other.read_bytes() == b'untouched'
+    assert sorted(p.name for p in raw.parent.iterdir()) == (['source.bin'] if existing else [])
+
+
+def test_failed_rollback_retains_backups_for_recovery(tmp_path, monkeypatch):
+    extract, manifest = tmp_path / 'extract.csv', tmp_path / 'manifest.json'
+    extract.write_bytes(b'old extract')
+    manifest.write_bytes(b'old manifest')
+    original_replace = Path.replace
+    calls = 0
+
+    def fail_after_first(self, target):
+        nonlocal calls
+        calls += 1
+        if calls > 1:
+            raise OSError('filesystem unavailable')
+        return original_replace(self, target)
+
+    monkeypatch.setattr(Path, 'replace', fail_after_first)
+    with pytest.raises(OSError, match='rollback was incomplete; recover:') as error:
+        refresh_provider.atomic_write({extract: b'new extract', manifest: b'new manifest'})
+    backups = [p for p in tmp_path.iterdir() if p not in (extract, manifest)]
+    assert any(p.read_bytes() == b'old extract' and str(p) in str(error.value) for p in backups)
+    assert manifest.read_bytes() == b'old manifest'
