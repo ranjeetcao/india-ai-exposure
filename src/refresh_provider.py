@@ -25,6 +25,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -83,8 +84,15 @@ def parse(body, provider):
 
 
 def atomic_write(files):
-    """Replace every path in {path: bytes}, or none of them if any cannot be written."""
+    """Stage writes and roll back replacements if publication raises.
+
+    Each rename is atomic, but the group is not crash-atomic. Keep backups until
+    all replacements succeed; retain them for manual recovery if rollback fails.
+    """
     staged = []
+    backups = {}
+    replaced = []
+    recovery = []
     try:
         for path, body in files.items():
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -92,11 +100,34 @@ def atomic_write(files):
                 staged.append((Path(f.name), path))
                 f.write(body)
             os.chmod(f.name, 0o644)   # temporary files are private by default; published files are not
+            backups[path] = None
+            if path.exists():
+                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as backup:
+                    backups[path] = Path(backup.name)
+                shutil.copy2(path, backups[path])
         for temporary, path in staged:
             temporary.replace(path)
+            replaced.append(path)
+    except BaseException:
+        for path in reversed(replaced):
+            backup = backups[path]
+            try:
+                if backup is None:
+                    path.unlink()
+                else:
+                    backup.replace(path)
+            except OSError:
+                recovery.append(f'{path} (backup: {backup})')
+        if recovery:
+            raise OSError('Write failed and rollback was incomplete; recover: ' + '; '.join(recovery))
+        raise
     finally:
         for temporary, _ in staged:
             temporary.unlink(missing_ok=True)
+        if not recovery:
+            for backup in backups.values():
+                if backup is not None:
+                    backup.unlink(missing_ok=True)
 
 
 def load(name):
@@ -137,8 +168,8 @@ def refresh(name, root=ROOT, source_file=None):
     if manifest.exists() and json.loads(manifest.read_text()).get('source_sha256') != metadata['source_sha256']:
         print(f'{name}: the source file has changed since the last refresh. Check that the dataset name, '
               f'version and period in src/providers/{name}.py still describe it.', file=sys.stderr)
-    atomic_write({out / output: csv, manifest: (json.dumps(metadata, indent=2) + '\n').encode()})
-    atomic_write({root / 'data' / 'providers' / name / 'source.bin': body})
+    atomic_write({out / output: csv, manifest: (json.dumps(metadata, indent=2) + '\n').encode(),
+                  root / 'data' / 'providers' / name / 'source.bin': body})
     print(f'{name}: {len(rows)} rows -> {out}')
 
 
