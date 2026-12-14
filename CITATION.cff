@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below, and cite the original data sources listed in docs/DATA.md."
+title: "India AI exposure: US occupation scores applied to India's workforce, with published AI usage data for India"
+type: dataset
+authors:
+  - name: "ranjeetcao"
+repository-code: "https://github.com/ranjeetcao/india-ai-exposure"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: MIT
+abstract: >-
+  Applies US occupation-level AI exposure scores (Eloundou et al. 2023; Anthropic's observed
+  exposure) to India's employment by ISCO-08 occupation group from ILOSTAT, and sets the India
+  usage data published by Anthropic, OpenAI and Google beside the result. An independent,
+  exploratory analysis written largely by AI models.
+keywords:
+  - India
+  - artificial intelligence
+  - labour market
+  - occupational exposure

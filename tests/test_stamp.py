@@ -27,10 +27,10 @@ def test_status_block_leads_with_the_ranges():
     block = stamp.status_block(HEADLINE, "2026-12-09")
     assert "2025 employment, 596 million workers" in block
     assert "scaled to the ILO's modelled employment total" in block and "add up to 477 million workers" in block
-    assert "**Theoretical exposure: 25% to 45%**" in block and "published here give 32%" in block
+    assert "**Theoretical exposure: 25% to 44.5%**" in block and "published here give 32%" in block
     assert "narrower measures give 21% and 8%" in block
     assert "**Claude-derived proxy: 3% to 6%**" in block and "5% on the published ones" in block
-    assert "**Outside farming** (349 million workers) the published choices give 36% and 8%" in block
+    assert "**Outside farming** (349 million workers) the published choices give 36% and 7.5%" in block
     assert "**32%**" not in block            # the single figure is not the headline
     assert "Indian AI adoption" in block
     assert "United States" not in block
@@ -38,10 +38,11 @@ def test_status_block_leads_with_the_ranges():
     assert "Sources last checked on 2026-12-09" in block
 
 
-def test_halves_round_up_in_the_text():
-    assert [stamp.whole(value) for value in (4.5, 4.4, 5.5, 32.3, 0.5)] == ["5", "4", "6", "32", "1"]
+def test_a_figure_on_a_half_is_not_rounded_a_second_time():
+    # 7.47 is published as 7.5; rounding that again would print 8
+    assert [stamp.rounded(value) for value in (4.5, 4.4, 4.6, 32.3, 0.5, 7.47)] == ["4.5", "4", "5", "32", "0.5", "7"]
     block = stamp.status_block(dict(HEADLINE, india_observed_pct=4.5), "2026-12-09")
-    assert "5% on the published ones" in block
+    assert "4.5% on the published ones" in block
 
 
 def test_sensitivity_block_is_a_markdown_table():
@@ -100,3 +101,18 @@ def test_main_updates_the_readme_status_file_and_summary(tmp_path):
     assert written["last_checked"] == "2026-12-16"
     assert written["sources"]["ilo_ind_oc2.csv"] == {"url": "u1", "sha256": "ccc"}
     assert (data / "refresh_summary.txt").read_text().startswith("Refresh 2026-12-16: ilo_ind_oc2.csv changed\n")
+
+
+def test_a_readme_without_its_markers_leaves_the_status_file_alone(tmp_path):
+    data, out = tmp_path / "data", tmp_path / "output"
+    data.mkdir(), out.mkdir()
+    (data / "manifest.json").write_text(json.dumps({"fetched_at": "2026-12-16", "files": {}}))
+    (out / "headline.json").write_text(json.dumps(HEADLINE))
+    (out / "sensitivity.csv").write_text("scenario,india_theoretical_pct,india_observed_pct\nPublished estimate,32.0,4.9\n")
+    (out / "status.json").write_text(json.dumps(status("2026-12-09")))
+    readme = tmp_path / "README.md"
+    readme.write_text("# Title, no markers\n")
+    with pytest.raises(ValueError, match="exactly one STATUS block"):
+        stamp.main(str(data), str(out), str(readme))
+    assert json.loads((out / "status.json").read_text())["last_checked"] == "2026-12-09"
+    assert readme.read_text() == "# Title, no markers\n"

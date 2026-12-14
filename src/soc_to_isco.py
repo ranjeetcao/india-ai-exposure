@@ -78,7 +78,7 @@ EXACT = {
 }
 
 # Corrections from an audit of every assignment against the ILO's "ISCO-08 Structure and
-# definitions" (December 2026). Each occupation is named in the ISCO-08 unit group shown, which
+# definitions" (December 2026). Each occupation is named in the ISCO-08 unit group shown, or matches its tasks, and that group
 # belongs to a different two-digit group from the one the rules above give. These win over
 # EXACT and PREFIX.
 CORRECTED = {

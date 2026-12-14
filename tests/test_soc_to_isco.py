@@ -1,7 +1,13 @@
 """The hand-built SOC to ISCO-08 mapping."""
+import csv
+from collections import Counter
+from pathlib import Path
+
 import pytest
 
 from soc_to_isco import CORRECTED, EXACT, PREFIX, soc_to_isco2
+
+AUDIT = Path(__file__).resolve().parents[1] / "docs" / "mapping_audit.csv"
 
 # ISCO-08 sub-major groups, without the armed forces (01 to 03).
 ISCO08_GROUPS = {
@@ -61,6 +67,17 @@ def test_audited_corrections_win_over_the_rules():
     assert soc_to_isco2("29-1292") == "32"  # dental hygienists: unit 3251, not health professionals
     assert soc_to_isco2("37-1012") == "61"  # landscaping supervisors: unit 6113, not cleaning supervisors
     assert EXACT["37-1012"] == "51" and CORRECTED["37-1012"] == "61"   # the correction is what answers
+
+
+def test_the_published_audit_list_matches_the_corrections():
+    with open(AUDIT, newline="") as f:
+        audit = list(csv.DictReader(f))
+    assert {row["soc6"]: row["isco2_alternative"] for row in audit if row["finding"] == "corrected"} == CORRECTED
+    left_alone = [row for row in audit if row["finding"] != "corrected"]
+    assert Counter(row["finding"] for row in left_alone) == {"doubtful": 24, "split": 9}
+    for row in left_alone:
+        assert soc_to_isco2(row["soc6"]) == row["isco2_before_audit"] != row["isco2_alternative"]
+    assert all(row["isco08_unit_group"] and row["reason"] for row in audit)
 
 
 def test_every_target_is_an_isco08_group():
