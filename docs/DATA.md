@@ -53,6 +53,20 @@ group. A US occupation used for several groups has several rows.
 **`status.json`**: when the sources were last downloaded, the headline figures, and the URL and
 SHA-256 of every source file.
 
+**`docs/mapping_audit.csv`**: the 73 occupation assignments an AI review flagged in December 2026.
+It is a record of that review, not an output of the build. See
+[METHODS.md](METHODS.md#the-occupation-mapping).
+
+| Column | Meaning |
+|---|---|
+| `soc6`, `title` | The US occupation. |
+| `isco2_before_audit` | The ISCO-08 group the mapping gave it before the audit. |
+| `isco2_alternative` | For a corrected row, the group it is in now. For the others, the other candidate group; they stay in `isco2_before_audit`. |
+| `finding` | `corrected`, `doubtful` or `split`. |
+| `isco08_unit_group` | The ISCO-08 four-digit unit group or groups the reason rests on. |
+| `reason` | The reviewer's reason, as written. "The file" means `src/soc_to_isco.py`. Some reasons were written before the farming groups were scored from named farm occupations. |
+| `definition_text_checked` | `yes` if the reviewer checked the reason against the text of the ISCO-08 definition. |
+
 ## Measured usage
 
 **`india_usage_by_work_activity.csv`**: one row per O\*NET intermediate work activity that
