@@ -1,4 +1,2 @@
-country_code,geo_name,soc_l2_code,soc_l2_name,soc_l1_name,job_share_pct
-IN,India,13-1000,Business Operations Specialists,Business and Financial Operations Occupations,11.44
-IN,India,15-1200,Computer Occupations,Computer and Mathematical Occupations,10.99
-IN,India,27-1000,Art and Design Workers,"Arts, Design, Entertainment, Sports, and Media Occupations",10.15
+geo_id,geo_level,geo_name,work_share_pct,intensity_quintile,top_language_1,top_language_1_pct,top_language_2,top_language_2_pct,top_language_3,top_language_3_pct,top_occupation_1,top_occupation_1_pct,top_occupation_2,top_occupation_2_pct,top_occupation_3,top_occupation_3_pct
+IN,country,India,10.74,2,English,70.27,Hindi,19.82,Bangla,2.3,Business Operations Specialists,11.44,Computer Occupations,10.99,Art and Design Workers,10.15

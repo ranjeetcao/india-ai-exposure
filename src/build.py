@@ -70,6 +70,7 @@ CASHIERS, RETAIL_SALESPERSONS = "41-2011", "41-2031"
 # occupation "farmers, ranchers and agricultural managers". Assumption: treat them as half
 # US farm managers and half US farmworkers (group 92). Subsistence farmers (63) get the same.
 FARM_MANAGER_SHARE = 0.5
+MILITARY = "55"   # SOC major group with no ISCO group in India's civilian employment data
 ALL_ADULTS = "AGE_YTHADULT_YGE15"   # ILOSTAT's code for everyone aged 15 and over
 
 # Each scenario changes one assumption and leaves the rest as published.
@@ -276,6 +277,10 @@ def check(india, emp, total_k, groups, job_groups=JOB_GROUPS, modelled_total_k=N
     """
     if us is not None and (~us.has_employment).mean() > MAX_WITHOUT_EMPLOYMENT:
         raise ValueError(f"{(~us.has_employment).sum()} of {len(us)} US occupations have no employment figure")
+    if us is not None:
+        unmapped = us[us.isco2.isna() & (us.major != MILITARY)].soc6.tolist()
+        if unmapped:
+            raise ValueError(f"US occupations with no ISCO group: {unmapped}")
     if not 350_000 < total_k < 700_000:
         raise ValueError(f"India total employment looks wrong: {total_k}")
     if modelled_total_k is not None:

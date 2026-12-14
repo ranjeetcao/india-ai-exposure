@@ -21,9 +21,9 @@ TEXT, SECONDARY, GRID = "#191919", "#666666", "#e6e6e6"
 OBSERVED, THEORY, WORKERS = "#257de0", "#a8c9f2", "#c9c9c9"
 THEORY_EDGE, OBSERVED_EDGE = "#6ea6ea", "#1b5fb0"   # outlines of the radar's two areas
 BAR_HEIGHT = 0.62
-THEORY_LABEL = "Theoretical exposure: tasks AI could speed up"
-OBSERVED_LABEL = "Claude-derived proxy: tasks seen in Claude use"
-TASKS_TITLE = "Share of tasks in the matching US occupations"   # what every percentage on both charts is
+THEORY_LABEL = "Theoretical exposure: share of tasks AI could speed up"
+OBSERVED_LABEL = "Claude-derived proxy: Anthropic's observed exposure score"
+TASKS_TITLE = "Scores of the matching US occupations"   # what every percentage on both charts is
 ALL_WORKERS = "All workers"
 
 # The usage chart gives each provider one colour wherever it appears. The three were checked
@@ -241,7 +241,7 @@ def usage_note(summary):
     return (
         "Shares of each platform's own usage in India, as each company publishes them. They have different bases and "
         "are not on a common scale: Claude is all usage (work, personal and coursework), ChatGPT is work-related "
-        "consumer messages, and Google publishes only its top occupation groups, on its own measure. "
+        "consumer messages, and Google publishes only its top occupation groups, which are narrower than Claude's. "
         f"{NOT_MEASURED}. An activity or group a company does not publish is missing, not zero. Each company "
         f"classifies its own usage with its own model. Sources: {names['anthropic']['dataset']}; "
         f"{names['openai']['dataset']}; {names['google']['dataset']}; activity names from the "
@@ -311,7 +311,7 @@ def draw_usage(out_dir):
     limit = 5 * np.ceil(google_groups.pct.max() / 5)
     bars(google_ax, np.arange(len(google_groups)), google_groups.pct, GOOGLE, BAR_HEIGHT, limit)
     finish(google_ax, google_groups.occupation_group, limit, 5, 24,
-           f"Google: its top {len(google_groups)} occupation groups\n(Google's own measure, a different scale)")
+           f"Google: its top {len(google_groups)} occupation groups\n(narrower groups, Google's own measure)")
 
     fig.text(0.03, 0.965, "India: what Claude, ChatGPT and Google's AI are used for",
              fontsize=17, fontweight="bold", color=TEXT, ha="left")

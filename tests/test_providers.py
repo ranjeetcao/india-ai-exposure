@@ -15,11 +15,16 @@ from refresh_provider import parse, refresh
 CLAUDE_COLUMNS = "date_start,date_end,geo_id,geo_level,category_name,hierarchy_level,metric_id,value,node_name,node_external_id\n"
 
 
-def signals(csv):
+def zipped(csv, provider):
+    """The provider's file inside a ZIP archive, as OpenAI and Google publish theirs."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, 'w') as archive:
-        archive.writestr(openai.MEMBER, csv)
+        archive.writestr(provider.MEMBER, csv)
     return buffer.getvalue()
+
+
+def signals(csv):
+    return zipped(csv, openai)
 
 
 def test_openai_retains_india_periods_and_original_units():
@@ -39,9 +44,14 @@ def test_invalid_sources_fail(csv):
         parse(signals(csv), openai)
 
 
-def test_google_preserves_top_jobs_without_renormalizing():
-    rows = parse(b'country_code,geo_name,soc_l2_code,soc_l2_name,soc_l1_name,job_share_pct\nIN,India,15-1200,Computers,Computing,10.99\n', google)
-    assert rows.job_share_pct.tolist() == ['10.99']
+GOOGLE_COLUMNS = (b"geo_id,geo_level,geo_name,work_share_pct,intensity_quintile,top_occupation_1,top_occupation_1_pct,top_occupation_2,top_occupation_2_pct,top_occupation_3,top_occupation_3_pct\n")
+
+
+def test_google_keeps_indias_row_and_not_indianas():
+    rows = parse(zipped(GOOGLE_COLUMNS + b"IN,country,India,10.74,2,Business,11.44,Computer,10.99,Art,10.15\n"
+                        b"US-IN,state,Indiana,7.9,3,Computer,15.63,Business,9.89,Office,6.49\n", google), google)
+    assert rows.geo_name.tolist() == ["India"]
+    assert rows.top_occupation_1_pct.tolist() == ["11.44"]   # values stay as published text
 
 
 def test_failed_refresh_preserves_output_and_other_providers(tmp_path):
@@ -72,11 +82,11 @@ def test_anthropic_keeps_only_the_india_rows_the_tables_use():
 
 
 def test_cells_that_spell_a_missing_value_are_kept_as_text():
-    rows = parse(b"country_code,geo_name,soc_l2_code,soc_l2_name,soc_l1_name,job_share_pct\n"
-                 b"IN,India,15-1200,NA,None,10.99\n", google)
-    assert (rows.soc_l2_name.iloc[0], rows.soc_l1_name.iloc[0]) == ("NA", "None")
-    with pytest.raises(ValueError, match="keys"):   # but an empty key is still refused
-        parse(b"country_code,geo_name,soc_l2_code,soc_l2_name,soc_l1_name,job_share_pct\nIN,India,,X,Y,1\n", google)
+    rows = parse(zipped(GOOGLE_COLUMNS + b"IN,country,India,10.74,2,NA,11.44,None,10.99,,\n", google), google)
+    assert (rows.top_occupation_1.iloc[0], rows.top_occupation_2.iloc[0], rows.top_occupation_3.iloc[0]) == (
+        "NA", "None", "")
+    with pytest.raises(ValueError, match="keys"):   # but a duplicated key is still refused
+        parse(zipped(GOOGLE_COLUMNS + b"IN,country,India,10.74,2,A,1,B,1,C,1\n" * 2, google), google)
 
 
 def test_onet_reference_is_read_whole_and_tab_separated():

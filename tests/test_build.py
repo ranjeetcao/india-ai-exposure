@@ -247,6 +247,12 @@ class TestCheck:
         with pytest.raises(ValueError, match="2 of 8 US occupations have no employment figure"):
             build.check(*inputs, job_groups=SMALL_JOB_GROUPS, us=us)   # 2 of 8 is over the 5% limit
 
+    def test_rejects_a_civilian_us_occupation_with_no_isco_group(self, us, inputs):
+        us = us.assign(has_employment=True)
+        build.check(*inputs, job_groups=SMALL_JOB_GROUPS, us=us)   # the military occupation is allowed to have none
+        with pytest.raises(ValueError, match=r"no ISCO group: \['41-2011'\]"):
+            build.check(*inputs, job_groups=SMALL_JOB_GROUPS, us=us.assign(isco2=us.isco2.where(us.soc6 != "41-2011")))
+
     def test_rejects_an_isco_group_missing_from_the_job_groups(self, inputs):
         with pytest.raises(ValueError, match=r"differ: \['52'\]"):
             build.check(*inputs, job_groups={"IT": ["25"], "Farm": ["61", "92"]})

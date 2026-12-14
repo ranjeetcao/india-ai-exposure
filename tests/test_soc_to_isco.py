@@ -38,6 +38,13 @@ def test_an_unknown_major_group_maps_to_nothing():
     assert soc_to_isco2("99-9999") is None
 
 
+@pytest.mark.parametrize("code", ["11-1011.00", "11-101", "111011", "", "chief executives"])
+def test_anything_but_a_six_digit_code_is_rejected(code):
+    # "11-1011.00" used to slip past the exact-code table and come back as group 12, not 11.
+    with pytest.raises(ValueError, match="not a six-digit SOC code"):
+        soc_to_isco2(code)
+
+
 def test_exact_codes_win_over_prefixes():
     assert soc_to_isco2("41-3091") == "33"  # sales representatives of services, by exact code
     assert soc_to_isco2("41-2031") == "52"  # retail salespersons, by the "41-" prefix
