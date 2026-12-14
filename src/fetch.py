@@ -1,6 +1,8 @@
-"""Download the public source files into a data folder and record their checksums.
+"""Download the public source files into a folder and record their checksums.
 
-Usage: python -I src/fetch.py <data_dir>
+Every file is downloaded before any is written, so a failed download leaves the folder as it was.
+
+Usage: python -I src/fetch.py <sources_dir>
 """
 import hashlib, json, os, sys, urllib.request
 from datetime import datetime, timezone
@@ -38,17 +40,19 @@ def download(name, url):
 
 
 def main(data_dir):
-    os.makedirs(data_dir, exist_ok=True)
-    manifest = {}
+    bodies = {}
     for name, url in SOURCES.items():
         try:
-            body = download(name, url)
-        except ValueError as e:
-            sys.exit(str(e))
+            bodies[name] = download(name, url)
+        except (ValueError, OSError) as e:   # OSError covers network failures
+            sys.exit(f"{name}: {e}. Nothing was written.")
+        print(f"fetched {name}: {len(bodies[name]):,} bytes")
+    os.makedirs(data_dir, exist_ok=True)
+    manifest = {}
+    for name, body in bodies.items():
         with open(os.path.join(data_dir, name), "wb") as f:
             f.write(body)
-        manifest[name] = {"url": url, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
-        print(f"fetched {name}: {len(body):,} bytes")
+        manifest[name] = {"url": SOURCES[name], "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
     manifest_out = {"fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "files": manifest}
     with open(os.path.join(data_dir, "manifest.json"), "w") as f:
         json.dump(manifest_out, f, indent=2)

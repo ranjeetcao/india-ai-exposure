@@ -1,0 +1,40 @@
+{
+  "fetched_at": "2026-12-10",
+  "files": {
+    "job_exposure.csv": {
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/labor_market_impacts/job_exposure.csv",
+      "bytes": 37176,
+      "sha256": "4f0a3adf5feeb2ec5f5d02ab18cc5e851a2a4b8470bde84c0c9335017be12d68"
+    },
+    "SOC_Structure.csv": {
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/SOC_Structure.csv",
+      "bytes": 77176,
+      "sha256": "05eb5e689fb471b7a66962b57bba6666dee2c3e6a6854f0f84faf423af68dd17"
+    },
+    "bls_employment_may_2023.csv": {
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/bls_employment_may_2023.csv",
+      "bytes": 1132,
+      "sha256": "4bbfd186cf0b87f6f57f7af86a9258ac457374440f32500b0a3515e64e35d51e"
+    },
+    "occ_level.csv": {
+      "url": "https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occ_level.csv",
+      "bytes": 126022,
+      "sha256": "40c74f53de40aec91c0017d80690cbba915f83a8bb414bcf2f884692f1749acb"
+    },
+    "occupation_2023_final.xlsx": {
+      "url": "https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occupation_2023_final.xlsx",
+      "bytes": 502707,
+      "sha256": "bdd15e84f2ac5672fc09affe2a268cf7198b8a1b1890f1947724ffabb0b821d1"
+    },
+    "ilo_ind_oc2.csv": {
+      "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OC2_NB_A&ref_area=IND&format=.csv",
+      "bytes": 70125,
+      "sha256": "7b1a657f45dff7f147b849c3435b0623d9970c82c64d353a63a5b59974d5778e"
+    },
+    "ilo_ind_modelled_employment.csv": {
+      "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_AGE_NB_A&ref_area=IND&format=.csv",
+      "bytes": 25591,
+      "sha256": "1c76bc090b835bf6dca47e96c085b0b0718ddb17b83cca305eb084fc0cd09510"
+    }
+  }
+}

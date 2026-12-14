@@ -37,6 +37,22 @@ def test_fetch_writes_the_files_and_a_manifest(monkeypatch, tmp_path):
         "url": "https://example.org/a.csv", "bytes": len(DATA), "sha256": hashlib.sha256(DATA).hexdigest()}
 
 
+def test_a_failed_download_writes_nothing(monkeypatch, tmp_path):
+    """The second of two sources fails: the first must not be left beside an old manifest."""
+    def download(name, url):
+        if name == "b.csv":
+            raise OSError("connection reset")
+        return DATA
+
+    monkeypatch.setattr(fetch, "SOURCES", {"a.csv": "https://example.org/a.csv", "b.csv": "https://example.org/b.csv"})
+    monkeypatch.setattr(fetch, "download", download)
+    (tmp_path / "a.csv").write_bytes(b"previous")
+    with pytest.raises(SystemExit, match="b.csv: connection reset. Nothing was written."):
+        fetch.main(str(tmp_path))
+    assert (tmp_path / "a.csv").read_bytes() == b"previous"
+    assert not (tmp_path / "manifest.json").exists()
+
+
 @pytest.fixture
 def output_dir(monkeypatch, tmp_path):
     """A status.json that records DATA for a.csv and b.csv."""

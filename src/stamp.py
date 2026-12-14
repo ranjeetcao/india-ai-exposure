@@ -53,7 +53,7 @@ def status_block(headline, fetched_at):
         "See [Sensitivity](#sensitivity).\n\n"
         f"Worker counts are the labour force survey's occupation shares, scaled to the ILO's modelled employment "
         f"total. The survey's own weights add up to {headline['survey_workers_millions']:.0f} million workers, "
-        "which is too few for India's population. See [Method](#method).\n\n"
+        "which is too few for India's population. See [docs/METHODS.md](docs/METHODS.md#indias-worker-counts).\n\n"
         f"Sources last checked on {fetched_at}. Checksums of every source file are in "
         "[`output/status.json`](output/status.json)."
     )
@@ -106,13 +106,14 @@ def main(data_dir, out_dir, readme_path):
     status = {"last_checked": manifest["fetched_at"], "headline": headline,
               "sources": {name: {"url": source["url"], "sha256": source["sha256"]}
                           for name, source in manifest["files"].items()}}
-    with open(status_path, "w") as f:
-        json.dump(status, f, indent=2)
 
+    # Work out the new README before writing anything, so a README without its markers changes nothing.
     with open(readme_path) as f:
         text = f.read()
     text = replace_block(text, "STATUS", status_block(headline, manifest["fetched_at"]))
     text = replace_block(text, "SENSITIVITY", sensitivity_block(scenarios))
+    with open(status_path, "w") as f:
+        json.dump(status, f, indent=2)
     with open(readme_path, "w") as f:
         f.write(text)
 

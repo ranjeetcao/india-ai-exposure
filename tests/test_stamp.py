@@ -100,3 +100,18 @@ def test_main_updates_the_readme_status_file_and_summary(tmp_path):
     assert written["last_checked"] == "2026-12-16"
     assert written["sources"]["ilo_ind_oc2.csv"] == {"url": "u1", "sha256": "ccc"}
     assert (data / "refresh_summary.txt").read_text().startswith("Refresh 2026-12-16: ilo_ind_oc2.csv changed\n")
+
+
+def test_a_readme_without_its_markers_leaves_the_status_file_alone(tmp_path):
+    data, out = tmp_path / "data", tmp_path / "output"
+    data.mkdir(), out.mkdir()
+    (data / "manifest.json").write_text(json.dumps({"fetched_at": "2026-12-16", "files": {}}))
+    (out / "headline.json").write_text(json.dumps(HEADLINE))
+    (out / "sensitivity.csv").write_text("scenario,india_theoretical_pct,india_observed_pct\nPublished estimate,32.0,4.9\n")
+    (out / "status.json").write_text(json.dumps(status("2026-12-09")))
+    readme = tmp_path / "README.md"
+    readme.write_text("# Title, no markers\n")
+    with pytest.raises(ValueError, match="exactly one STATUS block"):
+        stamp.main(str(data), str(out), str(readme))
+    assert json.loads((out / "status.json").read_text())["last_checked"] == "2026-12-09"
+    assert readme.read_text() == "# Title, no markers\n"
