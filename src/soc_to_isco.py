@@ -77,6 +77,53 @@ EXACT = {
  "53-7071":"81","53-7072":"81","53-7073":"81","53-7081":"96","53-7121":"81",
 }
 
+# Corrections from an audit of every assignment against the ILO's "ISCO-08 Structure and
+# definitions" (December 2026). Each occupation is named in the ISCO-08 unit group shown, which
+# belongs to a different two-digit group from the one the rules above give. These win over
+# EXACT and PREFIX.
+CORRECTED = {
+ "13-1074": "33",   # Farm Labor Contractors: 3333 Employment Agents and Contractors
+ "19-3051": "21",   # Urban and Regional Planners: 2164 Town and Traffic Planners
+ "21-1012": "23",   # Educational, Guidance, and Career Counselors and Advisors: 2359 Teaching Professionals n.e.c. (careers advisers: 2423)
+ "21-1092": "26",   # Probation Officers and Correctional Treatment Specialists: 2635 Social Work and Counselling Professionals
+ "21-1094": "32",   # Community Health Workers: 3253 Community Health Workers
+ "25-4013": "34",   # Museum Technicians and Conservators: 3433 Gallery, Museum and Library Technicians
+ "25-4031": "34",   # Library Technicians: 3433 Gallery, Museum and Library Technicians
+ "27-1014": "21",   # Special Effects Artists and Animators: 2166 Graphic and Multimedia Designers
+ "27-1023": "75",   # Floral Designers: 7549 Craft and Related Workers n.e.c.
+ "27-1027": "34",   # Set and Exhibit Designers: 3432 Interior Designers and Decorators
+ "27-3092": "33",   # Court Reporters and Simultaneous Captioners: 3343 Administrative and Executive Secretaries
+ "27-4032": "26",   # Film and Video Editors: 2654 Film, Stage and Related Directors and Producers
+ "29-1124": "32",   # Radiation Therapists: 3211 Medical Imaging and Therapeutic Equipment Technicians
+ "29-1292": "32",   # Dental Hygienists: 3251 Dental Assistants and Therapists
+ "31-9093": "53",   # Medical Equipment Preparers: 5329 Personal Care Workers in Health Services n.e.c.
+ "31-9095": "53",   # Pharmacy Aides: 5329 Personal Care Workers in Health Services n.e.c.
+ "31-9097": "53",   # Phlebotomists: 5329 Personal Care Workers in Health Services n.e.c.
+ "33-2021": "31",   # Fire Inspectors and Investigators: 3112 Civil Engineering Technicians (investigators: 3119)
+ "33-2022": "31",   # Forest Fire Inspectors and Prevention Specialists: 3112 Civil Engineering Technicians
+ "33-3021": "33",   # Detectives and Criminal Investigators: 3355 Police Inspectors and Detectives
+ "33-9021": "34",   # Private Detectives and Investigators: 3411 Legal and Related Associate Professionals
+ "35-2011": "94",   # Cooks, Fast Food: 9411 Fast Food Preparers
+ "35-2015": "94",   # Cooks, Short Order: 9411 Fast Food Preparers
+ "37-1012": "61",   # First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers: 6113 Gardeners, Horticultural and Nursery Growers
+ "37-3012": "75",   # Pesticide Handlers, Sprayers, and Applicators, Vegetation: 7544 Fumigators and Other Pest and Weed Controllers
+ "43-5051": "42",   # Postal Service Clerks: 4211 Bank Tellers and Related Clerks
+ "43-9031": "73",   # Desktop Publishers: 7321 Pre-press Technicians
+ "43-9111": "33",   # Statistical Assistants: 3314 Statistical, Mathematical and Related Associate Professionals
+ "45-4022": "83",   # Logging Equipment Operators: 8341 Mobile Farm and Forestry Plant Operators
+ "47-1011": "31",   # First-Line Supervisors of Construction Trades and Extraction Workers: 3123 Construction Supervisors / 3121 Mining Supervisors
+ "47-2011": "72",   # Boilermakers: 7213 Sheet Metal Workers
+ "49-3022": "71",   # Automotive Glass Installers and Repairers: 7125 Glaziers
+ "51-2041": "72",   # Structural Metal Fabricators and Fitters: 7214 Structural Metal Preparers and Erectors
+ "51-4021": "81",   # Extruding and Drawing Machine Setters, Operators, and Tenders, Metal and Plastic: 8121 Metal Processing Plant Operators / 8142 Plastic Products Machine Operators
+ "51-4023": "81",   # Rolling Machine Setters, Operators, and Tenders, Metal and Plastic: 8121 Metal Processing Plant Operators
+ "51-4191": "81",   # Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic: 8121 Metal Processing Plant Operators
+ "51-8021": "81",   # Stationary Engineers and Boiler Operators: 8182 Steam Engine and Boiler Operators
+ "51-9083": "75",   # Ophthalmic Laboratory Technicians: 7549 Craft and Related Workers n.e.c.
+ "51-9161": "72",   # Computer Numerically Controlled Tool Operators: 7223 Metal Working Machine Tool Setters and Operators
+ "53-1044": "51",   # First-Line Supervisors of Passenger Attendants: 5111 Travel Attendants / 5112 Transport Conductors (supervisors go with the workers supervised)
+}
+
 PREFIX = [  # checked longest-first
  ("11-2","12"),("11-3","12"),("11-9","13"),("11-","12"),
  ("13-1","24"),("13-2","24"),
@@ -114,6 +161,8 @@ def soc_to_isco2(soc6: str):
         raise ValueError(f"not a six-digit SOC code: {soc6!r}")
     if soc6.startswith("55-"):
         return None
+    if soc6 in CORRECTED:
+        return CORRECTED[soc6]
     if soc6 in EXACT:
         return EXACT[soc6]
     for p, g in PREFIX:

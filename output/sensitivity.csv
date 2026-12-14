@@ -1,11 +1,13 @@
 scenario,india_theoretical_pct,india_observed_pct
-Published estimate,32.3,4.5
-Farmers scored as US farm managers only,39.6,4.4
-Farmers scored as US farmworkers only,25.1,4.6
-Shop and market sales scored as US cashiers only,31.9,3.9
-Shop and market sales scored as US retail salespersons only,33.2,6.1
-Theoretical exposure from human ratings only,28.2,4.5
-Theoretical exposure from GPT-4 ratings only,36.5,4.5
-Theoretical exposure with tasks that need extra tools counted as half,20.2,4.5
-Theoretical exposure from a language model with no extra tools,8.0,4.5
-US occupations weighted equally inside each job group,29.1,3.6
+Published estimate,34.0,4.7
+Farmers scored as US farm managers only,40.3,4.5
+Farmers scored as US farmworkers only,27.8,5.0
+Subsistence farmers scored as US farmworkers only,33.4,4.8
+"Farm labourers scored from every US occupation mapped to their group, mostly landscaping workers",33.5,4.7
+Shop and market sales scored as US cashiers only,33.6,4.1
+Shop and market sales scored as US retail salespersons only,34.9,6.3
+Theoretical exposure from human ratings only,29.5,4.7
+Theoretical exposure from GPT-4 ratings only,38.5,4.7
+Theoretical exposure with tasks that need extra tools counted as half,21.2,4.7
+Theoretical exposure from a language model with no extra tools,8.3,4.7
+US occupations weighted equally inside each job group,33.2,3.8

@@ -59,6 +59,86 @@ def test_isco_detail_matches_the_job_groups(headline):
         headline["india_observed_pct"], abs=0.1)
 
 
+def test_job_groups_are_the_roll_up_of_the_isco_detail():
+    """The charts are drawn from the job-group table, so it must agree with the detail it summarises."""
+    isco = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_isco2.csv"), dtype={"isco2": str})
+    groups = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_job_group.csv")).set_index("job_group")
+    for name, codes in build.JOB_GROUPS.items():
+        part = isco[isco.isco2.isin(codes)]
+        workers = part.workers_thousands
+        assert groups.workers_millions[name] == pytest.approx(workers.sum() / 1000, abs=0.06), name
+        for column in ["theoretical_capability_pct", "observed_exposure_pct"]:
+            assert groups[column][name] == pytest.approx((part[column] * workers).sum() / workers.sum(), abs=0.06), name
+
+
+def test_us_occupation_contributions_add_up_to_the_headline(headline):
+    table = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_us_occupation.csv"), dtype={"isco2": str})
+    assert table.theory_points.sum() == pytest.approx(headline["india_theoretical_pct"], abs=0.1)
+    assert table.observed_points.sum() == pytest.approx(headline["india_observed_pct"], abs=0.1)
+    assert table.groupby("isco2").weight_in_group_pct.sum().round(1).eq(100).all()
+    assert sorted(set(table.isco2)) == sorted(code for codes in build.JOB_GROUPS.values() for code in codes)
+
+
+def test_outside_farming_figures_match_the_isco_detail(headline):
+    isco = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_isco2.csv"), dtype={"isco2": str})
+    rest = isco[~isco.isco2.isin(build.JOB_GROUPS[build.FARMING])]
+    workers = rest.workers_thousands
+    assert workers.sum() / 1000 == pytest.approx(headline["outside_farming_workers_millions"], abs=0.1)
+    assert (rest.theoretical_capability_pct * workers).sum() / workers.sum() == pytest.approx(
+        headline["outside_farming_theoretical_pct"], abs=0.1)
+    low, high = headline["india_theoretical_range_pct"]
+    assert low < headline["india_theoretical_pct"] < high
+    low, high = headline["india_observed_range_pct"]
+    assert low < headline["india_observed_pct"] < high
+
+
+def test_readme_prose_quotes_the_current_figures(headline, readme):
+    """Numbers written by hand in the README, checked against the tables they come from."""
+    words = " ".join(readme.split())
+    groups = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_job_group.csv")).set_index("job_group")
+    table = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_us_occupation.csv"), dtype={"isco2": str})
+    usage_groups = pd.read_csv(os.path.join(OUTPUT, "india_usage_by_occupation_group.csv"), dtype={"soc_code": str})
+
+    most_exposed = groups.loc[["Clerks and back-office staff", "Business, finance and admin professionals",
+                               "IT professionals and technicians"]]
+    assert f"about {most_exposed.workers_millions.sum():.0f} million people, " \
+           f"{most_exposed.share_of_workers_pct.sum():.0f}% of the workforce" in words
+    farming = groups.loc[build.FARMING]
+    farm_points = farming.share_of_workers_pct * farming.theoretical_capability_pct / 100
+    assert f"About {farming.share_of_workers_pct:.0f}% of workers are farmers and farm labourers" in words
+    assert f"Their theoretical score of {farming.theoretical_capability_pct:.0f}% supplies {farm_points:.0f} of the " \
+           f"{headline['india_theoretical_pct']:.0f} points" in words
+    assert f"Outside farming the figures are {stamp.whole(headline['outside_farming_theoretical_pct'])}% and " \
+           f"{stamp.whole(headline['outside_farming_observed_pct'])}%" in words
+
+    by_occupation = table.groupby("soc6").theory_points.sum().sort_values(ascending=False)
+    assert f"Ten US occupations supply {100 * by_occupation.head(10).sum() / by_occupation.sum():.0f}% of the " \
+           "theoretical figure" in words
+    sales = groups.loc["Shop and market sales"]
+    sales_share = sales.workers_millions * sales.observed_exposure_pct / (
+        groups.workers_millions * groups.observed_exposure_pct).sum()
+    assert f"about {sales.observed_exposure_pct:.0f}% on the Claude-derived proxy across about " \
+           f"{sales.workers_millions:.0f} million workers" in words
+    assert 0.29 < sales_share < 0.33 and "nearly a third of the overall proxy figure" in words
+
+    # The cross-check: each US major group's share of the proxy against its share of India's Claude usage.
+    proxy = table.groupby(table.soc6.str[:2]).observed_points.sum()
+    proxy = 100 * proxy / proxy.sum()
+    claude = usage_groups[usage_groups.provider == "anthropic"]
+    used = claude.set_index(claude.soc_code.str[:2]).pct
+    assert f"US sales occupations supply {proxy['41']:.0f}% of the proxy figure, but sales is {used['41']:.0f}% of " \
+           "India's Claude usage" in words
+    assert f"Computer and mathematical occupations supply {proxy['15']:.0f}% of the proxy and {used['15']:.0f}% of " \
+           "the usage" in words
+    assert f"Farm occupations supply {proxy['45']:.0f}% of the proxy and {used['45']}% of the usage" in words
+
+    thin = table.groupby("isco2").agg(occupations=("soc6", "size"), largest=("weight_in_group_pct", "max"))
+    thin = thin[(thin.occupations <= 3) | (thin.largest > 60)]
+    isco = pd.read_csv(os.path.join(OUTPUT, "india_ai_exposure_by_isco2.csv"), dtype={"isco2": str}).set_index("isco2")
+    thin_share = 100 * isco.workers_thousands[thin.index].sum() / isco.workers_thousands.sum()
+    assert len(thin) == 9 and f"In nine ISCO groups, holding {thin_share:.0f}% of Indian workers" in words
+
+
 def test_sensitivity_starts_from_the_headline(headline, sensitivity):
     assert list(sensitivity.scenario) == [name for name, _ in build.SCENARIOS]
     assert sensitivity.india_theoretical_pct[0] == headline["india_theoretical_pct"]
@@ -76,7 +156,7 @@ def test_readme_shows_the_current_numbers(headline, sensitivity, readme):
     with open(os.path.join(OUTPUT, "status.json")) as f:
         last_checked = json.load(f)["last_checked"]
     scenarios = sensitivity.astype(str).to_dict("records")
-    assert block(readme, "STATUS") == stamp.status_block(headline, last_checked, scenarios)
+    assert block(readme, "STATUS") == stamp.status_block(headline, last_checked)
     assert block(readme, "SENSITIVITY") == stamp.sensitivity_block(scenarios)
 
 

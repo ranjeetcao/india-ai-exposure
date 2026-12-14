@@ -25,7 +25,9 @@ def scores(frame, key, value):
 
 
 def test_us_occupations_are_merged_on_six_digit_codes(us):
-    assert sorted(us.soc6) == ["11-9013", "15-1251", "15-1252", "15-1299", "41-2011", "41-2031", "45-2092", "55-1011"]
+    assert sorted(us.soc6) == ["11-9013", "15-1251", "15-1252", "15-1299", "37-3011", "41-2011", "41-2031", "45-2092",
+                               "45-2093", "55-1011"]
+    assert us.set_index("soc6").title["15-1299"] == "Computer Systems Engineers"   # no Anthropic title, so Eloundou's
     programmers = us.set_index("soc6").loc["15-1299"]
     assert programmers.human_rating_gamma == pytest.approx(0.6)  # mean of its two O*NET variants
     assert math.isnan(programmers.observed)                       # no observed score published
@@ -34,8 +36,8 @@ def test_us_occupations_are_merged_on_six_digit_codes(us):
 
 def test_us_employment_reads_occupation_rows_only(data_dir):
     employment = build.load_us_employment(data_dir)
-    assert employment.to_dict() == {"11-9013": 100, "45-2092": 300, "41-2011": 600, "41-2031": 400,
-                                    "15-1251": 200, "15-1299": 200}
+    assert employment.to_dict() == {"11-9013": 100, "45-2092": 300, "45-2093": 100, "37-3011": 1200, "41-2011": 600,
+                                    "41-2031": 400, "15-1251": 200, "15-1299": 200}
 
 
 def test_us_employment_rejects_a_duplicated_occupation(data_dir, tmp_path):
@@ -57,8 +59,8 @@ def test_missing_employment_takes_the_group_median_then_the_overall_median(us):
     assert employment["15-1252"] == 200   # median of the other two occupations in ISCO group 25
     assert employment["55-1011"] == 250   # no ISCO group, so the median of all known figures
     assert scores(us, "soc6", "has_employment") == {
-        "11-9013": True, "15-1251": True, "15-1252": False, "15-1299": True, "41-2011": True, "41-2031": True,
-        "45-2092": True, "55-1011": False}
+        "11-9013": True, "15-1251": True, "15-1252": False, "15-1299": True, "37-3011": True, "41-2011": True,
+        "41-2031": True, "45-2092": True, "45-2093": True, "55-1011": False}
 
 
 def test_a_combined_bls_row_is_split_among_its_scored_occupations(data_dir, tmp_path, monkeypatch):
@@ -83,10 +85,11 @@ def test_military_occupations_have_no_isco_group(us):
 
 def test_group_scores_are_weighted_by_employment(us):
     isco = build.score_groups(build.with_theory(us), "isco2")
-    assert scores(isco, "isco2", "theory") == pytest.approx({"25": 0.8, "52": 0.44, "61": 0.5, "92": 0.2})
+    # Group 92 as mapped: farmworkers (400 workers at 0.2) diluted by landscaping workers (1,200 at 0).
+    assert scores(isco, "isco2", "theory") == pytest.approx({"25": 0.8, "52": 0.44, "61": 0.5, "92": 0.05})
     # Group 25's observed score skips the occupation that has none.
-    assert scores(isco, "isco2", "observed") == pytest.approx({"25": 0.6, "52": 0.18, "61": 0.0, "92": 0.02})
-    assert scores(isco, "isco2", "us_occupations") == {"25": 3, "52": 2, "61": 1, "92": 1}
+    assert scores(isco, "isco2", "observed") == pytest.approx({"25": 0.6, "52": 0.18, "61": 0.0, "92": 0.005})
+    assert scores(isco, "isco2", "us_occupations") == {"25": 3, "52": 2, "61": 1, "92": 3}
 
 
 def test_group_scores_can_ignore_employment(us):
@@ -97,7 +100,7 @@ def test_group_scores_can_ignore_employment(us):
 
 def test_theory_can_use_one_set_of_ratings(us):
     human = build.score_groups(build.with_theory(us, (build.HUMAN_RATING,)), "isco2")
-    assert scores(human, "isco2", "theory") == pytest.approx({"25": 2.5 / 3, "52": 0.48, "61": 0.6, "92": 0.2})
+    assert scores(human, "isco2", "theory") == pytest.approx({"25": 2.5 / 3, "52": 0.48, "61": 0.6, "92": 0.05})
 
 
 def test_india_employment_uses_the_latest_year_and_both_sexes(data_dir):
@@ -143,7 +146,66 @@ def test_farmers_are_half_farm_managers_and_half_farmworkers(us, emp):
     india = build.india_estimate(us, emp)
     assert scores(india, "isco2", "theory")["61"] == pytest.approx(0.35)    # (0.5 + 0.2) / 2
     assert scores(india, "isco2", "observed")["61"] == pytest.approx(0.01)  # (0.0 + 0.02) / 2
-    assert scores(india, "isco2", "theory")["92"] == pytest.approx(0.2)     # labourers are untouched
+    assert scores(india, "isco2", "us_occupations")["61"] == 3              # one farm manager, two farmworkers
+
+
+def test_farm_labourers_are_scored_as_farmworkers_not_landscaping_workers(us, emp):
+    india = build.india_estimate(us, emp)
+    assert scores(india, "isco2", "theory")["92"] == pytest.approx(0.2)
+    assert scores(india, "isco2", "observed")["92"] == pytest.approx(0.02)
+    assert scores(india, "isco2", "us_occupations")["92"] == 2
+    as_mapped = build.india_estimate(us, emp, farm_labourers_as_mapped=True)
+    assert scores(as_mapped, "isco2", "theory")["92"] == pytest.approx(0.05)   # landscaping workers pull it down
+
+
+def test_composition_weights_add_up_to_one_in_every_group(us):
+    composition = build.group_composition(us)
+    assert composition.groupby("isco2").weight.sum().to_dict() == pytest.approx(
+        {"25": 1, "52": 1, "61": 1, "63": 1, "92": 1})
+    cultivators = composition[composition.isco2 == "61"].set_index("soc6").weight.to_dict()
+    # Half to the farm manager; the other half split between the farmworkers by employment, 300 to 100.
+    assert cultivators == pytest.approx({"11-9013": 0.5, "45-2092": 0.375, "45-2093": 0.125})
+    assert "37-3011" not in set(composition.soc6)   # mapped to group 92, but not one of the picked farmworkers
+
+
+def test_subsistence_farmers_follow_the_cultivators_unless_told_otherwise(us, emp):
+    emp = pd.concat([emp, pd.DataFrame([{"isco2": "63", "workers_thousands": 100}])], ignore_index=True)
+    assert scores(build.india_estimate(us, emp), "isco2", "theory")["63"] == pytest.approx(0.35)
+    as_farmworkers = build.india_estimate(us, emp, subsistence_as_farmworkers=True)
+    assert scores(as_farmworkers, "isco2", "theory")["63"] == pytest.approx(0.2)
+    assert scores(as_farmworkers, "isco2", "theory")["61"] == pytest.approx(0.35)   # cultivators are untouched
+
+
+def test_a_missing_farm_occupation_stops_the_build(us, emp):
+    with pytest.raises(ValueError, match="45-2093 is not in the source data"):
+        build.india_estimate(us[us.soc6 != "45-2093"], emp)
+
+
+def test_occupation_contributions_add_up_to_the_headline(us, emp):
+    table = build.occupation_contributions(us, emp)
+    theory, observed = build.headline(build.india_estimate(us, emp))
+    assert table.theory_points.sum() == pytest.approx(100 * theory)
+    assert table.observed_points.sum() == pytest.approx(100 * observed)
+    assert table.theory_points.is_monotonic_decreasing              # largest contributor first
+    top = table.iloc[0]
+    # The farm manager stands in for half of group 61, which is half of all workers: 0.5 * 0.5 * 0.5.
+    assert (top.isco2, top.soc6, top.title) == ("61", "11-9013", "Farmers, Ranchers, and Other Agricultural Managers")
+    assert top.theory_points == pytest.approx(12.5)
+    unscored = table[table.soc6 == "15-1299"].iloc[0]
+    assert unscored.observed_points == 0 and unscored.theory_points > 0   # no observed score: adds nothing to it
+
+
+def test_joint_range_spans_the_choices_varied_together(us, emp, monkeypatch):
+    (theory_low, theory_high), (observed_low, observed_high) = build.joint_range(us, emp)
+    theory, observed = build.headline(build.india_estimate(us, emp))
+    assert theory_low < theory < theory_high and observed_low < observed < observed_high
+    # Lowest theory: farmers at a quarter managers, sales as cashiers, GPT-4 ratings, landscapers counted.
+    lowest = build.headline(build.india_estimate(
+        us, emp, farm_manager_share=0.25, score_as={"52": "41-2011"}, theory_ratings=(build.GPT4_RATING,),
+        farm_labourers_as_mapped=True))[0]
+    assert theory_low == pytest.approx(lowest)
+    monkeypatch.setattr(build, "JOINT_CHOICES", {"farm_manager_share": [0.5]})
+    assert build.joint_range(us, emp) == ((pytest.approx(theory),) * 2, (pytest.approx(observed),) * 2)
 
 
 def test_headline_weights_groups_by_workers(us, emp):
@@ -160,6 +222,7 @@ def test_headline_weights_groups_by_workers(us, emp):
     ({"theory_ratings": (build.GPT4_RATING,)}, 1010 / 3000, 0.097),  # (1000*0.3 + 500*0.2 + 300*0.4 + 200*2.3/3) / 2000
     ({"theory_ratings": build.TOOLS_AT_HALF}, 0.371 / 2, 0.097),  # every beta rating is half its gamma
     ({"theory_ratings": build.NO_TOOLS}, 0.371 / 4, 0.097),       # and every alpha rating a quarter
+    ({"farm_labourers_as_mapped": True}, 0.3335, 0.09325),        # group 92 at 0.05 and 0.005, not 0.2 and 0.02
     ({"use_employment": False}, 0.3725, 0.100),
 ])
 def test_one_assumption_changed(us, emp, changes, theory, observed):
@@ -244,8 +307,8 @@ class TestCheck:
 
     def test_rejects_us_occupations_that_mostly_lack_employment(self, us, inputs):
         build.check(*inputs, job_groups=SMALL_JOB_GROUPS, us=us.assign(has_employment=True))
-        with pytest.raises(ValueError, match="2 of 8 US occupations have no employment figure"):
-            build.check(*inputs, job_groups=SMALL_JOB_GROUPS, us=us)   # 2 of 8 is over the 5% limit
+        with pytest.raises(ValueError, match="2 of 10 US occupations have no employment figure"):
+            build.check(*inputs, job_groups=SMALL_JOB_GROUPS, us=us)   # 2 of 10 is over the 5% limit
 
     def test_rejects_a_civilian_us_occupation_with_no_isco_group(self, us, inputs):
         us = us.assign(has_employment=True)

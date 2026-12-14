@@ -1,7 +1,7 @@
 """The hand-built SOC to ISCO-08 mapping."""
 import pytest
 
-from soc_to_isco import EXACT, PREFIX, soc_to_isco2
+from soc_to_isco import CORRECTED, EXACT, PREFIX, soc_to_isco2
 
 # ISCO-08 sub-major groups, without the armed forces (01 to 03).
 ISCO08_GROUPS = {
@@ -53,11 +53,18 @@ def test_exact_codes_win_over_prefixes():
 def test_the_longest_prefix_wins():
     assert soc_to_isco2("21-2011") == "26"  # clergy: "21-2011" beats "21-2"
     assert soc_to_isco2("21-2021") == "34"  # directors of religious activities: "21-2" beats "21-"
-    assert soc_to_isco2("21-1012") == "26"  # counselors: only "21-" applies
+    assert soc_to_isco2("21-1013") == "26"  # marriage and family therapists: only "21-" applies
+
+
+def test_audited_corrections_win_over_the_rules():
+    assert soc_to_isco2("21-1012") == "23"  # school counsellors are teaching professionals (ISCO-08 unit 2359)
+    assert soc_to_isco2("29-1292") == "32"  # dental hygienists: unit 3251, not health professionals
+    assert soc_to_isco2("37-1012") == "61"  # landscaping supervisors: unit 6113, not cleaning supervisors
+    assert EXACT["37-1012"] == "51" and CORRECTED["37-1012"] == "61"   # the correction is what answers
 
 
 def test_every_target_is_an_isco08_group():
-    assert set(EXACT.values()) | {group for _, group in PREFIX} <= ISCO08_GROUPS
+    assert set(EXACT.values()) | set(CORRECTED.values()) | {group for _, group in PREFIX} <= ISCO08_GROUPS
 
 
 def test_every_isco08_group_except_subsistence_farmers_is_reachable():

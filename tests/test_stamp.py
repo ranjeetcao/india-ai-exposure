@@ -6,8 +6,11 @@ import pytest
 import stamp
 
 HEADLINE = {"employment_year": 2025, "workers_millions": 596.4, "survey_workers_millions": 476.6,
-            "india_theoretical_pct": 32.0,
-            "india_observed_pct": 4.9, "us_theoretical_pct": 48.9, "us_observed_pct": 13.0}
+            "india_theoretical_pct": 32.0, "india_observed_pct": 4.9,
+            "india_theoretical_range_pct": [25.4, 44.5], "india_observed_range_pct": [3.3, 6.4],
+            "india_theoretical_tools_at_half_pct": 21.2, "india_theoretical_no_tools_pct": 8.3,
+            "outside_farming_workers_millions": 349.3, "outside_farming_theoretical_pct": 35.6,
+            "outside_farming_observed_pct": 7.5, "us_theoretical_pct": 48.9, "us_observed_pct": 13.0}
 SCENARIOS = [
     {"scenario": "Published estimate", "india_theoretical_pct": "32.0", "india_observed_pct": "4.9"},
     {"scenario": "Farmers scored as US farmworkers only", "india_theoretical_pct": "24.9", "india_observed_pct": "5.0"},
@@ -20,22 +23,25 @@ def status(date="2026-12-16", ilo="aaa", observed=4.9):
             "sources": {"ilo_ind_oc2.csv": {"url": "u1", "sha256": ilo}, "occ_level.csv": {"url": "u2", "sha256": "bbb"}}}
 
 
-def test_status_block_states_the_headline_and_the_range():
-    block = stamp.status_block(HEADLINE, "2026-12-09", SCENARIOS)
+def test_status_block_leads_with_the_ranges():
+    block = stamp.status_block(HEADLINE, "2026-12-09")
     assert "2025 employment, 596 million workers" in block
     assert "scaled to the ILO's modelled employment total" in block and "add up to 477 million workers" in block
-    assert "about **32%**" in block and "about **5%**" in block
+    assert "**Theoretical exposure: 25% to 45%**" in block and "published here give 32%" in block
+    assert "narrower measures give 21% and 8%" in block
+    assert "**Claude-derived proxy: 3% to 6%**" in block and "5% on the published ones" in block
+    assert "**Outside farming** (349 million workers) the published choices give 36% and 8%" in block
+    assert "**32%**" not in block            # the single figure is not the headline
     assert "Indian AI adoption" in block
     assert "United States" not in block
     assert "not confidence intervals" in block
-    assert "from 25% to 39% (theoretical) and 4% to 5% (Claude-derived)" in block
     assert "Sources last checked on 2026-12-09" in block
 
 
 def test_halves_round_up_in_the_text():
     assert [stamp.whole(value) for value in (4.5, 4.4, 5.5, 32.3, 0.5)] == ["5", "4", "6", "32", "1"]
-    block = stamp.status_block(dict(HEADLINE, india_observed_pct=4.5), "2026-12-09", SCENARIOS)
-    assert "about **5%**" in block
+    block = stamp.status_block(dict(HEADLINE, india_observed_pct=4.5), "2026-12-09")
+    assert "5% on the published ones" in block
 
 
 def test_sensitivity_block_is_a_markdown_table():

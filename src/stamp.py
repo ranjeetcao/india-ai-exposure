@@ -14,6 +14,13 @@ HEADLINE_LABELS = {
     "survey_workers_millions": "Workers in the survey (millions)",
     "india_theoretical_pct": "India theoretical %",
     "india_observed_pct": "India observed %",
+    "india_theoretical_range_pct": "India theoretical %, several choices varied together",
+    "india_observed_range_pct": "India observed %, several choices varied together",
+    "india_theoretical_tools_at_half_pct": "India theoretical %, Eloundou's beta",
+    "india_theoretical_no_tools_pct": "India theoretical %, Eloundou's alpha",
+    "outside_farming_workers_millions": "Workers outside farming (millions)",
+    "outside_farming_theoretical_pct": "Outside farming theoretical %",
+    "outside_farming_observed_pct": "Outside farming observed %",
     "us_theoretical_pct": "US theoretical %",
     "us_observed_pct": "US observed %",
 }
@@ -24,21 +31,29 @@ def whole(value):
     return str(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
-def status_block(headline, fetched_at, scenarios):
-    theory = [float(s["india_theoretical_pct"]) for s in scenarios]
-    observed = [float(s["india_observed_pct"]) for s in scenarios]
+def status_block(headline, fetched_at):
+    theory_low, theory_high = headline["india_theoretical_range_pct"]
+    observed_low, observed_high = headline["india_observed_range_pct"]
     return (
-        f"**Exploratory result ({headline['employment_year']} employment, {headline['workers_millions']:.0f} million workers):** "
-        f"The India employment-weighted theoretical exposure score is about **{whole(headline['india_theoretical_pct'])}%**, "
-        f"and the Claude-derived proxy is about **{whole(headline['india_observed_pct'])}%**. "
-        "These transfer US occupation scores to Indian employment weights; they do not measure Indian AI adoption, "
-        "the share of all work performed by AI, or productivity gains.\n\n"
+        f"**Exploratory result ({headline['employment_year']} employment, {headline['workers_millions']:.0f} million "
+        "workers).** US occupation scores, reweighted to India's occupations, give:\n\n"
+        f"- **Theoretical exposure: {whole(theory_low)}% to {whole(theory_high)}%** on Eloundou's widest measure, "
+        "depending on how farmers, shop workers, the two sets of ratings and the weights are treated. The choices "
+        f"published here give {whole(headline['india_theoretical_pct'])}%. Eloundou's two narrower measures give "
+        f"{whole(headline['india_theoretical_tools_at_half_pct'])}% and "
+        f"{whole(headline['india_theoretical_no_tools_pct'])}%.\n"
+        f"- **Claude-derived proxy: {whole(observed_low)}% to {whole(observed_high)}%** over the same choices, and "
+        f"{whole(headline['india_observed_pct'])}% on the published ones.\n"
+        f"- **Outside farming** ({headline['outside_farming_workers_millions']:.0f} million workers) the published "
+        f"choices give {whole(headline['outside_farming_theoretical_pct'])}% and "
+        f"{whole(headline['outside_farming_observed_pct'])}%. Farming is shown separately because its score rests "
+        "on an assumption about how to score Indian farmers from US occupations.\n\n"
+        "These figures transfer US occupation scores to Indian employment. They do not measure Indian AI adoption, "
+        "the share of all work performed by AI, or productivity gains. The ranges are not confidence intervals. "
+        "See [Sensitivity](#sensitivity).\n\n"
         f"Worker counts are the labour force survey's occupation shares, scaled to the ILO's modelled employment "
         f"total. The survey's own weights add up to {headline['survey_workers_millions']:.0f} million workers, "
         "which is too few for India's population. See [Method](#method).\n\n"
-        f"Selected one-at-a-time scenarios range from {whole(min(theory))}% to {whole(max(theory))}% (theoretical) "
-        f"and {whole(min(observed))}% to {whole(max(observed))}% (Claude-derived). "
-        "These are not confidence intervals or bounds on combined uncertainty. See [Sensitivity](#sensitivity).\n\n"
         f"Sources last checked on {fetched_at}. Checksums of every source file are in "
         "[`output/status.json`](output/status.json)."
     )
@@ -96,7 +111,7 @@ def main(data_dir, out_dir, readme_path):
 
     with open(readme_path) as f:
         text = f.read()
-    text = replace_block(text, "STATUS", status_block(headline, manifest["fetched_at"], scenarios))
+    text = replace_block(text, "STATUS", status_block(headline, manifest["fetched_at"]))
     text = replace_block(text, "SENSITIVITY", sensitivity_block(scenarios))
     with open(readme_path, "w") as f:
         f.write(text)
