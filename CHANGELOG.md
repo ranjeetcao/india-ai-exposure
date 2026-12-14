@@ -39,6 +39,20 @@ sources and the page itself. Their findings led to the changes below.
   are not on a common scale.
 - Methods, data descriptions and refresh instructions moved from the README into `docs/`.
 
+**Found by a further AI review of these changes, before they were merged**
+
+- The page said farming's theoretical score comes "almost entirely" from US farmers and ranchers.
+  They supply about two thirds of it.
+- The page said the shop and market sales score comes mostly from US cashiers, retail salespeople
+  and fast food counter workers. More than half comes from retail salespersons alone, and fast
+  food counter workers have a proxy score of zero.
+- The proxy figure outside farming is 7.47%. It was published as 7.5% and then shown as 8%.
+  A figure that sits on a half is now shown as it is, on the page and on the chart.
+- India's self-employment share is given from both the labour force survey's report (56%) and
+  ILOSTAT (73%), not from ILOSTAT alone.
+- The 73 occupation assignments the mapping audit flagged are published in
+  `docs/mapping_audit.csv`.
+
 ## 10 December 2026
 
 - **Occupation weights.** US occupations inside each group were weighted by projected job

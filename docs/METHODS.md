@@ -22,7 +22,8 @@ measures:
 
 - **alpha**: the share of tasks a language model can speed up with no extra tools;
 - **beta**: the same, with tasks that need extra tools built on the model counted as half;
-- **gamma**: the same, with those tasks counted in full.
+- **gamma**: the same, with those tasks counted in full. The paper calls this measure zeta;
+  gamma is its column name in the data file.
 
 The published estimate uses gamma and averages the human and GPT-4 ratings. Gamma is used
 because Anthropic's appendix counts a task as feasible whenever Eloundou's beta score is above
@@ -74,7 +75,7 @@ The US occupations that stand in for each ISCO group, with their weights, are li
 
 The table on the front page changes one assumption per row.
 
-- **Farmers.** Cultivators are about a third of all workers, so how they are scored largely
+- **Farmers.** Cultivators are about 30% of all workers, so how they are scored largely
   decides the theoretical figure. The published estimate treats them as half US farm managers
   and half US farmworkers, because the US "farmers, ranchers and agricultural managers"
   occupation describes a much more managerial job than smallholder farming. The first two rows
@@ -113,10 +114,15 @@ and definitions".
 
 - 40 of 798 assignments were in the wrong two-digit group. They are corrected in the
   `CORRECTED` table in `src/soc_to_isco.py`, each with the ISCO-08 unit group that names the
-  occupation.
+  occupation or describes its tasks. One of them, supervisors of landscaping workers, moves to
+  the market gardeners' group, which is scored only from the farm occupations above, so it no
+  longer enters the estimate.
 - 24 are doubtful: defensible either way. They are unchanged.
 - 9 are occupations that ISCO-08 itself splits between two groups, such as fast food and
   counter workers. They are unchanged.
+
+All 73 are listed in [mapping_audit.csv](mapping_audit.csv), with the ISCO-08 unit group and the
+reason for each. The audit was done by an AI model and has not been checked by a person.
 
 Comparison with the official BLS ISCO-08 to SOC crosswalk can settle the doubtful and split
 cases. It cannot settle whether the US mix of occupations inside a group resembles the Indian

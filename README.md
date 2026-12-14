@@ -22,7 +22,7 @@ analysis, written largely by AI models;
 
 - **Theoretical exposure: 26% to 44%** on Eloundou's widest measure, depending on how farmers, shop workers, the two sets of ratings and the weights are treated. The choices published here give 34%. Eloundou's two narrower measures give 21% and 8%.
 - **Claude-derived proxy: 3% to 6%** over the same choices, and 5% on the published ones.
-- **Outside farming** (349 million workers) the published choices give 36% and 8%. Farming is shown separately because its score rests on an assumption about how to score Indian farmers from US occupations.
+- **Outside farming** (349 million workers) the published choices give 36% and 7.5%. Farming is shown separately because its score rests on an assumption about how to score Indian farmers from US occupations.
 
 These figures transfer US occupation scores to Indian employment. They do not measure Indian AI adoption, the share of all work performed by AI, or productivity gains. The ranges are not confidence intervals. See [Sensitivity](#sensitivity).
 
@@ -46,22 +46,23 @@ matched to it. Full definitions are in [docs/METHODS.md](docs/METHODS.md).
 ### What stands out
 
 - **Few workers are in the most exposed jobs.** Clerks, business and finance professionals and
-  IT workers score highest on both measures, and together they are about 30 million people, 5%
-  of the workforce.
+  IT workers are the only groups that score high on both measures, and together they are about
+  30 million people, 5% of the workforce. Managers match clerks on the theoretical score but
+  are far lower on the proxy.
 - **Farming decides the overall figure, and it is the least certain part.** About 41% of workers
   are farmers and farm labourers. Their theoretical score of 32% supplies 13 of the 34 points in
-  the overall figure, and it comes almost entirely from one US occupation: farmers, ranchers
+  the overall figure. About two thirds of that comes from one US occupation: farmers, ranchers
   and agricultural managers, which human raters put at 39% and GPT-4 at 69%. The ILO's index,
   which scores occupations directly, treats farm occupations as not exposed. Outside farming the
-  figures are 36% and 8%.
+  figures are 36% and 7.5%.
 - **A handful of US occupations carry the result.** Ten US occupations supply 56% of the
   theoretical figure. Each occupation's contribution is in
   [`output/india_ai_exposure_by_us_occupation.csv`](output/india_ai_exposure_by_us_occupation.csv).
 - **Shop and market sales is the least reliable row outside farming.** It shows about 16% on the
   Claude-derived proxy across about 56 million workers, which makes it nearly a third of the
-  overall proxy figure. The score comes mostly from US cashiers, retail salespeople and fast
-  food counter workers. Most Indian sales workers run or staff small shops and market stalls, so
-  it is likely overstated.
+  overall proxy figure. More than half of the score comes from one US occupation, retail
+  salespersons. Most Indian sales workers run or staff small shops and market stalls, so it is
+  likely overstated.
 
 ### How this compares with other estimates
 
@@ -146,8 +147,9 @@ Indian worker in that job group, whether or not they use Claude.
 
 - **The scores are American.** They describe what a US worker in each occupation does. Nothing
   Indian enters the exposure estimate except the number of workers in 40 occupation groups.
-- **About 73% of Indian workers are self-employed**, on ILOSTAT's figures. The US task lists
-  mostly describe wage jobs.
+- **Most Indian workers are self-employed**: 56% in the labour force survey's own report for
+  2025, and 73% in ILOSTAT's series from the same survey. The US task lists mostly describe
+  wage jobs.
 - **Farming is an assumption.** Cultivators are scored as half US farm managers and half US
   farmworkers. The half is a judgement, not a measurement.
 - **The occupation mapping is hand-built.** It was written by an AI model and then audited by
@@ -170,7 +172,7 @@ not all of it.
 |---|---|---|
 | Published tables rebuilt from the source files in [`sources/`](sources) | Automated test, on every change | Must match byte for byte |
 | Every published exposure figure recomputed with independently written code | AI review, 14 December 2026 | All matched |
-| All 798 occupation assignments read against the ILO's ISCO-08 definitions | AI review, 14 December 2026 | 40 corrected; 24 doubtful and 9 split occupations left as they were |
+| All 798 occupation assignments read against the ILO's ISCO-08 definitions | AI review, 14 December 2026 | 40 corrected; 24 doubtful and 9 split occupations left as they were. Each is listed in [docs/mapping_audit.csv](docs/mapping_audit.csv) |
 | Each source's description and licence compared with the provider's own documentation | AI review, 14 December 2026 | Corrected where wrong; see [CHANGELOG.md](CHANGELOG.md) |
 | Occupation mapping compared with the official BLS ISCO-08 to SOC crosswalk | Not done | |
 | Job-group shares compared with the PLFS annual report's occupation tables | Not done | |
@@ -203,7 +205,8 @@ python3 -m venv .venv
 .venv/bin/python -I src/build.py sources output    # the same rebuild, by hand
 ```
 
-It needs Python 3.9 or newer, and no account, API key or network access. Refreshing from new
+It needs Python 3.9 or newer (the automated tests run on 3.11 and 3.13), and no account, API key
+or network access. Refreshing from new
 downloads is described in [docs/REFRESH.md](docs/REFRESH.md).
 
 ## Related work

@@ -113,8 +113,11 @@ def test_readme_prose_quotes_the_current_figures(headline, readme):
     assert f"About {farming.share_of_workers_pct:.0f}% of workers farm." in words
     assert f"Their theoretical score of {farming.theoretical_capability_pct:.0f}% supplies {farm_points:.0f} of the " \
            f"{headline['india_theoretical_pct']:.0f} points" in words
-    assert f"Outside farming the figures are {stamp.whole(headline['outside_farming_theoretical_pct'])}% and " \
-           f"{stamp.whole(headline['outside_farming_observed_pct'])}%" in words
+    assert f"Outside farming the figures are {stamp.rounded(headline['outside_farming_theoretical_pct'])}% and " \
+           f"{stamp.rounded(headline['outside_farming_observed_pct'])}%" in words
+    farm_rows = table[table.isco2.isin(build.JOB_GROUPS[build.FARMING])]
+    farm_managers = farm_rows[farm_rows.soc6.isin(build.FARM_MANAGERS)].theory_points.sum()
+    assert 0.62 < farm_managers / farm_rows.theory_points.sum() < 0.72 and "About two thirds of that comes" in words
 
     by_occupation = table.groupby("soc6").theory_points.sum().sort_values(ascending=False)
     assert f"Ten US occupations supply {100 * by_occupation.head(10).sum() / by_occupation.sum():.0f}% of the " \
@@ -125,6 +128,9 @@ def test_readme_prose_quotes_the_current_figures(headline, readme):
     assert f"about {sales.observed_exposure_pct:.0f}% on the Claude-derived proxy across about " \
            f"{sales.workers_millions:.0f} million workers" in words
     assert 0.29 < sales_share < 0.33 and "nearly a third of the overall proxy figure" in words
+    sales_rows = table[table.isco2 == "52"]
+    retail = sales_rows[sales_rows.title == "Retail Salespersons"].observed_points.sum()
+    assert retail / sales_rows.observed_points.sum() > 0.5 and "More than half of the score comes from" in words
 
     # The cross-check: each US major group's share of the proxy against its share of India's Claude usage.
     proxy = table.groupby(table.soc6.str[:2]).observed_points.sum()
@@ -144,11 +150,11 @@ def test_readme_prose_quotes_the_current_figures(headline, readme):
     assert f"{headline['survey_workers_millions']:.0f} million workers" in methods
     low, high = headline["india_theoretical_range_pct"]
     proxy_low, proxy_high = headline["india_observed_range_pct"]
-    assert f"{stamp.whole(low)}% to {stamp.whole(high)}% theoretical, {stamp.whole(proxy_low)}% to " \
-           f"{stamp.whole(proxy_high)}% Claude-derived proxy" in words   # the comparison table
-    assert f"from about {stamp.whole(headline['india_theoretical_pct'])}% down to " \
-           f"{stamp.whole(headline['india_theoretical_tools_at_half_pct'])}% or " \
-           f"{stamp.whole(headline['india_theoretical_no_tools_pct'])}%" in methods
+    assert f"{stamp.rounded(low)}% to {stamp.rounded(high)}% theoretical, {stamp.rounded(proxy_low)}% to " \
+           f"{stamp.rounded(proxy_high)}% Claude-derived proxy" in words   # the comparison table
+    assert f"from about {stamp.rounded(headline['india_theoretical_pct'])}% down to " \
+           f"{stamp.rounded(headline['india_theoretical_tools_at_half_pct'])}% or " \
+           f"{stamp.rounded(headline['india_theoretical_no_tools_pct'])}%" in methods
     assert usage_summary["claude"]["period"] and "open an issue" in words
 
     thin = table.groupby("isco2").agg(occupations=("soc6", "size"), largest=("weight_in_group_pct", "max"))
@@ -221,7 +227,7 @@ def test_exposure_chart_says_what_it_measures_and_what_it_does_not(tmp_path, mon
     assert "scaled to the ILO's modelled total" in words
     assert "not an Anthropic chart" in words and chart.CREDIT in words
     for key in ("india_theoretical_pct", "outside_farming_theoretical_pct", "outside_farming_observed_pct"):
-        assert f"{stamp.whole(headline[key])}%" in words
+        assert f"{stamp.rounded(headline[key])}%" in words
 
 
 def test_the_charts_are_drawn_in_the_font_that_ships_with_the_repository():

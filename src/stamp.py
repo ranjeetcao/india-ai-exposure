@@ -26,9 +26,13 @@ HEADLINE_LABELS = {
 }
 
 
-def whole(value):
-    """4.5 becomes '5': the nearest whole number, halves rounded up as a reader would expect."""
-    return str(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+def rounded(value):
+    """32.3 becomes '32'. A figure that sits on a half stays as it is ('7.5'): the published figures
+    are already rounded to one decimal, and rounding 7.47 to 7.5 and then to 8 would overstate it."""
+    value = Decimal(str(value))
+    if value % 1 == Decimal("0.5"):
+        return str(value)
+    return str(value.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
 def status_block(headline, fetched_at):
@@ -37,16 +41,16 @@ def status_block(headline, fetched_at):
     return (
         f"**Exploratory result ({headline['employment_year']} employment, {headline['workers_millions']:.0f} million "
         "workers).** US occupation scores, reweighted to India's occupations, give:\n\n"
-        f"- **Theoretical exposure: {whole(theory_low)}% to {whole(theory_high)}%** on Eloundou's widest measure, "
+        f"- **Theoretical exposure: {rounded(theory_low)}% to {rounded(theory_high)}%** on Eloundou's widest measure, "
         "depending on how farmers, shop workers, the two sets of ratings and the weights are treated. The choices "
-        f"published here give {whole(headline['india_theoretical_pct'])}%. Eloundou's two narrower measures give "
-        f"{whole(headline['india_theoretical_tools_at_half_pct'])}% and "
-        f"{whole(headline['india_theoretical_no_tools_pct'])}%.\n"
-        f"- **Claude-derived proxy: {whole(observed_low)}% to {whole(observed_high)}%** over the same choices, and "
-        f"{whole(headline['india_observed_pct'])}% on the published ones.\n"
+        f"published here give {rounded(headline['india_theoretical_pct'])}%. Eloundou's two narrower measures give "
+        f"{rounded(headline['india_theoretical_tools_at_half_pct'])}% and "
+        f"{rounded(headline['india_theoretical_no_tools_pct'])}%.\n"
+        f"- **Claude-derived proxy: {rounded(observed_low)}% to {rounded(observed_high)}%** over the same choices, and "
+        f"{rounded(headline['india_observed_pct'])}% on the published ones.\n"
         f"- **Outside farming** ({headline['outside_farming_workers_millions']:.0f} million workers) the published "
-        f"choices give {whole(headline['outside_farming_theoretical_pct'])}% and "
-        f"{whole(headline['outside_farming_observed_pct'])}%. Farming is shown separately because its score rests "
+        f"choices give {rounded(headline['outside_farming_theoretical_pct'])}% and "
+        f"{rounded(headline['outside_farming_observed_pct'])}%. Farming is shown separately because its score rests "
         "on an assumption about how to score Indian farmers from US occupations.\n\n"
         "These figures transfer US occupation scores to Indian employment. They do not measure Indian AI adoption, "
         "the share of all work performed by AI, or productivity gains. The ranges are not confidence intervals. "
