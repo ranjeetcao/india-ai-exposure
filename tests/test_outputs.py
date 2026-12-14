@@ -112,8 +112,9 @@ def test_each_chart_says_what_it_measures_and_what_it_does_not(tmp_path, monkeyp
     finally:
         monkeypatch.undo()
         chart.plt.close(figure)
-    assert "Share of tasks in the matching US occupations" in words              # what a percentage is
-    assert "tasks AI could speed up" in words and "tasks seen in Claude use" in words   # the two measures
+    assert "Scores of the matching US occupations" in words                      # what a percentage is
+    assert "share of tasks AI could speed up" in words                           # the two measures
+    assert "Anthropic's observed exposure score" in words and "tasks seen in Claude use" not in words
     assert "do not measure AI use in India" in words
     assert "not a lower bound on AI use in India" in words
     assert "Shop and market sales is the least certain row" in words and "likely overstated" in words
@@ -168,7 +169,7 @@ def test_usage_chart_says_what_it_shows_and_what_it_does_not(tmp_path, monkeypat
     assert "share of each platform's own usage in India" in words               # what a percentage is
     assert "None of them counts how many Indian workers use AI" in words
     assert "not on a common scale" in words and "missing, not zero" in words
-    assert "Google's own measure, a different scale" in words
+    assert "narrower groups, Google's own measure" in words
     assert "not endorsed by any of them" in words
     assert len(figure.axes) == 3
     assert len(figure.axes[0].get_yticklabels()) == chart.USAGE_ACTIVITIES

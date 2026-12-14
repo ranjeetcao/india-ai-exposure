@@ -60,7 +60,7 @@
   },
   "google": {
     "period": "6 to 19 April 2026",
-    "basis": "Google's published share of AI queries linked to the occupation group, top groups only",
+    "basis": "Google's published percentage share for the occupation group in India; top three groups only, at a finer level of the US classification than Claude's groups",
     "top_occupation_groups": [
       {
         "name": "Business Operations Specialists",
@@ -74,7 +74,8 @@
         "name": "Art and Design Workers",
         "pct": 10.15
       }
-    ]
+    ],
+    "work_pct": 10.74
   },
   "activities_published_by_both": 120,
   "rank_agreement": 0.5,
@@ -89,7 +90,7 @@
     },
     "google": {
       "dataset": "Google AI & Economy ATLAS v1.0",
-      "license": "No dataset-specific reuse license verified; consult Google terms before redistribution"
+      "license": "CC-BY-4.0"
     },
     "onet": {
       "dataset": "O*NET 30.2 Database, IWA Reference",

@@ -22,7 +22,7 @@ endorsed by Anthropic, OpenAI, Google or the ILO.
 
 - **ChatGPT** (share of work-related consumer ChatGPT messages in India): the largest work activities are edit written materials or documents (13.9%), create visual designs or displays (7.1%) and program computer systems or production equipment (6.2%).
 - **Claude** (share of all Claude usage in India, including personal and coursework use): the largest work activities are gather information from physical or electronic sources (9.1%), advise others on the design or use of technologies (6.4%) and prepare informational or instructional materials (5.6%). By occupation group, the largest are Computer and Mathematical (26.2%), Educational Instruction and Library (14.9%) and Arts, Design, Entertainment, Sports, and Media (11.8%). About 44% of Claude's India usage is for work, 36% is personal and 20% is coursework.
-- **Google** (Gemini app and AI Mode) publishes only India's top 3 occupation groups, on its own measure: Business Operations Specialists (11.4%), Computer Occupations (11.0%) and Art and Design Workers (10.2%).
+- **Google** (Gemini app and AI Mode) publishes only India's top 3 occupation groups, which are narrower groups than Claude's: Business Operations Specialists (11.4%), Computer Occupations (11.0%) and Art and Design Workers (10.2%). It classes about 11% of its India conversations as work.
 
 Claude and ChatGPT both publish 120 of the same work activities for India. The rank correlation between the two lists is 0.50, where 1 would be the same order and 0 no relation.
 
@@ -37,9 +37,14 @@ These are shares of each platform's own usage. They are not on a common scale, a
   Compare which activities lead on each platform, not the two percentages.
 - **Missing is not zero.** Each company leaves out activities and groups that fall below its
   privacy thresholds. The chart says "not published" where that happens.
-- **Google publishes only its top three occupation groups for India.** It defines the figure as
-  the relative volume of AI queries linked to an occupation group, per capita. That is a different
-  measure from Claude's share of usage, so it is drawn on its own scale.
+- **Google publishes only its top three occupation groups for India**, and they are narrower
+  groups than Claude's: Google's "Computer Occupations" is one part of Claude's "Computer and
+  Mathematical". Google's data file calls each figure a percentage share; its methodology page
+  calls it relative volume per capita. Either way it is not the same measure as Claude's share
+  of usage, so it is drawn on its own scale.
+- **The periods differ.** Claude's figures are for the latest month Anthropic has published.
+  ChatGPT's are for the quarter that contains that month, although OpenAI has since published
+  July to September 2026. Google's are for two weeks in April 2026.
 - **Each company classifies its own usage with its own model.** Claude and ChatGPT both use the
   O*NET list of work activities, and Claude and Google both use US occupation groups. Some of the
   difference between platforms will be a difference between classifiers.
@@ -54,7 +59,7 @@ are built from one extract per provider:
 |---|---|---|
 | Anthropic Economic Index, release 2026-06-26 | [Usage by activity and occupation](output/providers/anthropic/india_usage.csv), [provenance](output/providers/anthropic/manifest.json) | Monthly percentage of India's Claude usage (chat and Cowork on Free, Pro and Max plans) by O*NET work activity and by occupation, plus India's split between work, personal and coursework use. |
 | OpenAI Signals v3.0 | [Work-activity usage](output/providers/openai/india_usage.csv), [provenance](output/providers/openai/manifest.json) | Quarterly shares of work-related consumer ChatGPT messages by O*NET intermediate work activity. Fractions, not percentages. Excludes enterprise and Codex. |
-| Google ATLAS v1.0 | [Top occupation usage](output/providers/google/india_usage.csv), [provenance](output/providers/google/manifest.json) | Country top-jobs export: only three India occupation rows are published in this asset. Percent units. Missing occupations are not zero; do not renormalize the rows to 100%. April 6–19, 2026 observations. |
+| Google ATLAS v1.0 | [India's row](output/providers/google/india_usage.csv), [provenance](output/providers/google/manifest.json) | India's row in Google's published geography file, for the Gemini app and AI Mode, 6 to 19 April 2026: the share of conversations classed as work, the top three languages and the top three occupation groups. Other occupation groups are not published, so they are missing, not zero. |
 | O*NET 30.2 | [Activity names](output/providers/onet/iwa_reference.csv), [provenance](output/providers/onet/manifest.json) | Names of the work activities. Not usage data. |
 
 Each extract copies the provider's rows for India without changing any value. Each manifest
@@ -88,9 +93,15 @@ This is an independent estimate. It is not an Anthropic chart.
   which is what gamma measures. Their two narrower measures give much lower figures, shown in
   the [sensitivity table](#sensitivity).
 - **Claude-derived proxy** is Anthropic's observed exposure score for the matching US occupations.
-  The source measure filters for feasible tasks and work-related Claude use, adjusts automation
-  versus augmentation, and weights tasks by time spent. Reweighting these US occupation scores
-  does not reconstruct Indian task patterns or measure Indian adoption.
+  Anthropic counts a task once it has been seen at least 100 times in two of its usage samples
+  (about four million conversations: work-related Claude.ai use and all API traffic), and only
+  if Eloundou's ratings say a language model could do it. A task Claude only assists with counts
+  half; a task handed over entirely counts in full. Tasks are weighted by the time they take.
+  Anthropic says the score can be read loosely as "the share of a job being performed or
+  accelerated by an LLM", but is "not a pure percentage of task coverage". It is not a measure
+  of how much Claude is used: a task seen 100 times counts the same as one seen a million times.
+  Reweighting these US occupation scores does not reconstruct Indian task patterns or measure
+  Indian adoption.
 
 Both indicators aggregate occupation task scores, first using US employment within ISCO
 groups, then Indian worker counts across groups. They are not estimates of
@@ -116,7 +127,7 @@ constitute a fresh assessment of current model capabilities.
 
 This is the layout Anthropic uses for its own chart. Every spoke is one job group whatever its
 size, so the shape is set by small professional groups. The worker counts in brackets, and the
-bar chart at the top, show how few workers those are.
+bar chart above, show how few workers those are.
 
 The full table is in [`output/india_ai_exposure_by_job_group.csv`](output/india_ai_exposure_by_job_group.csv),
 and the detail for all ISCO-08 two-digit groups is in
@@ -197,22 +208,24 @@ counter workers, one of the largest US occupations, was among them. The weights 
 table that uses the same codes as the scores, and all 798 occupations have a figure. This moved
 the theoretical figure from 32.0% to 32.3% and the Claude-derived proxy from 4.9% to 4.5%.
 
-The United States figure is a rough comparison, not a like-for-like one. It averages US
+The United States figure (in [`output/headline.json`](output/headline.json), not shown on this
+page) is a rough comparison, not a like-for-like one. It averages US
 occupations within the 22 SOC major groups and weights the groups by BLS employment, so it does
 not pass through the ISCO mapping.
 
 As a check against the source, Anthropic reports theoretical capability of 94% for computer and
 mathematical occupations and 90% for office and administrative support, and observed exposure of
 33% for computer and mathematical occupations. This method gives 90%, 81% and 36% for the same US
-groups. Anthropic works from task-level data and time spent on each task, which this repository
-does not have.
+groups. Anthropic works from task-level scores and the time spent on each task. It publishes
+the task scores but not the time weights, so this repository starts from its occupation scores.
 
 ## Caveats
 
 - **The tasks are American.** The scores describe what a US worker in each occupation does. An
   Indian shopkeeper or clerk may do different tasks under the same job title.
-- **The usage is global Claude usage**, not Indian usage and not all AI tools. Other AI tools are
-  excluded, and the proxy is not an established lower bound on Indian adoption.
+- **The usage behind the proxy is not Indian usage.** Anthropic's samples are not limited to one
+  country, and its appendix does not say how they are spread across countries. Other AI tools
+  are excluded, and the proxy is not an established lower bound on Indian adoption.
 - **The occupation mapping is hand-built** and approximate. It was written by an AI model from
   the published structure of both classifications, and it has not been validated against the
   official BLS ISCO-08 to SOC crosswalk. A few groups rest on very few US occupations: street
@@ -237,8 +250,17 @@ the survey undercounts every occupation by the same proportion, which has not be
 it misses some kinds of worker more than others, the shares would shift, and the exposure
 figures with them.
 
-Also not checked: the survey's reference period, who it covers, and how the ILO's definition of
-employment differs from India's official one.
+India's official figures from the same survey are higher. The
+[PLFS annual report for 2025](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf)
+counts 616 million workers (61.6 crore) and puts 57.4% of adults in work, on its "usual status"
+definition. ILOSTAT applies its own definition of employment to the survey and gets 53%. Most of
+the gap is among women: 38.8% in the official report against 32.5% in ILOSTAT. So the 596 million
+used here is below the official count, and women's work, much of it in farming, is likely
+under-represented. Exactly how the two definitions differ has not been checked.
+
+The farming share is consistent across sources. The official report puts 43.0% of workers in
+agriculture by industry, ILOSTAT's industry series gives 41.5%, and the occupation groups here
+give 41%.
 
 The hand-built mapping still needs comparison with the official SOC–ISCO crosswalk, including
 review of high-employment groups and quantification of mapping sensitivity.
@@ -275,8 +297,8 @@ To run the tests, which need no network access:
 Nothing refreshes on a timer. A refresh happens only when someone decides to run it.
 
 ```bash
-./check.sh   # reports which source files have changed since the last refresh; changes nothing
-./run.sh     # downloads the sources and rebuilds the tables, the charts and the numbers above
+./check.sh                           # reports which source files have changed; changes nothing
+PYTHON=.venv/bin/python ./run.sh     # downloads the sources and rebuilds tables, charts and numbers
 ```
 
 `check.sh` compares a fresh download of each source with the checksums in
@@ -349,22 +371,19 @@ The repository owner has verified parts of it by hand, not all of it.
 | India total employment | [ILOSTAT](https://ilostat.ilo.org/), ILO modelled estimates, indicator `EMP_2EMP_SEX_AGE_NB_A` | ILO open data terms |
 | Claude usage in India | [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex), release 2026-06-26, report "Cadences" | CC-BY |
 | ChatGPT usage in India | [OpenAI Signals v3.0](https://openai.com/signals/data-download/), OpenAI Economic Research (2026) | CC BY 4.0 |
-| Google AI usage in India | [Google AI & Economy ATLAS v1.0](https://ai.google/economy/atlas/) (2026), [methodology](https://ai.google/economy/atlas/methodology/) | None stated; see below |
+| Google AI usage in India | [Google AI & Economy ATLAS v1.0](https://ai.google/economy/atlas/), Iscenko et al. (2026), [methodology](https://ai.google/economy/atlas/methodology/) | CC BY 4.0 |
 | Work activity names | [O*NET 30.2 Database](https://www.onetcenter.org/database.html), U.S. Department of Labor, Employment and Training Administration | CC BY 4.0 |
 
 Source files for the exposure estimate are downloaded at run time and are not stored in this
 repository. The usage extracts in `output/providers/` are stored here: they hold the providers'
 India rows, unchanged, with the attribution each licence asks for in the manifest beside them.
 
-Google does not state a reuse licence for the ATLAS data, and the Google file is the data behind
-a chart on its site, not an official download. Consult Google's terms before redistributing the
-Google-derived rows. All three usage sources are privacy-protected aggregates classified by
-automated models.
+All three usage sources are privacy-protected aggregates classified by automated models.
 
 ## Related work
 
-- [apejiyossi-commits/uk-ai-exposure](https://github.com/apejiyossi-commits/uk-ai-exposure): a UK replication of the Anthropic paper.
-- [niraj8/india-jobs-ai-exposure](https://github.com/niraj8/india-jobs-ai-exposure): a treemap of Indian occupations with LLM-rated exposure scores.
+- [apejiyossi-commits/uk-ai-exposure](https://github.com/apejiyossi-commits/uk-ai-exposure): began as a UK replication of the Anthropic paper and is now a working paper on young workers.
+- [niraj8/india-jobs-ai-exposure](https://github.com/niraj8/india-jobs-ai-exposure): LLM-rated exposure scores for 127 Indian occupation groups.
 - [ILO Working Paper 140](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure): a global exposure index built directly on ISCO-08.
 
 ## Licence

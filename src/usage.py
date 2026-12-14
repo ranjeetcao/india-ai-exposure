@@ -20,7 +20,9 @@ OTHER_ACTIVITIES = "Other IWA"   # OpenAI's grouped category for activities too 
 OTHER_ACTIVITIES_NAME = "Other activities (grouped by OpenAI for privacy)"
 CLAUDE_BASIS = "share of all Claude usage in India, including personal and coursework use"
 CHATGPT_BASIS = "share of work-related consumer ChatGPT messages in India"
-GOOGLE_BASIS = "Google's published share of AI queries linked to the occupation group, top groups only"
+GOOGLE_BASIS = ("Google's published percentage share for the occupation group in India; top three groups only, "
+                "at a finer level of the US classification than Claude's groups")
+GOOGLE_TOP = (1, 2, 3)   # Google publishes a country's first, second and third occupation group
 TOP = 3   # how many leading activities and groups the README names
 
 
@@ -90,12 +92,28 @@ def occupation_groups(sources):
     ours = pd.DataFrame({"provider": "anthropic", "soc_code": ours.node_external_id + "-0000",
                          "occupation_group": ours.node_name, "pct": pd.to_numeric(ours.value),
                          "basis": CLAUDE_BASIS})
-    theirs = pd.DataFrame({"provider": "google", "soc_code": google.soc_l2_code,
-                           "occupation_group": google.soc_l2_name, "pct": pd.to_numeric(google.job_share_pct),
-                           "basis": GOOGLE_BASIS})
+    theirs = google_occupation_groups(google)
     ours = ours.sort_values(["pct", "soc_code"], ascending=[False, True])
     theirs = theirs.sort_values(["pct", "soc_code"], ascending=[False, True])
     return pd.concat([ours, theirs]).reset_index(drop=True)
+
+
+def google_occupation_groups(google):
+    """Google's file has one row per country, with its top groups side by side. One row per group here.
+
+    Google names the groups without codes, so soc_code is left empty. A group Google suppressed is skipped.
+    """
+    if len(google) != 1:
+        raise ValueError(f"the Google extract should hold one row for India, found {len(google)}")
+    country = google.iloc[0]
+    rows = [{"provider": "google", "soc_code": "", "occupation_group": country[f"top_occupation_{n}"],
+             "pct": float(country[f"top_occupation_{n}_pct"]), "basis": GOOGLE_BASIS}
+            for n in GOOGLE_TOP if country[f"top_occupation_{n}"] != ""]
+    if not rows:
+        raise ValueError("the Google extract publishes no occupation group for India")
+    if any(not 0 <= row["pct"] <= 100 for row in rows):
+        raise ValueError("a Google occupation share is outside 0 to 100")
+    return pd.DataFrame(rows)
 
 
 def month_label(iso):
@@ -154,7 +172,8 @@ def summarise(sources, activities, groups):
                     "activities_published": int(named.chatgpt_pct.notna().sum()),
                     "top_activities": leading(named, "chatgpt_pct", "work_activity")},
         "google": {"period": google_label(sources["manifests"]["google"]["period"]), "basis": GOOGLE_BASIS,
-                   "top_occupation_groups": leading(theirs, "pct", "occupation_group")},
+                   "top_occupation_groups": leading(theirs, "pct", "occupation_group"),
+                   "work_pct": float(sources["google"].work_share_pct.iloc[0])},
         "activities_published_by_both": len(both),
         "rank_agreement": agreement,
         "datasets": {provider: {"dataset": manifest["dataset"], "license": manifest["license"]}
@@ -185,7 +204,8 @@ def usage_block(summary):
         f"{listed(claude['top_occupation_groups'])}. About {claude['work_pct']:.0f}% of Claude's India usage is "
         f"for work, {claude['personal_pct']:.0f}% is personal and {claude['coursework_pct']:.0f}% is coursework.\n"
         f"- **Google** (Gemini app and AI Mode) publishes only India's top {len(google['top_occupation_groups'])} "
-        f"occupation groups, on its own measure: {listed(google['top_occupation_groups'])}.\n\n"
+        f"occupation groups, which are narrower groups than Claude's: {listed(google['top_occupation_groups'])}. "
+        f"It classes about {google['work_pct']:.0f}% of its India conversations as work.\n\n"
         f"{overlap}\n\n"
         "These are shares of each platform's own usage. They are not on a common scale, and none of them counts "
         "how many Indian workers use AI."

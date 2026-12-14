@@ -2,6 +2,8 @@
 Authored by hand from the published structure of both classifications. It is an
 approximation, not the official BLS crosswalk. Exact-code overrides come first,
 then longest-prefix rules."""
+import re
+
 
 EXACT = {
  # management
@@ -102,6 +104,14 @@ PREFIX = [  # checked longest-first
 PREFIX.sort(key=lambda p: -len(p[0]))
 
 def soc_to_isco2(soc6: str):
+    """The ISCO-08 two-digit group for a six-digit SOC code such as "41-2011", or None.
+
+    None means the code has no group here: military occupations ("55-") and unknown major groups.
+    A code with an O*NET suffix ("41-2011.00") is rejected, because the exact-code table would
+    silently miss it and a prefix rule would answer instead.
+    """
+    if not re.fullmatch(r"\d\d-\d{4}", soc6):
+        raise ValueError(f"not a six-digit SOC code: {soc6!r}")
     if soc6.startswith("55-"):
         return None
     if soc6 in EXACT:

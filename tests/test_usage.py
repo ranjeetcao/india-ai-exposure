@@ -27,9 +27,9 @@ CHATGPT = """quarter,country,iwa_cleaned,share_of_messages
 2026-04-01,IN,Other IWA,0.01000
 2026-07-01,IN,4.A.1.I01,0.90000
 """
-GOOGLE = """country_code,geo_name,soc_l2_code,soc_l2_name,soc_l1_name,job_share_pct
-IN,India,15-1200,Computer Occupations,Computer and Mathematical Occupations,10.99
-IN,India,13-1000,Business Operations Specialists,Business and Financial Operations Occupations,11.44
+# Google publishes one row per country. Here it has suppressed India's third occupation group.
+GOOGLE = """geo_id,geo_level,geo_name,work_share_pct,intensity_quintile,top_occupation_1,top_occupation_1_pct,top_occupation_2,top_occupation_2_pct,top_occupation_3,top_occupation_3_pct
+IN,country,India,10.74,2,Business Operations Specialists,11.44,Computer Occupations,10.99,,
 """
 ACTIVITIES = """Element ID,IWA ID,IWA Title
 4.A.1,4.A.1.I01,Edit things.
@@ -79,7 +79,8 @@ def test_an_activity_without_a_name_stops_the_build(out_dir, tmp_path):
 def test_occupation_groups_keep_each_provider_separate(out_dir):
     groups = usage.occupation_groups(usage.load(out_dir))
     assert groups.provider.tolist() == ["anthropic", "anthropic", "google", "google"]
-    assert groups.soc_code.tolist() == ["15-0000", "25-0000", "13-1000", "15-1200"]   # each largest first
+    assert groups.soc_code.tolist() == ["15-0000", "25-0000", "", ""]   # Google names its groups without codes
+    assert groups.occupation_group.tolist()[2:] == ["Business Operations Specialists", "Computer Occupations"]
     assert groups.pct.tolist() == [30.0, 10.0, 11.44, 10.99]                         # May only; values unchanged
     assert groups.basis.nunique() == 2
 
@@ -93,6 +94,7 @@ def test_summary_carries_periods_bases_and_leaders(out_dir):
     assert summary["chatgpt"]["top_activities"][0] == {"name": "Edit things", "pct": 20.0}
     assert summary["claude"]["top_occupation_groups"][0] == {"name": "Computer and Mathematical", "pct": 30.0}
     assert summary["google"]["top_occupation_groups"][0]["name"] == "Business Operations Specialists"
+    assert len(summary["google"]["top_occupation_groups"]) == 2 and summary["google"]["work_pct"] == 10.74
     assert (summary["claude"]["work_pct"], summary["claude"]["coursework_pct"]) == (40.0, 25.0)
     assert summary["claude"]["activities_published"] == 2 and summary["chatgpt"]["activities_published"] == 2
     assert summary["activities_published_by_both"] == 1   # "Other IWA" is not an activity
