@@ -4,8 +4,21 @@
     "employment_year": 2025,
     "workers_millions": 596.4,
     "survey_workers_millions": 476.6,
-    "india_theoretical_pct": 32.3,
-    "india_observed_pct": 4.5,
+    "india_theoretical_pct": 34.0,
+    "india_observed_pct": 4.7,
+    "india_theoretical_range_pct": [
+      26.3,
+      44.3
+    ],
+    "india_observed_range_pct": [
+      3.3,
+      6.4
+    ],
+    "india_theoretical_tools_at_half_pct": 21.2,
+    "india_theoretical_no_tools_pct": 8.3,
+    "outside_farming_workers_millions": 349.3,
+    "outside_farming_theoretical_pct": 35.6,
+    "outside_farming_observed_pct": 7.5,
     "us_theoretical_pct": 50.3,
     "us_observed_pct": 13.0
   },

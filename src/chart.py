@@ -25,6 +25,7 @@ THEORY_LABEL = "Theoretical exposure: share of tasks AI could speed up"
 OBSERVED_LABEL = "Claude-derived proxy: Anthropic's observed exposure score"
 TASKS_TITLE = "Scores of the matching US occupations"   # what every percentage on both charts is
 ALL_WORKERS = "All workers"
+OUTSIDE_FARMING = "Workers outside farming"
 
 # The usage chart gives each provider one colour wherever it appears. The three were checked
 # together for colour-blind separation; orange and green are light, so every bar carries its value.
@@ -109,27 +110,32 @@ def draw_bars(out_dir):
     workers_ax = fig.add_subplot(grid[0])
     tasks_ax = fig.add_subplot(grid[1], sharey=workers_ax)
     group_rows = np.arange(len(groups))   # one row per job group
-    total_row = len(groups) + 0.7         # summary row, set apart from the groups
-    rows = list(group_rows) + [total_row]
+    summary_rows = [len(groups) + 0.7, len(groups) + 1.7]   # two summary rows, set apart from the groups
+    summaries = [(ALL_WORKERS, headline["workers_millions"], headline["india_theoretical_pct"],
+                  headline["india_observed_pct"]),
+                 (OUTSIDE_FARMING, headline["outside_farming_workers_millions"],
+                  headline["outside_farming_theoretical_pct"], headline["outside_farming_observed_pct"])]
+    rows = list(group_rows) + summary_rows
 
     # Left panel: number of workers
     workers_ax.barh(group_rows, groups.workers_millions, height=BAR_HEIGHT, color=WORKERS, zorder=2)
     gap = groups.workers_millions.max() * 0.02
     for row, millions in zip(group_rows, groups.workers_millions):
         workers_ax.text(millions + gap, row, millions_label(millions), va="center", ha="left", fontsize=9.5, color=TEXT)
-    workers_ax.text(gap, total_row, f"{headline['workers_millions']:.0f}M", va="center", ha="left",
-                    fontsize=9.5, color=TEXT, fontweight="bold")
+    for row, (_, millions, _, _) in zip(summary_rows, summaries):
+        workers_ax.text(gap, row, f"{millions:.0f}M", va="center", ha="left", fontsize=9.5, color=TEXT,
+                        fontweight="bold")
     workers_ax.set_xlim(0, groups.workers_millions.max() * 1.32)   # room for the count beside the longest bar
     workers_ax.set_xticks([])
     workers_ax.set_title("Workers (millions)", fontsize=10.5, color=SECONDARY, loc="left", pad=8)
 
     # Right panel: theoretical capability (light) with observed exposure (dark) on top
-    theory = list(groups.theoretical_capability_pct) + [headline["india_theoretical_pct"]]
-    observed = list(groups.observed_exposure_pct) + [headline["india_observed_pct"]]
+    theory = list(groups.theoretical_capability_pct) + [could for _, _, could, _ in summaries]
+    observed = list(groups.observed_exposure_pct) + [used for _, _, _, used in summaries]
     tasks_ax.barh(rows, theory, height=BAR_HEIGHT, color=THEORY, zorder=2, label=THEORY_LABEL)
     tasks_ax.barh(rows, observed, height=BAR_HEIGHT, color=OBSERVED, zorder=3, label=OBSERVED_LABEL)
     for row, could, used in zip(rows, theory, observed):
-        weight = "bold" if row == total_row else "normal"
+        weight = "bold" if row in summary_rows else "normal"
         tasks_ax.text(could + 1.0, row, f"{whole(could)}%", va="center", ha="left", fontsize=9.5,
                       color=SECONDARY, fontweight=weight)
         label = f"{whole(used)}%" if used >= 0.95 else "<1%"
@@ -145,9 +151,11 @@ def draw_bars(out_dir):
     tasks_ax.set_title(TASKS_TITLE, fontsize=10.5, color=SECONDARY, loc="left", pad=8)
 
     workers_ax.set_yticks(rows)
-    workers_ax.set_yticklabels(list(groups.job_group) + [ALL_WORKERS], fontsize=10.5, color=TEXT)
-    workers_ax.get_yticklabels()[-1].set_fontweight("bold")
-    workers_ax.set_ylim(total_row + 0.6, -0.6)
+    workers_ax.set_yticklabels(list(groups.job_group) + [name for name, _, _, _ in summaries], fontsize=10.5,
+                               color=TEXT)
+    for label in workers_ax.get_yticklabels()[-len(summaries):]:
+        label.set_fontweight("bold")
+    workers_ax.set_ylim(summary_rows[-1] + 0.6, -0.6)
     for ax in (workers_ax, tasks_ax):
         for spine in ax.spines.values():
             spine.set_visible(False)

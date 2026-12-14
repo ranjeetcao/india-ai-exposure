@@ -73,11 +73,15 @@ The rest of this page, down to "Run it yourself", is about this estimate.
 ![India employment-weighted theoretical and Claude-derived exposure scores](output/india_ai_exposure_chart.png)
 
 <!-- STATUS:START -->
-**Exploratory result (2025 employment, 596 million workers):** The India employment-weighted theoretical exposure score is about **32%**, and the Claude-derived proxy is about **5%**. These transfer US occupation scores to Indian employment weights; they do not measure Indian AI adoption, the share of all work performed by AI, or productivity gains.
+**Exploratory result (2025 employment, 596 million workers).** US occupation scores, reweighted to India's occupations, give:
+
+- **Theoretical exposure: 26% to 44%** on Eloundou's widest measure, depending on how farmers, shop workers, the two sets of ratings and the weights are treated. The choices published here give 34%. Eloundou's two narrower measures give 21% and 8%.
+- **Claude-derived proxy: 3% to 6%** over the same choices, and 5% on the published ones.
+- **Outside farming** (349 million workers) the published choices give 36% and 8%. Farming is shown separately because its score rests on an assumption about how to score Indian farmers from US occupations.
+
+These figures transfer US occupation scores to Indian employment. They do not measure Indian AI adoption, the share of all work performed by AI, or productivity gains. The ranges are not confidence intervals. See [Sensitivity](#sensitivity).
 
 Worker counts are the labour force survey's occupation shares, scaled to the ILO's modelled employment total. The survey's own weights add up to 477 million workers, which is too few for India's population. See [Method](#method).
-
-Selected one-at-a-time scenarios range from 8% to 40% (theoretical) and 4% to 6% (Claude-derived). These are not confidence intervals or bounds on combined uncertainty. See [Sensitivity](#sensitivity).
 
 Sources last checked on 2026-12-10. Checksums of every source file are in [`output/status.json`](output/status.json).
 <!-- STATUS:END -->
@@ -91,7 +95,10 @@ This is an independent estimate. It is not an Anthropic chart.
   the human rating and the GPT-4 rating of their widest measure (gamma). Gamma is used because
   Anthropic's appendix counts a task as feasible whenever Eloundou's beta score is above zero,
   which is what gamma measures. Their two narrower measures give much lower figures, shown in
-  the [sensitivity table](#sensitivity).
+  the [sensitivity table](#sensitivity). Anthropic's own chart appears to use the GPT-4 ratings
+  alone: its published task scores are zero for almost every task GPT-4 rated as not feasible,
+  which is not true of the human ratings. The row "GPT-4 ratings only" in the sensitivity table
+  is therefore the closest like-for-like figure.
 - **Claude-derived proxy** is Anthropic's observed exposure score for the matching US occupations.
   Anthropic counts a task once it has been seen at least 100 times in two of its usage samples
   (about four million conversations: work-related Claude.ai use and all API traffic), and only
@@ -110,16 +117,49 @@ constitute a fresh assessment of current model capabilities.
 
 ## What stands out
 
-- About 41% of workers are farmers and farm labourers, whose Claude-derived proxy is close to
-  zero. With that many workers, this one group largely sets the overall figures.
-- Clerks, business and finance professionals and IT workers are the most exposed groups on both
-  measures, but together they are about 5% of the workforce.
-- Shop and market sales is the least reliable row. It shows about 16% on the Claude-derived proxy
-  across about 56 million workers, which makes it about a third of the overall proxy figure.
-  The score comes mostly from US cashiers, retail salespeople and fast food counter workers, and
-  most Indian sales workers run or staff small shops and market stalls, so it is likely
-  overstated. The
-  [sensitivity table](#sensitivity) shows how far the overall figure moves with it.
+- **Few workers are in the most exposed jobs.** Clerks, business and finance professionals and
+  IT workers score highest on both measures, and together they are about 30 million people, 5%
+  of the workforce.
+- **Farming decides the overall figure, and it is the least certain part.** About 41% of workers
+  are farmers and farm labourers. Their theoretical score of 32% supplies 13 of the 34 points in
+  the overall figure, and it comes almost entirely from one US occupation: farmers, ranchers
+  and agricultural managers, which human raters put at 39% and GPT-4 at 69%. The ILO's index,
+  which scores occupations directly, treats farm occupations as not exposed. Outside farming the
+  figures are 36% and 8%.
+- **A handful of US occupations carry the result.** Ten US occupations supply 56% of the
+  theoretical figure. Each occupation's contribution is in
+  [`output/india_ai_exposure_by_us_occupation.csv`](output/india_ai_exposure_by_us_occupation.csv).
+- **Shop and market sales is the least reliable row outside farming.** It shows about 16% on the
+  Claude-derived proxy across about 56 million workers, which makes it nearly a third of the
+  overall proxy figure. The score comes mostly from US cashiers, retail salespeople and fast
+  food counter workers. Most Indian sales workers run or staff small shops and market stalls, so
+  it is likely overstated. The [sensitivity table](#sensitivity) shows how far the overall
+  figure moves with it.
+
+### How this compares with other estimates
+
+No published figure is directly comparable. Other studies count the share of workers whose
+occupation is exposed; this estimate averages a task score over all workers. The pattern across
+job groups agrees: clerical, finance and IT work is most exposed and farm work least.
+
+| Source | Figure | What it counts |
+|---|---|---|
+| [ILO Working Paper 140](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure) (2025) | One in four workers worldwide, 3.3% in the highest category. No India figure in the text. | Workers in occupations with some exposure to generative AI, scored directly on ISCO-08. Farm occupations are "not exposed". |
+| [World Bank, South Asia Development Update](https://thedocs.worldbank.org/en/doc/e59d0c80ed5c4a928630c9d2295ea0ad-0360012025/original/SADU25b-Full-Version-10-3-2025.pdf) (October 2025) | 22% of jobs in South Asia; 7% exposed with low complementarity. | Jobs whose skills overlap with what generative AI can do. |
+| This repository | 26% to 44% theoretical, 3% to 6% Claude-derived proxy | The average, over all workers, of a US occupation score. Not a share of workers. |
+
+The ILO paper argues against the approach used here. It says crosswalks from US occupation data
+involve "tenuous assumptions about the similarity of detailed occupations in the technologically
+advanced context of the USA to other countries".
+
+### A cross-check against measured Claude usage in India
+
+The proxy and the usage data at the top of this page disagree about where Claude is used, and the
+usage data is the one that was measured in India. US sales occupations supply 36% of the proxy
+figure, but sales is 8% of India's Claude usage. Computer and mathematical occupations supply 7%
+of the proxy and 26% of the usage. Farm occupations supply 8% of the proxy and 0.02% of the
+usage. The reason is the workforce weights: the proxy gives each occupation's score to every
+Indian worker in that job group, whether or not they use Claude.
 
 ### The same figures as a radar chart
 
@@ -143,21 +183,27 @@ occupation mapping.
 <!-- SENSITIVITY:START -->
 | One assumption changed | Theoretical exposure | Claude-derived proxy |
 |---|---|---|
-| Published estimate | 32.3% | 4.5% |
-| Farmers scored as US farm managers only | 39.6% | 4.4% |
-| Farmers scored as US farmworkers only | 25.1% | 4.6% |
-| Shop and market sales scored as US cashiers only | 31.9% | 3.9% |
-| Shop and market sales scored as US retail salespersons only | 33.2% | 6.1% |
-| Theoretical exposure from human ratings only | 28.2% | 4.5% |
-| Theoretical exposure from GPT-4 ratings only | 36.5% | 4.5% |
-| Theoretical exposure with tasks that need extra tools counted as half | 20.2% | 4.5% |
-| Theoretical exposure from a language model with no extra tools | 8.0% | 4.5% |
-| US occupations weighted equally inside each job group | 29.1% | 3.6% |
+| Published estimate | 34.0% | 4.7% |
+| Farmers scored as US farm managers only | 40.3% | 4.5% |
+| Farmers scored as US farmworkers only | 27.8% | 5.0% |
+| Subsistence farmers scored as US farmworkers only | 33.4% | 4.8% |
+| Farm labourers scored from every US occupation mapped to their group, mostly landscaping workers | 33.5% | 4.7% |
+| Shop and market sales scored as US cashiers only | 33.6% | 4.1% |
+| Shop and market sales scored as US retail salespersons only | 34.9% | 6.3% |
+| Theoretical exposure from human ratings only | 29.5% | 4.7% |
+| Theoretical exposure from GPT-4 ratings only | 38.5% | 4.7% |
+| Theoretical exposure with tasks that need extra tools counted as half | 21.2% | 4.7% |
+| Theoretical exposure from a language model with no extra tools | 8.3% | 4.7% |
+| US occupations weighted equally inside each job group | 33.2% | 3.8% |
 <!-- SENSITIVITY:END -->
 
 - **Farmers.** Cultivators are about a third of all workers, so how they are scored largely
   decides the theoretical figure. The published estimate treats them as half US farm managers and
-  half US farmworkers. The two rows show each extreme.
+  half US farmworkers. The first two rows show each extreme, and the third applies the
+  farmworker score to the 21 million subsistence farmers only.
+- **Farm labourers.** The published estimate scores them as US farmworkers. The US occupations
+  that the mapping puts in their group are 61% landscaping and groundskeeping workers by
+  employment, who score lower. The fourth row uses that mix.
 - **Shop and market sales.** There is no Indian task data to score this group with. US retail
   salespersons and US cashiers are two of the three largest US occupations mapped to it. The two
   rows show the result if the whole group were scored as one or the other.
@@ -167,12 +213,19 @@ occupation mapping.
   counts in full whether a language model can speed it up alone or only with extra tools built
   on it. Their middle measure (beta) counts tasks that need extra tools as half. Their narrowest
   (alpha) leaves those tasks out. This choice moves the theoretical figure more than any other
-  row, from about 32% down to 20% or 8%.
+  row, from about 34% down to 21% or 8%.
 - **Weights.** Inside each job group, US occupations are weighted by US employment. The last row
   weights them equally.
 
-One assumption is not in the table: the occupation mapping. Replacing it with the official BLS
-crosswalk has not been tested yet.
+**Several changed together.** The table changes one assumption at a time. Varying five of them
+together gives the ranges quoted at the top: the farmers' split between a quarter and three
+quarters farm managers, the three ways of scoring shop and market sales, the three choices of
+ratings, employment or equal weights, and the two ways of scoring farm labourers. All 108
+combinations use Eloundou's widest measure.
+
+One assumption is not in the table: the occupation mapping. Correcting the 40 assignments an
+audit found wrong moved the two figures by less than half a point each (see Caveats). Replacing
+the mapping with the official BLS crosswalk has not been tested yet.
 
 The table is rebuilt on every run and is also in [`output/sensitivity.csv`](output/sensitivity.csv).
 
@@ -187,7 +240,9 @@ The table is rebuilt on every run and is also in [`output/sensitivity.csv`](outp
    BLS Employment Projections, which count all workers including the self-employed. The BLS
    reports 25 of the occupations in 12 combined rows; each combined row is split equally among
    its occupations.
-4. Score Indian cultivators as half US farm managers and half US farmworkers (see Caveats).
+4. Score the three farming groups from hand-picked US occupations instead: cultivators and
+   subsistence farmers as half US farm managers and half US farmworkers, and farm labourers as
+   US farmworkers (see Caveats).
 5. Weight the ISCO groups by India's employment by occupation from ILOSTAT (latest year
    available) and roll them up into 18 job groups.
 6. Scale the worker counts to the ILO's modelled estimate of India's total employment for the
@@ -201,12 +256,23 @@ measures: 53% in the survey and 54% in the ILO's modelled estimates, which use U
 population figures. So the survey's occupation shares are kept and only the total is replaced,
 which gives 596 million workers.
 
-**Correction, December 2026.** Until this date, step 3 weighted US occupations by projected job
+The US occupations that stand in for each ISCO group, with their weights, are listed in
+[`output/india_ai_exposure_by_us_occupation.csv`](output/india_ai_exposure_by_us_occupation.csv).
+
+**Correction, 10 December 2026.** Until this date, step 3 weighted US occupations by projected job
 openings, read from a file that used an older version of the US occupation codes. 113 of the 798
 occupations had no usable figure there and were given a placeholder weight. Fast food and
 counter workers, one of the largest US occupations, was among them. The weights now come from a
 table that uses the same codes as the scores, and all 798 occupations have a figure. This moved
 the theoretical figure from 32.0% to 32.3% and the Claude-derived proxy from 4.9% to 4.5%.
+
+**Correction, 14 December 2026.** A review found two more problems. Farm labourers, 44 million
+workers, were scored from every US occupation mapped to their group, and 60% of that weight was
+US landscaping and groundskeeping workers. They are now scored as US farmworkers. And 40 of the
+798 occupation assignments put a US occupation in the wrong ISCO group; they are corrected.
+Together these moved the theoretical figure from 32.3% to 34.0% and the Claude-derived proxy from
+4.5% to 4.7%. Building trades moved most, from 21% to 11%, because US construction supervisors
+had been counted as tradespeople.
 
 The United States figure (in [`output/headline.json`](output/headline.json), not shown on this
 page) is a rough comparison, not a like-for-like one. It averages US
@@ -227,12 +293,20 @@ the task scores but not the time weights, so this repository starts from its occ
   country, and its appendix does not say how they are spread across countries. Other AI tools
   are excluded, and the proxy is not an established lower bound on Indian adoption.
 - **The occupation mapping is hand-built** and approximate. It was written by an AI model from
-  the published structure of both classifications, and it has not been validated against the
-  official BLS ISCO-08 to SOC crosswalk. A few groups rest on very few US occupations: street
-  vendors on one, and chief executives and legislators on two.
+  the published structure of both classifications. In December 2026 every assignment was checked
+  against the ILO's ISCO-08 definitions. 40 of 798 were wrong and are corrected, each with the
+  ISCO-08 unit group that names the occupation. Another 24 are doubtful, and 9 are occupations
+  that ISCO-08 itself splits between two groups; these are unchanged. The audit was also done by
+  an AI model and has not been checked by a person or against the official BLS ISCO-08 to SOC
+  crosswalk.
+- **Many groups rest on very few US occupations.** In nine ISCO groups, holding 45% of Indian
+  workers, either three or fewer US occupations supply the score or one occupation carries more
+  than 60% of the weight. Street vendors rest on one US occupation and chief executives and
+  legislators on two.
 - **Farmers are an assumption.** Indian cultivators are treated as half US farm managers and half
   US farmworkers, because the US "farmers, ranchers and agricultural managers" occupation
-  describes a much more managerial job than smallholder farming.
+  describes a much more managerial job than smallholder farming. The half is a judgement, not
+  a measurement.
 - **Shop and market sales has no such adjustment**, because there is no obvious US occupation to
   blend it with. It is reported as scored, and flagged above.
 - Exposure is not job loss. It measures tasks, not jobs.
@@ -262,8 +336,9 @@ The farming share is consistent across sources. The official report puts 43.0% o
 agriculture by industry, ILOSTAT's industry series gives 41.5%, and the occupation groups here
 give 41%.
 
-The hand-built mapping still needs comparison with the official SOC–ISCO crosswalk, including
-review of high-employment groups and quantification of mapping sensitivity.
+The hand-built mapping still needs comparison with the official SOC–ISCO crosswalk. That
+comparison can settle the 24 doubtful assignments and the 9 split occupations. It cannot settle
+whether the US mix of occupations inside a group resembles the Indian one.
 
 Inside each job group, the weights are US employment, so a job group's score reflects the mix of
 occupations in the United States, not in India. The equal-weight scenario illustrates

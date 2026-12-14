@@ -5,6 +5,8 @@ import pytest
 JOB_EXPOSURE = """occ_code,title,observed_exposure
 11-9013,"Farmers, Ranchers, and Other Agricultural Managers",0.0
 45-2092,Farmworkers and Laborers,0.02
+45-2093,Farmworkers with Animals,0.02
+37-3011,Landscaping Workers,0.0
 41-2011,Cashiers,0.1
 41-2031,Retail Salespersons,0.3
 15-1252,Software Developers,0.5
@@ -12,10 +14,12 @@ JOB_EXPOSURE = """occ_code,title,observed_exposure
 55-1011,Air Crew Officers,0.9
 """
 
-# 15-1299 has two O*NET variants and no observed score. Each occupation has all six ratings;
+# 15-1299 has two O*NET variants and no observed score. Landscaping workers (37-3011) map to the
+# same ISCO group as farmworkers (92) and score zero, so it shows whether they are being used. Each occupation has all six ratings;
 # beta is half of gamma and alpha a quarter, so those scenarios can be checked by hand.
 def _occ_level():
     gamma = [("11-9013.00", "Farm managers", 0.4, 0.6), ("45-2092.00", "Farmworkers", 0.2, 0.2),
+             ("45-2093.00", "Farmworkers with animals", 0.2, 0.2), ("37-3011.00", "Landscaping workers", 0.0, 0.0),
              ("41-2011.00", "Cashiers", 0.4, 0.4), ("41-2031.00", "Retail Salespersons", 0.4, 0.6),
              ("15-1252.00", "Software Developers", 0.8, 1.0), ("15-1251.00", "Computer Programmers", 0.9, 0.9),
              ("15-1299.08", "Computer Systems Engineers", 0.5, 0.5), ("15-1299.09", "IT Project Managers", 0.7, 0.7),
@@ -36,6 +40,8 @@ BLS_OCCUPATIONS = [
     ("Sales and related occupations", "41-0000", "Summary", 1000),
     ("Farm managers", "11-9013", "Line item", 100),
     ("Farmworkers", "45-2092", "Line item", 300),
+    ("Farmworkers with animals", "45-2093", "Line item", 100),
+    ("Landscaping workers", "37-3011", "Line item", 1200),
     ("Cashiers", "41-2011", "Line item", 600),
     ("Retail salespersons", "41-2031", "Line item", 400),
     ("Computer programmers", "15-1251", "Line item", 200),
